@@ -251,6 +251,36 @@
   showSlide(0);
   window.setInterval(()=>showSlide(active+1),6000);
 
+  // Progressive Web App installation support
+  const installButton = $("installBtn");
+  let deferredInstallPrompt = null;
+  const isStandalone = () => window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
+  if (installButton) {
+    if (isStandalone()) installButton.hidden = true;
+    window.addEventListener("beforeinstallprompt", event => {
+      event.preventDefault();
+      deferredInstallPrompt = event;
+      installButton.hidden = false;
+    });
+    installButton.addEventListener("click", async () => {
+      if (!deferredInstallPrompt) {
+        alert("To install, open your browser menu and choose 'Add to Home screen' or 'Install app'.");
+        return;
+      }
+      deferredInstallPrompt.prompt();
+      await deferredInstallPrompt.userChoice;
+      deferredInstallPrompt = null;
+      installButton.hidden = true;
+    });
+    window.addEventListener("appinstalled", () => {
+      deferredInstallPrompt = null;
+      installButton.hidden = true;
+    });
+  }
+  if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
+    window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(() => {}));
+  }
+
   updateDetails();
   renderCalendar();
   loadReference();
