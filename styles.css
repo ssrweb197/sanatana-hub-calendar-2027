@@ -4,3 +4,7 @@
 @media(max-width:480px){.brand b{font-size:18px}.brand small{font-size:9px}.om{width:42px;height:42px}.hero-slider{height:225px}.slide-caption{left:18px;bottom:30px}.slide-caption b{font-size:17px}.slide-caption span{font-size:11px}.welcome{padding:19px 17px}.welcome h1{font-size:23px}.welcome p{font-size:11px;line-height:1.8}.lotus{font-size:48px}.quick-links{gap:8px}.quick-links a{min-height:86px}.quick-links b{font-size:10px}.day-section{padding:17px}.info-grid{gap:7px}.info-grid div{padding:10px}.books{align-items:flex-start;flex-direction:column;gap:14px}.section-heading h2{font-size:19px}}
 
 .location-row{display:flex;flex-wrap:wrap;align-items:center;gap:9px;margin-bottom:8px}.location-row label{font-size:11px;color:#8b7162}.location-row select{max-width:190px;border:1px solid #e8d5b8;border-radius:18px;background:#fffaf2;color:#5f2730;padding:8px 12px;font:inherit;font-size:11px;outline-color:#d6a84d}@media(max-width:480px){.location-row select{max-width:100%;flex:1}}
+
+.festival-reference{margin-top:14px;padding:16px 18px;border:1px solid var(--line);border-radius:14px;background:#fff7e9}
+.festival-reference small{display:block;color:#9a8176;font-size:11px;margin-bottom:7px}
+.festival-reference b{display:block;color:#76242b;font-size:14px;line-height:1.8}
