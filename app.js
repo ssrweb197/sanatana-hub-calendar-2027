@@ -34,6 +34,7 @@
     const is2027 = d.getFullYear() === 2027;
     const isHyd = city.value === "Hyderabad";
     const dec19 = d.getFullYear()===2026 && d.getMonth()===11 && d.getDate()===19 && isHyd;
+    const dec20 = d.getFullYear()===2026 && d.getMonth()===11 && d.getDate()===20 && isHyd;
     const r = is2027 && isHyd && referenceReady ? referenceRows.find(x => x.m === d.getMonth()+1 && x.d === d.getDate()) : null;
     const set = (id, value) => $(id).textContent = value || "—";
     if (dec19) {
@@ -50,6 +51,20 @@
       $("festivalValue").textContent = "పంచకము, గండమూలం, రవి యోగం, విడాల యోగం.";
       $("dataMessage").textContent = "డిసెంబర్ 19, 2026 హైదరాబాద్ పంచాంగం Drik Panchang వివరాల ఆధారంగా చేర్చబడింది. అన్ని సమయాలు IST. ఇతర తేదీల వివరాలు ధృవీకరణ తర్వాత చేర్చుతాం.";
       $("dataStatus").textContent = "Drik Panchang ఆధారం";
+    } else if (dec20) {
+      set("paksha","శుక్ల పక్షం");
+      set("tithi","ఏకాదశి • రాత్రి 8:15 వరకు; ద్వాదశి తర్వాత");
+      set("nakshatra","అశ్విని • మధ్యాహ్నం 2:56 వరకు; భరణి తర్వాత");
+      set("yoga","పరిఘ • ఉదయం 8:10 వరకు; శివ యోగం తర్వాత");
+      set("karana","వణిజ • ఉదయం 9:18 వరకు; విష్టి • రాత్రి 8:15 వరకు; బవ తర్వాత");
+      set("sunrise","ఉదయం 6:41");
+      set("sunset","సాయంత్రం 5:46");
+      set("rahu","సాయంత్రం 4:23 – 5:46");
+      set("yamaganda","మధ్యాహ్నం 12:14 – 1:37");
+      set("gulika","మధ్యాహ్నం 3:00 – 4:23");
+      $("festivalValue").textContent = "మోక్షద ఏకాదశి • వైకుంఠ ఏకాదశి • గీతా జయంతి";
+      $("dataMessage").textContent = "డిసెంబర్ 20, 2026 హైదరాబాద్ పంచాంగ వివరాలు Drik Panchang మరియు KalPanchangతో పోల్చి చేర్చబడ్డాయి. వేర్వేరు మూలాల్లో కొన్ని సమయాలకు 1 నిమిషం తేడా ఉంది. అన్ని సమయాలు IST.";
+      $("dataStatus").textContent = "పోల్చి పరిశీలించిన డేటా";
     } else if (r && isHyd) {
       set("paksha", r.paksha === "K" ? "కృష్ణ పక్షం" : "శుక్ల పక్షం");
       set("tithi", (tithiTe[r.tithi] || r.tithi || "—") + (r.tEnd ? " • ముగింపు " + r.tEnd : ""));
