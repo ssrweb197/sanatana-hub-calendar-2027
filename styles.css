@@ -40,3 +40,6 @@
 .books-cta a{background:#76242b;color:#fff;text-decoration:none;border-radius:24px;padding:12px 19px;font-size:12px;font-weight:800;white-space:nowrap}
 @media(max-width:700px){.featured-books{grid-template-columns:1fr}.book-categories{grid-template-columns:repeat(2,minmax(0,1fr))}.books-section{padding:18px}.featured-book{padding:17px;min-height:130px}}
 @media(max-width:420px){.book-categories{grid-template-columns:1fr}.books-cta{align-items:flex-start;flex-direction:column}.books-cta a{align-self:stretch;text-align:center}.books-intro h2{font-size:22px}}
+
+.amazon-book-link{display:inline-block;margin-top:10px;color:#ffe1a0;font-size:12px;font-weight:800;text-decoration:underline;text-underline-offset:3px}
+.amazon-book-link:hover{color:#fff}
