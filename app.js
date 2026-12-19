@@ -8,8 +8,18 @@
   let language = "te";
   const minMonth = new Date(2026, 11, 1);
   const maxMonth = new Date(2027, 11, 1);
-  let shownMonth = new Date(2026, 11, 1);
-  let selectedDate = new Date(2026, 11, 19);
+  const getIndiaToday = () => {
+    const parts = new Intl.DateTimeFormat("en-CA", {
+      timeZone: "Asia/Kolkata", year: "numeric", month: "2-digit", day: "2-digit"
+    }).formatToParts(new Date());
+    const part = type => Number(parts.find(x => x.type === type).value);
+    return new Date(part("year"), part("month") - 1, part("day"));
+  };
+  const firstSupportedDate = new Date(2026, 11, 19);
+  const lastSupportedDate = new Date(2027, 11, 31);
+  const clampSupportedDate = date => date < firstSupportedDate ? firstSupportedDate : date > lastSupportedDate ? lastSupportedDate : date;
+  let selectedDate = clampSupportedDate(getIndiaToday());
+  let shownMonth = new Date(selectedDate.getFullYear(), selectedDate.getMonth(), 1);
   const city = $("citySelect");
   const grid = $("daysGrid");
   const languageSelect = $("languageSelect");
@@ -231,7 +241,14 @@
     const d = new Date(shownMonth.getFullYear(),shownMonth.getMonth()+1,1);
     if (d <= maxMonth) { shownMonth=d; renderCalendar(); }
   });
-  $("todayBtn").addEventListener("click", () => $("day").scrollIntoView({behavior:"smooth",block:"start"}));
+  $("todayBtn").addEventListener("click", () => {
+    const today = clampSupportedDate(getIndiaToday());
+    selectedDate = today;
+    shownMonth = new Date(today.getFullYear(), today.getMonth(), 1);
+    updateDetails();
+    renderCalendar();
+    $("day").scrollIntoView({behavior:"smooth",block:"start"});
+  });
   const uiText = {
     en: {
       nav:["⌂ Home","▦ Panchangam","✦ Festivals","▤ Vratas","▣ Books"],
@@ -392,4 +409,19 @@
   updateDetails();
   renderCalendar();
   loadReference();
+
+  // Keep the selected calendar date aligned with India local date at midnight.
+  let lastIndiaDate = getIndiaToday().getTime();
+  window.setInterval(() => {
+    const today = getIndiaToday();
+    if (today.getTime() !== lastIndiaDate) {
+      lastIndiaDate = today.getTime();
+      if (today >= firstSupportedDate && today <= lastSupportedDate) {
+        selectedDate = today;
+        shownMonth = new Date(today.getFullYear(), today.getMonth(), 1);
+        updateDetails();
+        renderCalendar();
+      }
+    }
+  }, 30000);
 })();
