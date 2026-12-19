@@ -292,10 +292,45 @@
     document.querySelectorAll(".info-grid small").forEach((el,i)=>el.textContent=t.labels[i]);
     document.querySelector(".day-note h3").textContent=t.noteTitle;
     document.querySelector(".festival-reference small").textContent=t.festival;
-    document.querySelector(".books .pill").textContent=t.booksPill;
-    document.querySelector(".books h2").textContent=t.booksTitle;
-    document.querySelector(".books p").textContent=t.booksDesc;
-    document.querySelector(".books a").textContent=t.booksLink;
+    const bookSection = document.querySelector(".books-section");
+    const bookTexts = language === "en" ? [
+      "SANATANA HUB • BOOKS & JOURNALS","A treasury of Sanatana wisdom",
+      "Explore SANATANA HUB publications — from spiritual wisdom to children's stories and creative activity books.",
+      "2027 Premium Daily Diary","Plan your days, record gratitude, thoughts and goals.",
+      "Krishna Wisdom Journal","Reflect on the wisdom of Shri Krishna and bring timeless thoughts into everyday life.",
+      "Our Book Categories","Spiritual & Devotional","Bhagavad Gita, sacred verses, mantra japa and devotional reading.",
+      "Kids Stories","Moral stories, bedtime reads and stories from Indian epics for children.",
+      "Kids Activity Books","Little Krishna Activity Book, screen-free activities and fun learning.",
+      "Puzzles & Games","Mazes, word searches, Sudoku and brain-teasing puzzles.",
+      "Diaries & Journals","Daily diaries, Krishna Wisdom Journal, gratitude and spiritual journals.",
+      "Self-Growth & Motivation","Life lessons, positive habits, confidence and personal growth.",
+      "Discover more books","Explore the books available in our complete eBooks catalogue.","Explore All Books ↗"
+    ] : [
+      "SANATANA HUB • పుస్తకాలు & జర్నల్స్","సనాతన జ్ఞాన సంపద",
+      "ఆధ్యాత్మిక జ్ఞానం నుంచి పిల్లల కథలు, సృజనాత్మక పుస్తకాల వరకు — SANATANA HUB ప్రచురణలను అన్వేషించండి.",
+      "2027 Premium Daily Diary","రోజువారీ ప్రణాళిక, కృతజ్ఞత, ఆలోచనలు మరియు మీ లక్ష్యాల కోసం.",
+      "Krishna Wisdom Journal","శ్రీకృష్ణుని జ్ఞానాన్ని చదవడానికి, ఆలోచించడానికి, మీ జీవితంలో అన్వయించుకోవడానికి.",
+      "మా పుస్తకాల విభాగాలు","Spiritual & Devotional","భగవద్గీత, శ్లోకాలు, మంత్ర జపం మరియు భక్తి సంబంధిత పుస్తకాలు.",
+      "Kids Stories","పిల్లల కోసం నీతి కథలు, bedtime stories మరియు ఇతిహాస కథలు.",
+      "Kids Activity Books","Little Krishna Activity Book, screen-free activities మరియు సరదా అభ్యాసం.",
+      "Puzzles & Games","Maze, word search, Sudoku మరియు మెదడుకు పదును పెట్టే పజిల్స్.",
+      "Diaries & Journals","Daily diaries, Krishna Wisdom Journal, gratitude మరియు spiritual journals.",
+      "Self-Growth & Motivation","జీవిత పాఠాలు, మంచి అలవాట్లు, ఆత్మవిశ్వాసం మరియు వ్యక్తిత్వ వికాసం.",
+      "మరిన్ని పుస్తకాలు చూడాలనుకుంటున్నారా?","మా పూర్తి eBooks catalogue లో అందుబాటులో ఉన్న పుస్తకాలను చూడండి.","Explore All Books ↗"
+    ];
+    if (bookSection) {
+      const nodes = [".books-intro .pill",".books-intro h2",".books-intro p",
+        ".diary-book h3",".diary-book p",".krishna-book h3",".krishna-book p",
+        ".category-title",
+        ".book-category:nth-child(1) h3",".book-category:nth-child(1) p",
+        ".book-category:nth-child(2) h3",".book-category:nth-child(2) p",
+        ".book-category:nth-child(3) h3",".book-category:nth-child(3) p",
+        ".book-category:nth-child(4) h3",".book-category:nth-child(4) p",
+        ".book-category:nth-child(5) h3",".book-category:nth-child(5) p",
+        ".book-category:nth-child(6) h3",".book-category:nth-child(6) p",
+        ".books-cta b",".books-cta p",".books-cta a"];
+      nodes.forEach((selector,i)=>{const el=bookSection.querySelector(selector);if(el)el.textContent=bookTexts[i];});
+    }
     document.querySelector("footer").textContent=t.footer;
     updateDetails(); renderCalendar();
   }
