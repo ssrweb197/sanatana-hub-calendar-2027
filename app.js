@@ -33,8 +33,24 @@
     $("weekday").textContent = weekdaysTe[d.getDay()];
     const is2027 = d.getFullYear() === 2027;
     const isHyd = city.value === "Hyderabad";
+    const dec19 = d.getFullYear()===2026 && d.getMonth()===11 && d.getDate()===19 && isHyd;
+    const r = is2027 && isHyd && referenceReady ? referenceRows.find(x => x.m === d.getMonth()+1 && x.d === d.getDate()) : null;
     const set = (id, value) => $(id).textContent = value || "—";
-    if (r && isHyd) {
+    if (dec19) {
+      set("paksha","శుక్ల పక్షం");
+      set("tithi","దశమి • రాత్రి 10:09 వరకు; ఏకాదశి తర్వాత");
+      set("nakshatra","రేవతి • సాయంత్రం 3:58 వరకు; అశ్విని తర్వాత");
+      set("yoga","వరీయాన్ • ఉదయం 10:35 వరకు; పరిఘ తర్వాత");
+      set("karana","తైతుల • ఉదయం 10:48 వరకు; గరజ • రాత్రి 10:09 వరకు");
+      set("sunrise","ఉదయం 6:40");
+      set("sunset","సాయంత్రం 5:46");
+      set("rahu","ఉదయం 9:27 – 10:50");
+      set("yamaganda","మధ్యాహ్నం 1:36 – 3:00");
+      set("gulika","ఉదయం 6:40 – 8:04");
+      $("festivalValue").textContent = "పంచకము, గండమూలం, రవి యోగం, విడాల యోగం.";
+      $("dataMessage").textContent = "డిసెంబర్ 19, 2026 హైదరాబాద్ పంచాంగం Drik Panchang వివరాల ఆధారంగా చేర్చబడింది. అన్ని సమయాలు IST. ఇతర తేదీల వివరాలు ధృవీకరణ తర్వాత చేర్చుతాం.";
+      $("dataStatus").textContent = "Drik Panchang ఆధారం";
+    } else if (r && isHyd) {
       set("paksha", r.paksha === "K" ? "కృష్ణ పక్షం" : "శుక్ల పక్షం");
       set("tithi", (tithiTe[r.tithi] || r.tithi || "—") + (r.tEnd ? " • ముగింపు " + r.tEnd : ""));
       set("nakshatra", (nakTe[r.nak.replace(/ /g,"_")] || r.nak || "—") + (r.nEnd ? " • ముగింపు " + r.nEnd : ""));
