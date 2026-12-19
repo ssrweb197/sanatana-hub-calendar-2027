@@ -13,3 +13,30 @@
 .language-label{font-size:10px;color:#f4dca9;white-space:nowrap}
 .language-select{border:1px solid #d6a64b;border-radius:18px;background:#fff8eb;color:#43270b;padding:8px 11px;font:inherit;font-size:11px;font-weight:700}
 @media(max-width:850px){.header-actions{margin-left:auto}.language-label{display:none}}
+
+
+/* SANATANA HUB book showcase */
+.books-section{margin-top:20px;padding:25px;background:linear-gradient(145deg,#fffdf8,#fff4df)}
+.books-intro{text-align:center;max-width:760px;margin:0 auto 22px}
+.books-intro h2{color:#64212b;font-size:27px;margin:12px 0 7px}
+.books-intro p{color:#806e65;font-size:13px;line-height:1.8;margin:0}
+.featured-books{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+.featured-book{display:flex;align-items:center;gap:17px;min-height:150px;padding:22px;border-radius:18px;color:#fff;box-shadow:0 8px 22px #4b2c1a20}
+.diary-book{background:linear-gradient(120deg,#173e5b,#27617a)}
+.krishna-book{background:linear-gradient(120deg,#692532,#a44a37)}
+.featured-book>span{font-size:48px;flex-shrink:0}
+.featured-book small{font-size:10px;letter-spacing:1.2px;color:#f8d58a;font-weight:800}
+.featured-book h3{font-size:18px;margin:5px 0}
+.featured-book p{font-size:12px;line-height:1.8;margin:0;color:#fff0dd}
+.category-title{text-align:center;color:#702832;margin:27px 0 15px;font-size:19px}
+.book-categories{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.book-category{padding:18px;border:1px solid #efdfc8;border-radius:15px;background:#fffdfa;min-height:145px}
+.book-category>span{font-size:25px}
+.book-category h3{font-size:14px;color:#702832;margin:9px 0 5px}
+.book-category p{font-size:11px;color:#806e65;line-height:1.8;margin:0}
+.books-cta{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-top:19px;padding:18px 20px;border-radius:15px;background:#f5e6c9}
+.books-cta b{color:#64212b;font-size:14px}
+.books-cta p{color:#806e65;font-size:11px;margin:5px 0 0}
+.books-cta a{background:#76242b;color:#fff;text-decoration:none;border-radius:24px;padding:12px 19px;font-size:12px;font-weight:800;white-space:nowrap}
+@media(max-width:700px){.featured-books{grid-template-columns:1fr}.book-categories{grid-template-columns:repeat(2,minmax(0,1fr))}.books-section{padding:18px}.featured-book{padding:17px;min-height:130px}}
+@media(max-width:420px){.book-categories{grid-template-columns:1fr}.books-cta{align-items:flex-start;flex-direction:column}.books-cta a{align-self:stretch;text-align:center}.books-intro h2{font-size:22px}}
