@@ -304,7 +304,7 @@
       "Puzzles & Games","Mazes, word searches, Sudoku and brain-teasing puzzles.",
       "Diaries & Journals","Daily diaries, Krishna Wisdom Journal, gratitude and spiritual journals.",
       "Self-Growth & Motivation","Life lessons, positive habits, confidence and personal growth.",
-      "Discover more books","Explore the books available in our complete eBooks catalogue.","Explore All Books ↗"
+      "Our own books on Amazon","Discover SANATANA HUB books on Amazon.","Our Books on Amazon ↗"
     ] : [
       "SANATANA HUB • పుస్తకాలు & జర్నల్స్","సనాతన జ్ఞాన సంపద",
       "ఆధ్యాత్మిక జ్ఞానం నుంచి పిల్లల కథలు, సృజనాత్మక పుస్తకాల వరకు — SANATANA HUB ప్రచురణలను అన్వేషించండి.",
@@ -316,7 +316,7 @@
       "Puzzles & Games","Maze, word search, Sudoku మరియు మెదడుకు పదును పెట్టే పజిల్స్.",
       "Diaries & Journals","Daily diaries, Krishna Wisdom Journal, gratitude మరియు spiritual journals.",
       "Self-Growth & Motivation","జీవిత పాఠాలు, మంచి అలవాట్లు, ఆత్మవిశ్వాసం మరియు వ్యక్తిత్వ వికాసం.",
-      "మరిన్ని పుస్తకాలు చూడాలనుకుంటున్నారా?","మా పూర్తి eBooks catalogue లో అందుబాటులో ఉన్న పుస్తకాలను చూడండి.","Explore All Books ↗"
+      "మా పుస్తకాలు Amazonలో","SANATANA HUB పుస్తకాలను Amazonలో చూడండి.","Our Books on Amazon ↗"
     ];
     if (bookSection) {
       const nodes = [".books-intro .pill",".books-intro h2",".books-intro p",
@@ -328,7 +328,7 @@
         ".book-category:nth-child(4) h3",".book-category:nth-child(4) p",
         ".book-category:nth-child(5) h3",".book-category:nth-child(5) p",
         ".book-category:nth-child(6) h3",".book-category:nth-child(6) p",
-        ".books-cta b",".books-cta p",".books-cta a"];
+        ".books-cta b",".books-cta p",".books-cta a",".diary-book .amazon-book-link",".krishna-book .amazon-book-link"];
       nodes.forEach((selector,i)=>{const el=bookSection.querySelector(selector);if(el)el.textContent=bookTexts[i];});
     }
     document.querySelector("footer").textContent=t.footer;
