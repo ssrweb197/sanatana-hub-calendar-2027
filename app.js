@@ -3,12 +3,16 @@
   const $ = (id) => document.getElementById(id);
   const monthsTe = ["జనవరి","ఫిబ్రవరి","మార్చి","ఏప్రిల్","మే","జూన్","జూలై","ఆగస్టు","సెప్టెంబర్","అక్టోబర్","నవంబర్","డిసెంబర్"];
   const weekdaysTe = ["ఆదివారం","సోమవారం","మంగళవారం","బుధవారం","గురువారం","శుక్రవారం","శనివారం"];
+  const monthsEn = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+  const weekdaysEn = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+  let language = "te";
   const minMonth = new Date(2026, 11, 1);
   const maxMonth = new Date(2027, 11, 1);
   let shownMonth = new Date(2026, 11, 1);
   let selectedDate = new Date(2026, 11, 19);
   const city = $("citySelect");
   const grid = $("daysGrid");
+  const languageSelect = $("languageSelect");
 
   const sameDay = (a,b) => a.getFullYear()===b.getFullYear() && a.getMonth()===b.getMonth() && a.getDate()===b.getDate();
   const inRange = d => d >= new Date(2026,11,19) && d <= new Date(2027,11,31);
@@ -104,8 +108,8 @@
 
   function updateDetails() {
     const d = selectedDate;
-    $("selectedFullDate").textContent = monthsTe[d.getMonth()] + " " + d.getDate() + ", " + d.getFullYear();
-    $("weekday").textContent = weekdaysTe[d.getDay()];
+    $("selectedFullDate").textContent = (language === "en" ? monthsEn[d.getMonth()] : monthsTe[d.getMonth()]) + " " + d.getDate() + ", " + d.getFullYear();
+    $("weekday").textContent = (language === "en" ? weekdaysEn[d.getDay()] : weekdaysTe[d.getDay()]);
     const is2027 = d.getFullYear() === 2027;
     const isHyd = city.value === "Hyderabad";
     const dec19 = d.getFullYear()===2026 && d.getMonth()===11 && d.getDate()===19 && isHyd;
@@ -113,7 +117,7 @@
     const decOther = d.getFullYear()===2026 && d.getMonth()===11 && d.getDate()>=21 && d.getDate()<=31 && isHyd ? december2026[d.getDate()] : null;
     const jan = d.getFullYear()===2027 && d.getMonth()===0 && isHyd ? january2027[d.getDate()] : null;
     const r = is2027 && isHyd && referenceReady ? referenceRows.find(x => x.m === d.getMonth()+1 && x.d === d.getDate()) : null;
-    const set = (id, value) => $(id).textContent = value || "—";
+    const set = (id, value) => $(id).textContent = language === "en" ? translateValue(value || "—") : (value || "—");
     if (dec19) {
       set("paksha","శుక్ల పక్షం");
       set("tithi","దశమి • రాత్రి 10:09 వరకు; ఏకాదశి తర్వాత");
@@ -125,7 +129,7 @@
       set("rahu","ఉదయం 9:27 – 10:50");
       set("yamaganda","మధ్యాహ్నం 1:36 – 3:00");
       set("gulika","ఉదయం 6:40 – 8:04");
-      $("festivalValue").textContent = "పంచకము, గండమూలం, రవి యోగం, విడాల యోగం.";
+      $("festivalValue").textContent = language === "en" ? "Panchak, Gandamoola, Ravi Yoga, Vidala Yoga." : "పంచకము, గండమూలం, రవి యోగం, విడాల యోగం.";
       $("dataMessage").textContent = "డిసెంబర్ 19, 2026 హైదరాబాద్ పంచాంగం Drik Panchang వివరాల ఆధారంగా చేర్చబడింది. అన్ని సమయాలు IST. ఇతర తేదీల వివరాలు ధృవీకరణ తర్వాత చేర్చుతాం.";
       $("dataStatus").textContent = "Drik Panchang ఆధారం";
     } else if (dec20) {
@@ -144,7 +148,7 @@
       $("dataStatus").textContent = "పోల్చి పరిశీలించిన డేటా";
     } else if (decOther) {
       ["paksha","tithi","nakshatra","yoga","karana","sunrise","sunset","rahu","yamaganda","gulika"].forEach(id => set(id, decOther[id]));
-      $("festivalValue").textContent = decOther.festival;
+      $("festivalValue").textContent = language === "en" ? translateValue(decOther.festival) : decOther.festival;
       $("dataMessage").textContent = "డిసెంబర్ " + d.getDate() + ", 2026 హైదరాబాద్ పంచాంగం Drik Panchang రోజువారీ వివరాల ఆధారంగా చేర్చబడింది. అన్ని సమయాలు IST. ప్రచురణకు ముందు స్థానిక పంచాంగకర్తతో ముఖ్యమైన వ్రత తేదీలను ధృవీకరించండి.";
       $("dataStatus").textContent = "Drik Panchang ఆధారం";
     } else if (is2027 && isHyd) {
@@ -167,19 +171,19 @@
         set("yamaganda", periods.yamaganda); set("gulika", periods.gulika);
       }
       set("yamaganda", periods.yamaganda); set("gulika", periods.gulika);
-      $("festivalValue").textContent = (jan && jan[4]) || (r && r.notes) || "ప్రత్యేక పండుగ / వ్రతం నమోదు లేదు";
+      $("festivalValue").textContent = language === "en" ? translateValue((jan && jan[4]) || (r && r.notes) || "ప్రత్యేక పండుగ / వ్రతం నమోదు లేదు") : ((jan && jan[4]) || (r && r.notes) || "ప్రత్యేక పండుగ / వ్రతం నమోదు లేదు");
       $("dataMessage").textContent = "యమగండం, గుళిక కాలం హైదరాబాద్‌కు NOAA సూర్యోదయ–సూర్యాస్తమయ గణన ఆధారంగా అంచనా లెక్కలు. మిగతా పంచాంగ వివరాలు reference dataset ఆధారంగా; తుది పంచాంగంగా పరిగణించవద్దు.";
       $("dataStatus").textContent = "కాలాలు గణన ఆధారితం • పరిశీలన అవసరం";
     } else {
       ["paksha","tithi","nakshatra","yoga","karana","sunrise","sunset","rahu","yamaganda","gulika"].forEach(id => set(id, "డేటా అందుబాటులో లేదు"));
-      $("festivalValue").textContent = "ఈ తేదీకి ధృవీకరించిన పండుగ సమాచారం అందుబాటులో లేదు.";
+      $("festivalValue").textContent = language === "en" ? "Verified festival information is not available for this date." : "ఈ తేదీకి ధృవీకరించిన పండుగ సమాచారం అందుబాటులో లేదు.";
       $("dataStatus").textContent = is2027 && !isHyd ? "హైదరాబాద్ రిఫరెన్స్ మాత్రమే" : "డేటా పెండింగ్";
       $("dataMessage").textContent = !isHyd ? "ఈ రిఫరెన్స్ డేటా హైదరాబాద్‌కు మాత్రమే. ఇతర నగరాలకు స్థానిక పంచాంగ డేటా సిద్ధమైన తర్వాత చూపిస్తాం." : (!is2027 ? "ఈ రిఫరెన్స్ ఫైల్‌లో 2027 సంవత్సరం మాత్రమే ఉంది. డిసెంబర్ 2026 వివరాలు ఇంకా సిద్ధం కాలేదు." : "ఈ తేదీకి reference వివరాలు లోడ్ కాలేదు.");
     }
   }
 
   function renderCalendar() {
-    $("monthTitle").textContent = monthsTe[shownMonth.getMonth()] + " " + shownMonth.getFullYear();
+    $("monthTitle").textContent = (language === "en" ? monthsEn[shownMonth.getMonth()] : monthsTe[shownMonth.getMonth()]) + " " + shownMonth.getFullYear();
     $("prevMonth").disabled = shownMonth <= minMonth;
     $("nextMonth").disabled = shownMonth >= maxMonth;
     $("prevMonth").style.opacity = $("prevMonth").disabled ? ".35" : "1";
@@ -198,7 +202,7 @@
       const btn = document.createElement("button");
       btn.type = "button";
       btn.textContent = day;
-      btn.setAttribute("aria-label", monthsTe[date.getMonth()] + " " + day + ", " + date.getFullYear());
+      btn.setAttribute("aria-label", (language === "en" ? monthsEn[date.getMonth()] : monthsTe[date.getMonth()]) + " " + day + ", " + date.getFullYear());
       if (!inRange(date)) {
         btn.disabled = true;
         btn.style.opacity = ".28";
@@ -228,6 +232,74 @@
     if (d <= maxMonth) { shownMonth=d; renderCalendar(); }
   });
   $("todayBtn").addEventListener("click", () => $("day").scrollIntoView({behavior:"smooth",block:"start"}));
+  const uiText = {
+    en: {
+      nav:["⌂ Home","▦ Panchangam","✦ Festivals","▤ Vratas","▣ Books"],
+      miniTitle:"▦ SANATANA CALENDAR", selected:"Selected day", selectedBtn:"View selected date details →",
+      welcomePill:"A collection of auspicious days",welcomeTitle:"Our tradition…",welcomeTitle2:"with us every day.",
+      welcomeDesc:"Explore Telugu Panchangam, festivals, Vratas and Sanatana Dharma in one place.",
+      quick:["Panchangam","Festivals","Vratas","Books","Quizzes","Devotional Songs"],
+      region:"Regional Telugu Panchangam",city:"Select city",dayHeading:"Daily Panchangam Details",
+      labels:["Weekday","Paksha","Tithi","Nakshatra","Yoga","Karana","Sunrise","Sunset","Rahu Kalam","Yamagandam","Gulika Kalam"],
+      noteTitle:"Panchangam Note",festival:"Festivals / Vratas",
+      booksPill:"SANATANA HUB eBooks",booksTitle:"Treasures of Sanatana Wisdom",
+      booksDesc:"Bhagavad Gita, life lessons, children's stories and more.",
+      booksLink:"Explore eBooks ↗",footer:"© 2026–2027 SANATANA HUB • Telugu Panchangam",
+      install:"Install App"
+    },
+    te: {
+      nav:["⌂ హోమ్","▦ పంచాంగం","✦ పండుగలు","▤ వ్రతాలు","▣ పుస్తకాలు"],
+      miniTitle:"▦ సనాతన క్యాలెండర్", selected:"ఎంపిక చేసిన రోజు", selectedBtn:"ఎంపిక చేసిన రోజు వివరాలు చూడండి →",
+      welcomePill:"శుభ దినాల సమాహారం",welcomeTitle:"మన సంప్రదాయం…",welcomeTitle2:"ప్రతి రోజు మనతోనే.",
+      welcomeDesc:"తెలుగు పంచాంగం, పండుగలు, వ్రతాలు మరియు సనాతన ధర్మ విశేషాలను ఒకేచోట తెలుసుకోండి.",
+      quick:["పంచాంగం","పండుగలు","వ్రతాలు","పుస్తకాలు","క్విజ్‌లు","భక్తి గీతాలు"],
+      region:"ప్రాంతీయ తెలుగు పంచాంగం",city:"నగరం ఎంచుకోండి",dayHeading:"ఈ రోజు పంచాంగ వివరాలు",
+      labels:["వారం","పక్షం","తిథి","నక్షత్రం","యోగం","కరణం","సూర్యోదయం","సూర్యాస్తమయం","రాహుకాలం","యమగండం","గుళిక"],
+      noteTitle:"పంచాంగ సూచన",festival:"పండుగలు / వ్రతాలు",
+      booksPill:"SANATANA HUB eBooks",booksTitle:"సనాతన జ్ఞాన సంపద",
+      booksDesc:"భగవద్గీత, జీవిత పాఠాలు, పిల్లల కథలు మరియు మరిన్ని పుస్తకాలు.",
+      booksLink:"పుస్తకాలు చూడండి ↗",footer:"© 2026–2027 SANATANA HUB • తెలుగు పంచాంగం",
+      install:"యాప్ ఇన్‌స్టాల్"
+    }
+  };
+  const translations = {
+    "శుక్ల పక్షం":"Shukla Paksha","కృష్ణ పక్షం":"Krishna Paksha","నవమి":"Navami","దశమి":"Dashami","ఏకాదశి":"Ekadashi","ద్వాదశి":"Dwadashi","త్రయోదశి":"Trayodashi","చతుర్దశి":"Chaturdashi","పౌర్ణమి":"Purnima","అమావాస్య":"Amavasya","పాడ్యమి":"Pratipada","విదియ":"Dwitiya","తదియ":"Tritiya","చవితి":"Chaturthi","పంచమి":"Panchami","షష్ఠి":"Shashti","సప్తమి":"Saptami","అష్టమి":"Ashtami",
+    "అశ్విని":"Ashwini","భరణి":"Bharani","కృత్తిక":"Krittika","రోహిణి":"Rohini","మృగశిర":"Mrigashira","ఆర్ద్ర":"Ardra","పునర్వసు":"Punarvasu","పుష్యమి":"Pushya","ఆశ్లేష":"Ashlesha","మఖ":"Magha","పుబ్బ":"Purva Phalguni","ఉత్తర":"Uttara Phalguni","హస్త":"Hasta","చిత్త":"Chitra","స్వాతి":"Swati","విశాఖ":"Vishakha","అనూరాధ":"Anuradha","జ్యేష్ఠ":"Jyeshtha","మూల":"Mula","పూర్వాషాఢ":"Purva Ashadha","ఉత్తరాషాఢ":"Uttara Ashadha","శ్రవణం":"Shravana","ధనిష్ఠ":"Dhanishta","శతభిషం":"Shatabhisha","పూర్వాభాద్ర":"Purva Bhadrapada","ఉత్తరాభాద్ర":"Uttara Bhadrapada","రేవతి":"Revati",
+    "ఉదయం":"AM","సాయంత్రం":"PM","మధ్యాహ్నం":"PM","రాత్రి":"Night","తెల్లవారుజామున":"early morning","వరకు":"until","తర్వాత":"then","ధృవీకరణ పెండింగ్":"Verification pending","డేటా అందుబాటులో లేదు":"Data unavailable","రిఫరెన్స్ డేటా పెండింగ్":"Reference data pending","ఈ reference sheetలో లేదు":"Not available in this reference sheet","ప్రత్యేక పండుగ / వ్రతం నమోదు లేదు":"No special festival / vrata listed","ఈ తేదీకి ధృవీకరించిన పండుగ సమాచారం అందుబాటులో లేదు.":"Verified festival information is not available for this date."
+  };
+  function translateValue(value) {
+    let out = value || "";
+    Object.keys(translations).sort((a,b)=>b.length-a.length).forEach(k=>{ out=out.split(k).join(translations[k]); });
+    return out.replace(/మోక్షద/g,"Mokshada").replace(/వైకుంఠ/g,"Vaikuntha").replace(/గీతా జయంతి/g,"Gita Jayanti").replace(/మకర సంక్రాంతి/g,"Makara Sankranti").replace(/ఉత్తరాయణం/g,"Uttarayana").replace(/భోగి/g,"Bhogi").replace(/కనుమ/g,"Kanuma").replace(/ముక్కనుమ/g,"Mukkanuma").replace(/ప్రదోష వ్రతం/g,"Pradosha Vrata").replace(/సంకష్టి చతుర్థి/g,"Sankashti Chaturthi").replace(/పుష్య పౌర్ణమి/g,"Pushya Purnima");
+  }
+  function applyLanguage() {
+    const t=uiText[language];
+    document.documentElement.lang=language;
+    document.querySelectorAll(".nav a").forEach((el,i)=>el.textContent=t.nav[i]||el.textContent);
+    $("installBtn").textContent=t.install;
+    document.querySelector(".mini-title").textContent=t.miniTitle;
+    $("selectedFullDate").textContent=(language==="en"?monthsEn[selectedDate.getMonth()]:monthsTe[selectedDate.getMonth()])+" "+selectedDate.getDate()+", "+selectedDate.getFullYear();
+    document.querySelector(".mini-legend span").innerHTML='<i class="gold-dot"></i> '+t.selected;
+    $("todayBtn").textContent=t.selectedBtn;
+    const welcome=document.querySelector(".welcome");
+    welcome.querySelector(".pill").textContent=t.welcomePill;
+    welcome.querySelector("h1").innerHTML=t.welcomeTitle+"<br><em>"+t.welcomeTitle2+"</em>";
+    welcome.querySelector("p").textContent=t.welcomeDesc;
+    document.querySelectorAll(".quick-links b").forEach((el,i)=>el.textContent=t.quick[i]);
+    document.querySelector(".location-row .pill").textContent=t.region;
+    document.querySelector('label[for="citySelect"]').textContent=t.city;
+    document.querySelector(".panchang-info h3").textContent=t.dayHeading;
+    document.querySelectorAll(".info-grid small").forEach((el,i)=>el.textContent=t.labels[i]);
+    document.querySelector(".day-note h3").textContent=t.noteTitle;
+    document.querySelector(".festival-reference small").textContent=t.festival;
+    document.querySelector(".books .pill").textContent=t.booksPill;
+    document.querySelector(".books h2").textContent=t.booksTitle;
+    document.querySelector(".books p").textContent=t.booksDesc;
+    document.querySelector(".books a").textContent=t.booksLink;
+    document.querySelector("footer").textContent=t.footer;
+    updateDetails(); renderCalendar();
+  }
+  languageSelect.addEventListener("change",()=>{language=languageSelect.value;applyLanguage();});
   city.addEventListener("change", updateDetails);
 
   // Hero carousel
@@ -281,6 +353,7 @@
     window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(() => {}));
   }
 
+  applyLanguage();
   updateDetails();
   renderCalendar();
   loadReference();
