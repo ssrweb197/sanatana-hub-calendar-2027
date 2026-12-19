@@ -75,6 +75,33 @@
         .catch(() => {});
     } catch (_) {}
   }
+  // Hyderabad daytime periods calculated from daily sunrise/sunset (NOAA solar equations).
+  // Latitude/longitude are approximate city-centre coordinates; all displayed times are IST.
+  function getHyderabadDayPeriods(date) {
+    const lat = 17.3850 * Math.PI / 180;
+    const lon = 78.4867; // east-positive
+    const doy = Math.floor((Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()) - Date.UTC(date.getFullYear(), 0, 0)) / 86400000);
+    const g = 2 * Math.PI / 365 * (doy - 1);
+    const eq = 229.18 * (0.000075 + 0.001868*Math.cos(g) - 0.032077*Math.sin(g) - 0.014615*Math.cos(2*g) - 0.040849*Math.sin(2*g));
+    const dec = 0.006918 - 0.399912*Math.cos(g) + 0.070257*Math.sin(g) - 0.006758*Math.cos(2*g) + 0.000907*Math.sin(2*g) - 0.002697*Math.cos(3*g) + 0.00148*Math.sin(3*g);
+    const cosH = Math.cos(90.833*Math.PI/180)/(Math.cos(lat)*Math.cos(dec)) - Math.tan(lat)*Math.tan(dec);
+    const ha = Math.acos(Math.max(-1, Math.min(1, cosH))) * 180/Math.PI;
+    const sunrise = 720 - 4*(lon + ha) - eq + 330;
+    const sunset = 720 - 4*(lon - ha) - eq + 330;
+    const part = (sunset - sunrise) / 8;
+    const yamaPart = [5,4,3,2,1,7,6][date.getDay()];
+    const gulikaPart = [7,6,5,4,3,2,1][date.getDay()];
+    const fmt = n => {
+      n = Math.round(n) % 1440;
+      const h24 = Math.floor(n / 60), m = n % 60;
+      const ap = h24 < 12 ? "AM" : "PM";
+      const h = h24 % 12 || 12;
+      return h + ":" + String(m).padStart(2,"0") + " " + ap;
+    };
+    const range = p => fmt(sunrise + (p-1)*part) + " – " + fmt(sunrise + p*part);
+    return { sunrise: fmt(sunrise), sunset: fmt(sunset), yamaganda: range(yamaPart), gulika: range(gulikaPart) };
+  }
+
   function updateDetails() {
     const d = selectedDate;
     $("selectedFullDate").textContent = monthsTe[d.getMonth()] + " " + d.getDate() + ", " + d.getFullYear();
@@ -120,22 +147,29 @@
       $("festivalValue").textContent = decOther.festival;
       $("dataMessage").textContent = "డిసెంబర్ " + d.getDate() + ", 2026 హైదరాబాద్ పంచాంగం Drik Panchang రోజువారీ వివరాల ఆధారంగా చేర్చబడింది. అన్ని సమయాలు IST. ప్రచురణకు ముందు స్థానిక పంచాంగకర్తతో ముఖ్యమైన వ్రత తేదీలను ధృవీకరించండి.";
       $("dataStatus").textContent = "Drik Panchang ఆధారం";
-    } else if (r && jan && isHyd) {
-      set("paksha", r.paksha === "K" ? "కృష్ణ పక్షం" : "శుక్ల పక్షం");
-      set("tithi", (tithiTe[r.tithi] || r.tithi || "—") + (r.tEnd ? " • ముగింపు " + r.tEnd : ""));
-      set("nakshatra", (nakTe[r.nak.replace(/ /g,"_")] || r.nak || "—") + (r.nEnd ? " • ముగింపు " + r.nEnd : ""));
-      set("yoga", jan[0]); set("sunrise", jan[1]); set("sunset", jan[2]); set("rahu", jan[3]);
-      set("karana", "ఈ reference sheetలో లేదు"); set("yamaganda", "ధృవీకరణ పెండింగ్"); set("gulika", "ధృవీకరణ పెండింగ్");
-      $("festivalValue").textContent = jan[4] || r.notes || "ప్రత్యేక పండుగ / వ్రతం నమోదు లేదు";
-      $("dataMessage").textContent = "హైదరాబాద్ జనవరి 2027 పంచాంగం Global Panchang reference ఆధారంగా. ఇది Draft for review; ముఖ్యమైన ముహూర్తాలు/వ్రత తేదీలను స్థానిక పండితునితో నిర్ధారించండి.";
-      $("dataStatus").textContent = "రిఫరెన్స్ • పరిశీలన అవసరం";
-    } else if (r && isHyd) {
-      set("paksha", r.paksha === "K" ? "కృష్ణ పక్షం" : "శుక్ల పక్షం");
-      set("tithi", (tithiTe[r.tithi] || r.tithi || "—") + (r.tEnd ? " • ముగింపు " + r.tEnd : ""));
-      set("nakshatra", (nakTe[r.nak.replace(/ /g,"_")] || r.nak || "—") + (r.nEnd ? " • ముగింపు " + r.nEnd : ""));
-      set("festivalValue", r.notes || "ప్రత్యేక పండుగ / వ్రతం నమోదు లేదు");
-      $("dataMessage").textContent = "హైదరాబాద్ 2027 reference dataset ఆధారంగా తిథి, నక్షత్రం, పక్షం వివరాలు చూపిస్తున్నాం. ఇవి స్వతంత్రంగా పూర్తిగా ధృవీకరించిన తుది పంచాంగం కావు.";
-      $("dataStatus").textContent = "రిఫరెన్స్ డేటా";
+    } else if (is2027 && isHyd) {
+      const periods = getHyderabadDayPeriods(d);
+      if (r) {
+        set("paksha", r.paksha === "K" ? "కృష్ణ పక్షం" : "శుక్ల పక్షం");
+        set("tithi", (tithiTe[r.tithi] || r.tithi || "—") + (r.tEnd ? " • ముగింపు " + r.tEnd : ""));
+        set("nakshatra", (nakTe[r.nak.replace(/ /g,"_")] || r.nak || "—") + (r.nEnd ? " • ముగింపు " + r.nEnd : ""));
+      } else {
+        set("paksha", "రిఫరెన్స్ డేటా పెండింగ్");
+        set("tithi", "రిఫరెన్స్ డేటా పెండింగ్");
+        set("nakshatra", "రిఫరెన్స్ డేటా పెండింగ్");
+      }
+      if (jan) {
+        set("yoga", jan[0]); set("sunrise", jan[1]); set("sunset", jan[2]); set("rahu", jan[3]);
+        set("karana", "ఈ reference sheetలో లేదు");
+      } else {
+        set("sunrise", "సుమారు " + periods.sunrise);
+        set("sunset", "సుమారు " + periods.sunset);
+        set("yamaganda", periods.yamaganda); set("gulika", periods.gulika);
+      }
+      set("yamaganda", periods.yamaganda); set("gulika", periods.gulika);
+      $("festivalValue").textContent = (jan && jan[4]) || (r && r.notes) || "ప్రత్యేక పండుగ / వ్రతం నమోదు లేదు";
+      $("dataMessage").textContent = "యమగండం, గుళిక కాలం హైదరాబాద్‌కు NOAA సూర్యోదయ–సూర్యాస్తమయ గణన ఆధారంగా అంచనా లెక్కలు. మిగతా పంచాంగ వివరాలు reference dataset ఆధారంగా; తుది పంచాంగంగా పరిగణించవద్దు.";
+      $("dataStatus").textContent = "కాలాలు గణన ఆధారితం • పరిశీలన అవసరం";
     } else {
       ["paksha","tithi","nakshatra","yoga","karana","sunrise","sunset","rahu","yamaganda","gulika"].forEach(id => set(id, "డేటా అందుబాటులో లేదు"));
       $("festivalValue").textContent = "ఈ తేదీకి ధృవీకరించిన పండుగ సమాచారం అందుబాటులో లేదు.";
