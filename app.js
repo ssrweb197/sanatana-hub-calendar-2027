@@ -17,18 +17,6 @@
   const nakTe = {Ashwini:"అశ్విని",Bharani:"భరణి",Krittika:"కృత్తిక",Rohini:"రోహిణి",Mrigashira:"మృగశిర",Ardra:"ఆర్ద్ర",Punarvasu:"పునర్వసు",Pushya:"పుష్యమి",Ashlesha:"ఆశ్లేష",Magha:"మఖ",Purva_Phalguni:"పుబ్బ",Uttara_Phalguni:"ఉత్తర",Hasta:"హస్త",Chitra:"చిత్త",Swati:"స్వాతి",Vishakha:"విశాఖ",Anuradha:"అనూరాధ",Jyeshtha:"జ్యేష్ఠ",Mula:"మూల",Purva_Ashadha:"పూర్వాషాఢ",Uttara_Ashadha:"ఉత్తరాషాఢ",Shravana:"శ్రవణం",Dhanishta:"ధనిష్ఠ",Shatabhisha:"శతభిషం",Purva_Bhadrapada:"పూర్వాభాద్ర",Uttara_Bhadrapada:"ఉత్తరాభాద్ర",Revati:"రేవతి"};
   let referenceRows = [];
   let referenceReady = false;
-  const december2026 = {
-    "12-19": {
-      paksha:"శుక్ల పక్షం", tithi:"దశమి • రాత్రి 10:09 వరకు",
-      nakshatra:"రేవతి • సాయంత్రం 3:58 వరకు",
-      yoga:"వరీయాన్ • ఉదయం 10:35 వరకు",
-      karana:"తైతుల • ఉదయం 10:48 వరకు; గరజ • రాత్రి 10:09 వరకు",
-      sunrise:"ఉదయం 6:40", sunset:"సాయంత్రం 5:46",
-      rahu:"ఉదయం 9:27 – 10:50", yamaganda:"మధ్యాహ్నం 1:36 – 3:00",
-      gulika:"ఉదయం 6:40 – 8:04",
-      festival:"ముఖ్యమైన పండుగ / వ్రతం నమోదు కాలేదు."
-    }
-  };
   function loadReference() {
     try {
       const b64 = window.PANCHANG_GZIP_B64;
@@ -45,29 +33,14 @@
     $("weekday").textContent = weekdaysTe[d.getDay()];
     const is2027 = d.getFullYear() === 2027;
     const isHyd = city.value === "Hyderabad";
-    const dec = d.getFullYear()===2026 && d.getMonth()===11 && isHyd ? december2026["12-"+String(d.getDate()).padStart(2,"0")] : null;
-    const r = is2027 && isHyd && referenceReady ? referenceRows.find(x => x.m === d.getMonth()+1 && x.d === d.getDate()) : null;
-    const daily = dec || (r ? {
-      paksha:r.paksha === "K" ? "కృష్ణ పక్షం" : "శుక్ల పక్షం",
-      tithi:(tithiTe[r.tithi] || r.tithi || "—") + (r.tEnd ? " • ముగింపు " + r.tEnd : ""),
-      nakshatra:(nakTe[r.nak.replace(/ /g,"_")] || r.nak || "—") + (r.nEnd ? " • ముగింపు " + r.nEnd : ""),
-      festival:r.notes || "ప్రత్యేక పండుగ / వ్రతం నమోదు లేదు"
-    } : null);
     const set = (id, value) => $(id).textContent = value || "—";
-    if (daily && isHyd) {
-      set("paksha", daily.paksha);
-      set("tithi", daily.tithi);
-      set("nakshatra", daily.nakshatra);
-      set("yoga", daily.yoga || "ధృవీకరణ పెండింగ్");
-      set("karana", daily.karana || "ధృవీకరణ పెండింగ్");
-      set("sunrise", daily.sunrise || "ధృవీకరణ పెండింగ్");
-      set("sunset", daily.sunset || "ధృవీకరణ పెండింగ్");
-      set("rahu", daily.rahu || "ధృవీకరణ పెండింగ్");
-      set("yamaganda", daily.yamaganda || "ధృవీకరణ పెండింగ్");
-      set("gulika", daily.gulika || "ధృవీకరణ పెండింగ్");
-      $("festivalValue").textContent = daily.festival || "ప్రత్యేక పండుగ / వ్రతం నమోదు లేదు";
-      $("dataMessage").textContent = dec ? "డిసెంబర్ 19, 2026 హైదరాబాద్ వివరాలు Drik Panchangతో పోల్చి చేర్చబడ్డాయి. సమయాలు IST." : "హైదరాబాద్ 2027 reference dataset ఆధారంగా తిథి, నక్షత్రం, పక్షం వివరాలు చూపిస్తున్నాం. మిగతా సమయాల డేటా ఇంకా జోడించాల్సి ఉంది.";
-      $("dataStatus").textContent = dec ? "Drik Panchang ఆధారం" : "రిఫరెన్స్ డేటా";
+    if (r && isHyd) {
+      set("paksha", r.paksha === "K" ? "కృష్ణ పక్షం" : "శుక్ల పక్షం");
+      set("tithi", (tithiTe[r.tithi] || r.tithi || "—") + (r.tEnd ? " • ముగింపు " + r.tEnd : ""));
+      set("nakshatra", (nakTe[r.nak.replace(/ /g,"_")] || r.nak || "—") + (r.nEnd ? " • ముగింపు " + r.nEnd : ""));
+      set("festivalValue", r.notes || "ప్రత్యేక పండుగ / వ్రతం నమోదు లేదు");
+      $("dataMessage").textContent = "హైదరాబాద్ 2027 reference dataset ఆధారంగా తిథి, నక్షత్రం, పక్షం వివరాలు చూపిస్తున్నాం. ఇవి స్వతంత్రంగా పూర్తిగా ధృవీకరించిన తుది పంచాంగం కావు.";
+      $("dataStatus").textContent = "రిఫరెన్స్ డేటా";
     } else {
       ["paksha","tithi","nakshatra","yoga","karana","sunrise","sunset","rahu","yamaganda","gulika"].forEach(id => set(id, "డేటా అందుబాటులో లేదు"));
       $("festivalValue").textContent = "ఈ తేదీకి ధృవీకరించిన పండుగ సమాచారం అందుబాటులో లేదు.";
