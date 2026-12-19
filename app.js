@@ -125,4 +125,5 @@
 
   updateDetails();
   renderCalendar();
+  loadReference();
 })();
