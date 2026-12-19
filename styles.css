@@ -8,3 +8,8 @@
 .festival-reference{margin-top:14px;padding:16px 18px;border:1px solid var(--line);border-radius:14px;background:#fff7e9}
 .festival-reference small{display:block;color:#9a8176;font-size:11px;margin-bottom:7px}
 .festival-reference b{display:block;color:#76242b;font-size:14px;line-height:1.8}
+
+.header-actions{display:flex;align-items:center;gap:9px;margin-left:auto}
+.language-label{font-size:10px;color:#f4dca9;white-space:nowrap}
+.language-select{border:1px solid #d6a64b;border-radius:18px;background:#fff8eb;color:#43270b;padding:8px 11px;font:inherit;font-size:11px;font-weight:700}
+@media(max-width:850px){.header-actions{margin-left:auto}.language-label{display:none}}
