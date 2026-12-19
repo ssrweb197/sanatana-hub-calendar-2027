@@ -13,14 +13,41 @@
   const sameDay = (a,b) => a.getFullYear()===b.getFullYear() && a.getMonth()===b.getMonth() && a.getDate()===b.getDate();
   const inRange = d => d >= new Date(2026,11,19) && d <= new Date(2027,11,31);
 
+  const tithiTe = {Navami:"నవమి",Dasami:"దశమి",Ekadasi:"ఏకాదశి",Dwadasi:"ద్వాదశి",Trayodasi:"త్రయోదశి",Chaturdasi:"చతుర్దశి",Pournami:"పౌర్ణమి",Amavasya:"అమావాస్య",Padyami:"పాడ్యమి",Vidiya:"విదియ",Thadiya:"తదియ",Chavithi:"చవితి",Panchami:"పంచమి",Shashti:"షష్ఠి",Saptami:"సప్తమి",Ashtami:"అష్టమి"};
+  const nakTe = {Ashwini:"అశ్విని",Bharani:"భరణి",Krittika:"కృత్తిక",Rohini:"రోహిణి",Mrigashira:"మృగశిర",Ardra:"ఆర్ద్ర",Punarvasu:"పునర్వసు",Pushya:"పుష్యమి",Ashlesha:"ఆశ్లేష",Magha:"మఖ",Purva_Phalguni:"పుబ్బ",Uttara_Phalguni:"ఉత్తర",Hasta:"హస్త",Chitra:"చిత్త",Swati:"స్వాతి",Vishakha:"విశాఖ",Anuradha:"అనూరాధ",Jyeshtha:"జ్యేష్ఠ",Mula:"మూల",Purva_Ashadha:"పూర్వాషాఢ",Uttara_Ashadha:"ఉత్తరాషాఢ",Shravana:"శ్రవణం",Dhanishta:"ధనిష్ఠ",Shatabhisha:"శతభిషం",Purva_Bhadrapada:"పూర్వాభాద్ర",Uttara_Bhadrapada:"ఉత్తరాభాద్ర",Revati:"రేవతి"};
+  let referenceRows = [];
+  let referenceReady = false;
+  function loadReference() {
+    try {
+      const b64 = window.PANCHANG_GZIP_B64;
+      if (!b64 || !("DecompressionStream" in window)) return;
+      const bytes = Uint8Array.from(atob(b64), c => c.charCodeAt(0));
+      new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream("gzip"))).json()
+        .then(rows => { referenceRows = rows; referenceReady = true; updateDetails(); renderCalendar(); })
+        .catch(() => {});
+    } catch (_) {}
+  }
   function updateDetails() {
     const d = selectedDate;
     $("selectedFullDate").textContent = monthsTe[d.getMonth()] + " " + d.getDate() + ", " + d.getFullYear();
     $("weekday").textContent = weekdaysTe[d.getDay()];
-    $("paksha").textContent = "ధృవీకరణ పెండింగ్";
-    $("tithi").textContent = "ధృవీకరణ పెండింగ్";
-    $("nakshatra").textContent = "ధృవీకరణ పెండింగ్";
-    $("dataMessage").textContent = city.options[city.selectedIndex].text + " నగరానికి ఈ తేదీకి సంబంధించిన తిథి, నక్షత్రం, యోగం, కరణం మరియు సమయాల ధృవీకరణ ఇంకా పూర్తికాలేదు. నిర్ధారించని వివరాలను చూపించడం లేదు.";
+    const is2027 = d.getFullYear() === 2027;
+    const isHyd = city.value === "Hyderabad";
+    const r = is2027 && isHyd && referenceReady ? referenceRows.find(x => x.m === d.getMonth()+1 && x.d === d.getDate()) : null;
+    const set = (id, value) => $(id).textContent = value || "—";
+    if (r) {
+      set("paksha", r.paksha === "K" ? "కృష్ణ పక్షం" : "శుక్ల పక్షం");
+      set("tithi", (tithiTe[r.tithi] || r.tithi || "—") + (r.tEnd ? " • ముగింపు " + r.tEnd : ""));
+      set("nakshatra", (nakTe[r.nak.replace(/ /g,"_")] || r.nak || "—") + (r.nEnd ? " • ముగింపు " + r.nEnd : ""));
+      $("festivalValue").textContent = r.notes || "ప్రత్యేక పండుగ / వ్రతం నమోదు లేదు";
+      $("dataMessage").textContent = "హైదరాబాద్ 2027 reference dataset ఆధారంగా తిథి, నక్షత్రం, పక్షం వివరాలు చూపిస్తున్నాం. ఇవి స్వతంత్రంగా పూర్తిగా ధృవీకరించిన తుది పంచాంగం కావు.";
+      $("dataStatus").textContent = "రిఫరెన్స్ డేటా";
+    } else {
+      ["paksha","tithi","nakshatra"].forEach(id => set(id, "డేటా అందుబాటులో లేదు"));
+      $("festivalValue").textContent = "ఈ తేదీకి ధృవీకరించిన పండుగ సమాచారం అందుబాటులో లేదు.";
+      $("dataStatus").textContent = is2027 && !isHyd ? "హైదరాబాద్ రిఫరెన్స్ మాత్రమే" : "డేటా పెండింగ్";
+      $("dataMessage").textContent = !isHyd ? "ఈ రిఫరెన్స్ డేటా హైదరాబాద్‌కు మాత్రమే. ఇతర నగరాలకు స్థానిక పంచాంగ డేటా సిద్ధమైన తర్వాత చూపిస్తాం." : (!is2027 ? "ఈ రిఫరెన్స్ ఫైల్‌లో 2027 సంవత్సరం మాత్రమే ఉంది. డిసెంబర్ 2026 వివరాలు ఇంకా సిద్ధం కాలేదు." : "ఈ తేదీకి reference వివరాలు లోడ్ కాలేదు.");
+    }
   }
 
   function renderCalendar() {
