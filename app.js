@@ -304,7 +304,7 @@
       "Puzzles & Games","Mazes, word searches, Sudoku and brain-teasing puzzles.",
       "Diaries & Journals","Daily diaries, Krishna Wisdom Journal, gratitude and spiritual journals.",
       "Self-Growth & Motivation","Life lessons, positive habits, confidence and personal growth.",
-      "Our own books on Amazon","Discover SANATANA HUB books on Amazon.","Our Books on Amazon ↗"
+      "SANATANA HUB eBooks","Explore our complete SANATANA HUB eBooks collection.","SANATANA HUB eBooks ↗"
     ] : [
       "SANATANA HUB • పుస్తకాలు & జర్నల్స్","సనాతన జ్ఞాన సంపద",
       "ఆధ్యాత్మిక జ్ఞానం నుంచి పిల్లల కథలు, సృజనాత్మక పుస్తకాల వరకు — SANATANA HUB ప్రచురణలను అన్వేషించండి.",
@@ -316,7 +316,7 @@
       "Puzzles & Games","Maze, word search, Sudoku మరియు మెదడుకు పదును పెట్టే పజిల్స్.",
       "Diaries & Journals","Daily diaries, Krishna Wisdom Journal, gratitude మరియు spiritual journals.",
       "Self-Growth & Motivation","జీవిత పాఠాలు, మంచి అలవాట్లు, ఆత్మవిశ్వాసం మరియు వ్యక్తిత్వ వికాసం.",
-      "మా పుస్తకాలు Amazonలో","SANATANA HUB పుస్తకాలను Amazonలో చూడండి.","Our Books on Amazon ↗"
+      "SANATANA HUB eBooks","మా పూర్తి eBooks collection ను ఇక్కడ చూడండి.","SANATANA HUB eBooks ↗"
     ];
     if (bookSection) {
       const nodes = [".books-intro .pill",".books-intro h2",".books-intro p",
