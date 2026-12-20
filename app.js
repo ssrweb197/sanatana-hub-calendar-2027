@@ -444,20 +444,31 @@
 
   // Daily devotional greetings: rotates the existing original site deity artwork.
   const dailyGodImages = [
-    {src:"01-ganesha.png",name:"శ్రీ గణేశుడు",blessing:"విఘ్నాలు తొలగి, విజయాలు కలగాలి"},
-    {src:"02-lakshmi.png",name:"శ్రీ మహాలక్ష్మి",blessing:"సిరిసంపదలు, సంతోషం మీ ఇంట నిండాలి"},
+    {src:"08-shiva.png",name:"పరమశివుడు",blessing:"శాంతి, ఆరోగ్యం, శుభం కలగాలి"},
+    {src:"11-hanuman.png",name:"శ్రీ హనుమంతుడు",blessing:"ధైర్యం, బలం, భక్తి మీకు కలగాలి"},
     {src:"03-saraswati.png",name:"శ్రీ సరస్వతీ దేవి",blessing:"జ్ఞానం, వివేకం మీకు తోడుగా ఉండాలి"},
-    {src:"04-krishna.png",name:"శ్రీకృష్ణుడు",blessing:"ధర్మ మార్గంలో ఆనందంగా సాగండి"},
-    {src:"05-shiva.png",name:"పరమశివుడు",blessing:"శాంతి, ఆరోగ్యం, శుభం కలగాలి"},
-    {src:"06-rama.png",name:"శ్రీరాముడు",blessing:"ధర్మం, ధైర్యం మీకు అండగా ఉండాలి"}
+    {src:"12-dattatreya.png",name:"శ్రీ దత్తాత్రేయ స్వామి",blessing:"గురువుల అనుగ్రహం మీకు కలగాలి"},
+    {src:"09-lakshmi.png",name:"శ్రీ మహాలక్ష్మి",blessing:"సిరిసంపదలు, సంతోషం మీ ఇంట నిండాలి"},
+    {src:"07-venkateswara.png",name:"శ్రీ వేంకటేశ్వర స్వామి",blessing:"శ్రీనివాసుని కృప మీకు కలగాలి"},
+    {src:"file_00000000dba88211981806fc5b19fa90.png",name:"శ్రీ సూర్య భగవానుడు",blessing:"ఆరోగ్యం, తేజస్సు, శుభం కలగాలి"}
   ];
+  function getDailyGodImage(date) {
+    const weekday = date.getDay();
+    if (weekday === 3) {
+      const week = Math.floor(date.getDate() / 7);
+      return week % 2 === 0
+        ? dailyGodImages[2]
+        : {src:"10-ganesha.png",name:"శ్రీ గణేశుడు",blessing:"విఘ్నాలు తొలగి, విజయాలు కలగాలి"};
+    }
+    return dailyGodImages[weekday];
+  }
   const dailyDateLabel = date => new Intl.DateTimeFormat("en-IN",{day:"numeric",month:"short",year:"numeric",timeZone:"Asia/Kolkata"}).format(date);
   let selectedGreetingDate = new Date();
   selectedGreetingDate = new Date(selectedGreetingDate.getFullYear(),selectedGreetingDate.getMonth(),selectedGreetingDate.getDate());
   function renderDailyGreeting(date) {
     selectedGreetingDate = new Date(date.getFullYear(),date.getMonth(),date.getDate());
     const dayNumber = Math.floor(Date.UTC(date.getFullYear(),date.getMonth(),date.getDate())/86400000);
-    const item = dailyGodImages[((dayNumber % dailyGodImages.length)+dailyGodImages.length)%dailyGodImages.length];
+    const item = getDailyGodImage(date);
     $("dailyGodImage").src = item.src;
     $("dailyGodImage").alt = item.name + " — Good Morning";
     $("dailyGodDate").textContent = dailyDateLabel(date);
@@ -474,7 +485,7 @@
     for(let offset=0;offset<30;offset++){
       const date=new Date(today);date.setDate(today.getDate()-offset);
       const dayNumber=Math.floor(Date.UTC(date.getFullYear(),date.getMonth(),date.getDate())/86400000);
-      const item=dailyGodImages[((dayNumber%dailyGodImages.length)+dailyGodImages.length)%dailyGodImages.length];
+      const item=getDailyGodImage(date);
       const button=document.createElement("button");
       button.type="button";button.className="daily-gallery-item";button.dataset.day=String(dayNumber);
       button.setAttribute("aria-pressed",offset===0?"true":"false");
