@@ -48,3 +48,30 @@
 .amazon-featured-cta a{display:inline-block;background:linear-gradient(110deg,#f4c86d,#e4a93e);color:#4b2a12;text-decoration:none;border:1px solid #d99a32;border-radius:28px;padding:14px 26px;font-size:14px;font-weight:800;box-shadow:0 5px 14px #8a561d22}
 .amazon-featured-cta a:hover{filter:brightness(1.04);transform:translateY(-1px)}
 .featured-book .amazon-book-link{display:inline-block;margin-top:12px;padding:9px 14px;border:1px solid #ffe1a0;border-radius:22px;color:#ffe1a0;text-decoration:none;font-size:12px;font-weight:800}
+
+/* Daily devotional greeting cards */
+.daily-devotion{margin-top:20px;padding:26px;background:linear-gradient(145deg,#fffaf0,#fff1d9)}
+.daily-devotion-intro{text-align:center;margin:0 auto 22px;max-width:720px}
+.daily-devotion-intro h2{color:#702832;font-size:26px;margin:10px 0 6px}
+.daily-devotion-intro p{color:#806e65;font-size:13px;line-height:1.8;margin:0}
+.daily-image-card{max-width:520px;margin:0 auto;padding:14px;border:1px solid #ead6b5;border-radius:20px;background:#fff;box-shadow:0 10px 28px #56351b18}
+.daily-image-frame{position:relative;overflow:hidden;border-radius:14px;aspect-ratio:4/5;background:#f4e4c6}
+.daily-image-frame>img{width:100%;height:100%;object-fit:cover;display:block}
+.daily-image-overlay{position:absolute;inset:auto 0 0;padding:48px 18px 18px;text-align:center;color:#fff;background:linear-gradient(transparent,#321a13e8 38%,#321a13f2)}
+.daily-image-overlay span{display:block;font-size:12px;color:#ffe5ad;margin-bottom:8px}
+.daily-image-overlay strong{display:block;font-size:25px;color:#ffe3a0;text-shadow:0 2px 5px #321a13}
+.daily-image-overlay small{display:block;font-size:13px;line-height:1.7;margin:8px auto;color:#fff6e7}
+.daily-image-overlay b{display:inline-block;margin-top:9px;font-size:10px;letter-spacing:2px;color:#f8d58a}
+.daily-image-actions{display:flex;gap:10px;margin-top:13px}
+.daily-image-actions button{flex:1;border:0;border-radius:24px;padding:13px 10px;background:#76242b;color:#fff;font:inherit;font-size:12px;font-weight:800;cursor:pointer}
+.daily-image-actions button+button{background:#176b48}
+.daily-gallery-heading{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:25px 0 13px}
+.daily-gallery-heading h3{margin:0;color:#702832;font-size:17px}
+.daily-gallery-heading span{font-size:11px;color:#927b6d}
+.daily-image-gallery{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.daily-gallery-item{border:1px solid #eadcc8;background:#fff;border-radius:12px;padding:6px;cursor:pointer;text-align:center;color:#702832;font:inherit}
+.daily-gallery-item img{width:100%;aspect-ratio:1/1.15;object-fit:cover;border-radius:8px;display:block}
+.daily-gallery-item span{display:block;font-size:10px;padding:6px 0 2px}
+.daily-gallery-item[aria-pressed="true"]{outline:2px solid #c18a35;background:#fff6e5}
+@media(max-width:700px){.daily-devotion{padding:18px}.daily-image-gallery{grid-template-columns:repeat(3,minmax(0,1fr))}.daily-image-overlay strong{font-size:22px}}
+@media(max-width:420px){.daily-image-actions{flex-direction:column}.daily-image-gallery{grid-template-columns:repeat(2,minmax(0,1fr))}.daily-gallery-heading h3{font-size:15px}}
