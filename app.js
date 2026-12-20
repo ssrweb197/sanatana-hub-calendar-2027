@@ -140,7 +140,7 @@
       set("yamaganda","మధ్యాహ్నం 1:36 – 3:00");
       set("gulika","ఉదయం 6:40 – 8:04");
       $("festivalValue").textContent = language === "en" ? "Panchak, Gandamoola, Ravi Yoga, Vidala Yoga." : "పంచకము, గండమూలం, రవి యోగం, విడాల యోగం.";
-      $("dataMessage").textContent = "డిసెంబర్ 19, 2026 హైదరాబాద్ పంచాంగం Drik Panchang వివరాల ఆధారంగా చేర్చబడింది. అన్ని సమయాలు IST. ఇతర తేదీల వివరాలు ధృవీకరణ తర్వాత చేర్చుతాం.";
+      $("dataMessage").textContent = "డిసెంబర్ 19, 2026 పంచాంగ వివరాలు Drik Panchang ఆధారంగా చేర్చబడ్డాయి. అన్ని సమయాలు IST. ఇతర తేదీల వివరాలు ధృవీకరణ తర్వాత చేర్చుతాం.";
       $("dataStatus").textContent = "Drik Panchang ఆధారం";
     } else if (dec20) {
       set("paksha","శుక్ల పక్షం");
@@ -154,12 +154,12 @@
       set("yamaganda","మధ్యాహ్నం 12:14 – 1:37");
       set("gulika","మధ్యాహ్నం 3:00 – 4:23");
       $("festivalValue").textContent = "మోక్షద ఏకాదశి • వైకుంఠ ఏకాదశి • గీతా జయంతి";
-      $("dataMessage").textContent = "డిసెంబర్ 20, 2026 హైదరాబాద్ పంచాంగ వివరాలు Drik Panchang మరియు KalPanchangతో పోల్చి చేర్చబడ్డాయి. వేర్వేరు మూలాల్లో కొన్ని సమయాలకు 1 నిమిషం తేడా ఉంది. అన్ని సమయాలు IST.";
+      $("dataMessage").textContent = "డిసెంబర్ 20, 2026 పంచాంగ వివరాలు Drik Panchang మరియు KalPanchangతో పోల్చి చేర్చబడ్డాయి. వేర్వేరు మూలాల్లో కొన్ని సమయాలకు 1 నిమిషం తేడా ఉంది. అన్ని సమయాలు IST.";
       $("dataStatus").textContent = "పోల్చి పరిశీలించిన డేటా";
     } else if (decOther) {
       ["paksha","tithi","nakshatra","yoga","karana","sunrise","sunset","rahu","yamaganda","gulika"].forEach(id => set(id, decOther[id]));
       $("festivalValue").textContent = language === "en" ? translateValue(decOther.festival) : decOther.festival;
-      $("dataMessage").textContent = "డిసెంబర్ " + d.getDate() + ", 2026 హైదరాబాద్ పంచాంగం Drik Panchang రోజువారీ వివరాల ఆధారంగా చేర్చబడింది. అన్ని సమయాలు IST. ప్రచురణకు ముందు స్థానిక పంచాంగకర్తతో ముఖ్యమైన వ్రత తేదీలను ధృవీకరించండి.";
+      $("dataMessage").textContent = "డిసెంబర్ " + d.getDate() + ", 2026 పంచాంగం Drik Panchang రోజువారీ వివరాల ఆధారంగా చేర్చబడింది. అన్ని సమయాలు IST. ప్రచురణకు ముందు స్థానిక పంచాంగకర్తతో ముఖ్యమైన వ్రత తేదీలను ధృవీకరించండి.";
       $("dataStatus").textContent = "Drik Panchang ఆధారం";
     } else if (d.getFullYear()===2027 && d.getMonth()===1 && isHyd && window.FEBRUARY2027_DETAILS) {
       const f = window.FEBRUARY2027_DETAILS[d.getDate()];
@@ -218,13 +218,13 @@
       }
       set("yamaganda", periods.yamaganda); set("gulika", periods.gulika);
       $("festivalValue").textContent = language === "en" ? translateValue((jan && jan[4]) || (r && r.notes) || "ప్రత్యేక పండుగ / వ్రతం నమోదు లేదు") : ((jan && jan[4]) || (r && r.notes) || "ప్రత్యేక పండుగ / వ్రతం నమోదు లేదు");
-      $("dataMessage").textContent = "యమగండం, గుళిక కాలం హైదరాబాద్‌కు NOAA సూర్యోదయ–సూర్యాస్తమయ గణన ఆధారంగా అంచనా లెక్కలు. మిగతా పంచాంగ వివరాలు reference dataset ఆధారంగా; తుది పంచాంగంగా పరిగణించవద్దు.";
+      $("dataMessage").textContent = "యమగండం, గుళిక కాలం సూర్యోదయ–సూర్యాస్తమయ గణన ఆధారంగా అంచనా లెక్కలు. మిగతా పంచాంగ వివరాలు reference dataset ఆధారంగా; తుది పంచాంగంగా పరిగణించవద్దు.";
       $("dataStatus").textContent = "కాలాలు గణన ఆధారితం • పరిశీలన అవసరం";
     } else {
       ["paksha","tithi","nakshatra","yoga","karana","sunrise","sunset","rahu","yamaganda","gulika"].forEach(id => set(id, "డేటా అందుబాటులో లేదు"));
       $("festivalValue").textContent = language === "en" ? "Verified festival information is not available for this date." : "ఈ తేదీకి ధృవీకరించిన పండుగ సమాచారం అందుబాటులో లేదు.";
-      $("dataStatus").textContent = is2027 && !isHyd ? "హైదరాబాద్ రిఫరెన్స్ మాత్రమే" : "డేటా పెండింగ్";
-      $("dataMessage").textContent = !isHyd ? "ఈ రిఫరెన్స్ డేటా హైదరాబాద్‌కు మాత్రమే. ఇతర నగరాలకు స్థానిక పంచాంగ డేటా సిద్ధమైన తర్వాత చూపిస్తాం." : (!is2027 ? "ఈ రిఫరెన్స్ ఫైల్‌లో 2027 సంవత్సరం మాత్రమే ఉంది. డిసెంబర్ 2026 వివరాలు ఇంకా సిద్ధం కాలేదు." : "ఈ తేదీకి reference వివరాలు లోడ్ కాలేదు.");
+      $("dataStatus").textContent = is2027 && !isHyd ? "ప్రాంతీయ రిఫరెన్స్ మాత్రమే" : "డేటా పెండింగ్";
+      $("dataMessage").textContent = !isHyd ? "ఈ రిఫరెన్స్ డేటా ఎంచుకున్న ప్రాంతానికి మాత్రమే." : (!is2027 ? "ఈ రిఫరెన్స్ ఫైల్‌లో 2027 సంవత్సరం మాత్రమే ఉంది. డిసెంబర్ 2026 వివరాలు ఇంకా సిద్ధం కాలేదు." : "ఈ తేదీకి reference వివరాలు లోడ్ కాలేదు.");
     }
   }
 
