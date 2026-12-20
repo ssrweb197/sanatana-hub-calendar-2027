@@ -444,6 +444,9 @@
 
   // Daily devotional greetings: rotates the existing original site deity artwork.
   function getDailyGodImage(date) {
+    if (date.getFullYear() === 2026 && date.getMonth() === 11 && date.getDate() === 20) {
+      return {src:"vaikuntha-ekadashi-2026.webp",name:"వైకుంఠ ఏకాదశి & గీతా జయంతి",blessing:"శ్రీమహావిష్ణువు అనుగ్రహం, భగవద్గీత జ్ఞానం మీకు కలగాలి"};
+    }
     const weekday = date.getDay();
     const alternate = Math.floor((date.getDate() - 1) / 7) % 2;
     const schedule = {
@@ -477,6 +480,13 @@
   }
   function buildDailyGallery() {
     const gallery = $("dailyImageGallery");
+    const toggleGallery = $("toggleDailyGallery");
+    if (toggleGallery) toggleGallery.addEventListener("click", () => {
+      const opening = gallery.hidden;
+      gallery.hidden = !opening;
+      toggleGallery.setAttribute("aria-expanded", String(opening));
+      toggleGallery.textContent = opening ? "చిత్రాలు దాచండి −" : "మరిన్ని చిత్రాలు చూడండి +";
+    });
     const today = new Date();
     today.setHours(0,0,0,0);
     for(let offset=0;offset<30;offset++){
