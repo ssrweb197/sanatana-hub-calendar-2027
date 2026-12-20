@@ -161,6 +161,24 @@
       $("festivalValue").textContent = language === "en" ? translateValue(decOther.festival) : decOther.festival;
       $("dataMessage").textContent = "డిసెంబర్ " + d.getDate() + ", 2026 హైదరాబాద్ పంచాంగం Drik Panchang రోజువారీ వివరాల ఆధారంగా చేర్చబడింది. అన్ని సమయాలు IST. ప్రచురణకు ముందు స్థానిక పంచాంగకర్తతో ముఖ్యమైన వ్రత తేదీలను ధృవీకరించండి.";
       $("dataStatus").textContent = "Drik Panchang ఆధారం";
+    } else if (d.getFullYear()===2027 && d.getMonth()===1 && isHyd && window.FEBRUARY2027_DETAILS) {
+      const f = window.FEBRUARY2027_DETAILS[d.getDate()];
+      const periods = getHyderabadDayPeriods(d);
+      set("paksha", f.paksha);
+      set("tithi", f.tithi);
+      set("nakshatra", f.nakshatra);
+      set("yoga", "ఈ నెల reference PDFలో లేదు");
+      set("karana", "ఈ నెల reference PDFలో లేదు");
+      set("sunrise", "ఉదయం 6:35 – 6:48 (నెలవారీ పరిధి)");
+      set("sunset", "సాయంత్రం 6:11 – 6:22 (నెలవారీ పరిధి)");
+      set("rahu", f.rahu);
+      set("yamaganda", "అంచనా: " + periods.yamaganda);
+      set("gulika", "అంచనా: " + periods.gulika);
+      if ($("varjyam")) set("varjyam", f.varjyam);
+      if ($("amrita")) set("amrita", f.amrita);
+      $("festivalValue").textContent = f.festival || "ప్రత్యేక పండుగ / వ్రతం నమోదు లేదు";
+      $("dataMessage").textContent = "ఫిబ్రవరి 2027 వివరాలు మీరు అందించిన తెలుగు సంపద నెలవారీ PDF నుంచి నమోదు చేశాం. రాహుకాలం, వర్జ్యం, అమృతకాలం మూల PDF ప్రకారం. యమగండం, గుళిక అంచనా గణనలు మాత్రమే. సూర్యోదయం/సూర్యాస్తమయం నెలవారీ పరిధి; రోజువారీ విలువలు కావు. యోగం, కరణం PDFలో లేవు.";
+      $("dataStatus").textContent = "ఫిబ్రవరి PDF ఆధారం • కొన్ని వివరాలు అంచనా";
     } else if (d.getFullYear()===2027 && d.getMonth()===0 && isHyd && window.JANUARY2027_DETAILS) {
       const j = window.JANUARY2027_DETAILS[d.getDate()];
       const periods = getHyderabadDayPeriods(d);
