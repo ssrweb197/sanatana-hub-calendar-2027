@@ -443,24 +443,21 @@
 
 
   // Daily devotional greetings: rotates the existing original site deity artwork.
-  const dailyGodImages = [
-    {src:"08-shiva.png",name:"పరమశివుడు",blessing:"శాంతి, ఆరోగ్యం, శుభం కలగాలి"},
-    {src:"11-hanuman.png",name:"శ్రీ హనుమంతుడు",blessing:"ధైర్యం, బలం, భక్తి మీకు కలగాలి"},
-    {src:"03-saraswati.png",name:"శ్రీ సరస్వతీ దేవి",blessing:"జ్ఞానం, వివేకం మీకు తోడుగా ఉండాలి"},
-    {src:"12-dattatreya.png",name:"శ్రీ దత్తాత్రేయ స్వామి",blessing:"గురువుల అనుగ్రహం మీకు కలగాలి"},
-    {src:"09-lakshmi.png",name:"శ్రీ మహాలక్ష్మి",blessing:"సిరిసంపదలు, సంతోషం మీ ఇంట నిండాలి"},
-    {src:"07-venkateswara.png",name:"శ్రీ వేంకటేశ్వర స్వామి",blessing:"శ్రీనివాసుని కృప మీకు కలగాలి"},
-    {src:"file_00000000dba88211981806fc5b19fa90.png",name:"శ్రీ సూర్య భగవానుడు",blessing:"ఆరోగ్యం, తేజస్సు, శుభం కలగాలి"}
-  ];
   function getDailyGodImage(date) {
     const weekday = date.getDay();
-    if (weekday === 3) {
-      const week = Math.floor(date.getDate() / 7);
-      return week % 2 === 0
-        ? dailyGodImages[2]
-        : {src:"10-ganesha.png",name:"శ్రీ గణేశుడు",blessing:"విఘ్నాలు తొలగి, విజయాలు కలగాలి"};
-    }
-    return dailyGodImages[weekday];
+    const alternate = Math.floor((date.getDate() - 1) / 7) % 2;
+    const schedule = {
+      0: {src:"file_00000000dba88211981806fc5b19fa90.png",name:"శ్రీ సూర్య భగవానుడు",blessing:"ఆరోగ్యం, తేజస్సు, శుభం కలగాలి"},
+      1: {src:"08-shiva.png",name:"పరమశివుడు",blessing:"శాంతి, ఆరోగ్యం, శుభం కలగాలి"},
+      2: {src:"11-hanuman.png",name:"శ్రీ హనుమంతుడు",blessing:"ధైర్యం, బలం, భక్తి మీకు కలగాలి"},
+      3: alternate === 0
+        ? {src:"03-saraswati.png",name:"శ్రీ సరస్వతీ దేవి",blessing:"జ్ఞానం, వివేకం మీకు తోడుగా ఉండాలి"}
+        : {src:"10-ganesha.png",name:"శ్రీ గణేశుడు",blessing:"విఘ్నాలు తొలగి, విజయాలు కలగాలి"},
+      4: {src:"12-dattatreya.png",name:"శ్రీ దత్తాత్రేయ స్వామి",blessing:"గురువుల అనుగ్రహం మీకు కలగాలి"},
+      5: {src:"09-lakshmi.png",name:"శ్రీ మహాలక్ష్మి",blessing:"సిరిసంపదలు, సంతోషం మీ ఇంట నిండాలి"},
+      6: {src:"07-venkateswara.png",name:"శ్రీ వేంకటేశ్వర స్వామి",blessing:"శ్రీనివాసుని కృప మీకు కలగాలి"}
+    };
+    return schedule[weekday];
   }
   const dailyDateLabel = date => new Intl.DateTimeFormat("en-IN",{day:"numeric",month:"short",year:"numeric",timeZone:"Asia/Kolkata"}).format(date);
   let selectedGreetingDate = new Date();
