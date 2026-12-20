@@ -441,6 +441,84 @@
     window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(() => {}));
   }
 
+
+  // Daily devotional greetings: rotates the existing original site deity artwork.
+  const dailyGodImages = [
+    {src:"01-ganesha.png",name:"శ్రీ గణేశుడు",blessing:"విఘ్నాలు తొలగి, విజయాలు కలగాలి"},
+    {src:"02-lakshmi.png",name:"శ్రీ మహాలక్ష్మి",blessing:"సిరిసంపదలు, సంతోషం మీ ఇంట నిండాలి"},
+    {src:"03-saraswati.png",name:"శ్రీ సరస్వతీ దేవి",blessing:"జ్ఞానం, వివేకం మీకు తోడుగా ఉండాలి"},
+    {src:"04-krishna.png",name:"శ్రీకృష్ణుడు",blessing:"ధర్మ మార్గంలో ఆనందంగా సాగండి"},
+    {src:"05-shiva.png",name:"పరమశివుడు",blessing:"శాంతి, ఆరోగ్యం, శుభం కలగాలి"},
+    {src:"06-rama.png",name:"శ్రీరాముడు",blessing:"ధర్మం, ధైర్యం మీకు అండగా ఉండాలి"}
+  ];
+  const dailyDateLabel = date => new Intl.DateTimeFormat("en-IN",{day:"numeric",month:"short",year:"numeric",timeZone:"Asia/Kolkata"}).format(date);
+  let selectedGreetingDate = new Date();
+  selectedGreetingDate = new Date(selectedGreetingDate.getFullYear(),selectedGreetingDate.getMonth(),selectedGreetingDate.getDate());
+  function renderDailyGreeting(date) {
+    selectedGreetingDate = new Date(date.getFullYear(),date.getMonth(),date.getDate());
+    const dayNumber = Math.floor(Date.UTC(date.getFullYear(),date.getMonth(),date.getDate())/86400000);
+    const item = dailyGodImages[((dayNumber % dailyGodImages.length)+dailyGodImages.length)%dailyGodImages.length];
+    $("dailyGodImage").src = item.src;
+    $("dailyGodImage").alt = item.name + " — Good Morning";
+    $("dailyGodDate").textContent = dailyDateLabel(date);
+    $("dailyGodGreeting").textContent = "శుభోదయం • Good Morning";
+    $("dailyGodBlessing").textContent = item.blessing;
+    document.querySelectorAll(".daily-gallery-item").forEach(button => {
+      button.setAttribute("aria-pressed",button.dataset.day===String(dayNumber)?"true":"false");
+    });
+  }
+  function buildDailyGallery() {
+    const gallery = $("dailyImageGallery");
+    const today = new Date();
+    today.setHours(0,0,0,0);
+    for(let offset=0;offset<30;offset++){
+      const date=new Date(today);date.setDate(today.getDate()-offset);
+      const dayNumber=Math.floor(Date.UTC(date.getFullYear(),date.getMonth(),date.getDate())/86400000);
+      const item=dailyGodImages[((dayNumber%dailyGodImages.length)+dailyGodImages.length)%dailyGodImages.length];
+      const button=document.createElement("button");
+      button.type="button";button.className="daily-gallery-item";button.dataset.day=String(dayNumber);
+      button.setAttribute("aria-pressed",offset===0?"true":"false");
+      const img=document.createElement("img");img.src=item.src;img.alt=item.name;img.loading="lazy";
+      const label=document.createElement("span");label.textContent=dailyDateLabel(date);
+      button.append(img,label);
+      button.addEventListener("click",()=>renderDailyGreeting(date));
+      gallery.appendChild(button);
+    }
+    renderDailyGreeting(today);
+  }
+  $("downloadGodImage").addEventListener("click",()=>{
+    const image=$("dailyGodImage");
+    if(!image.complete || !image.naturalWidth){alert("Image is still loading. Please try again.");return;}
+    const canvas=document.createElement("canvas");canvas.width=900;canvas.height=1125;
+    const ctx=canvas.getContext("2d");
+    const scale=Math.max(canvas.width/image.naturalWidth,canvas.height/image.naturalHeight);
+    const w=image.naturalWidth*scale,h=image.naturalHeight*scale;
+    ctx.drawImage(image,(canvas.width-w)/2,(canvas.height-h)/2,w,h);
+    const gradient=ctx.createLinearGradient(0,650,0,1125);
+    gradient.addColorStop(0,"rgba(35,17,12,0)");gradient.addColorStop(.38,"rgba(35,17,12,.82)");gradient.addColorStop(1,"rgba(35,17,12,.94)");
+    ctx.fillStyle=gradient;ctx.fillRect(0,600,900,525);
+    ctx.textAlign="center";ctx.fillStyle="#ffe5ad";ctx.font="30px sans-serif";
+    ctx.fillText($("dailyGodDate").textContent,450,770);
+    ctx.fillStyle="#ffe0a0";ctx.font="bold 58px sans-serif";
+    ctx.fillText("శుభోదయం • Good Morning",450,865);
+    ctx.fillStyle="#fff7e8";ctx.font="32px sans-serif";
+    ctx.fillText($("dailyGodBlessing").textContent,450,935,{});
+    ctx.fillStyle="#f8d58a";ctx.font="bold 25px sans-serif";
+    ctx.fillText("SANATANA HUB",450,1040);
+    canvas.toBlob(blob=>{
+      if(!blob){alert("Could not create the image. Please try again.");return;}
+      const url=URL.createObjectURL(blob);const a=document.createElement("a");
+      a.href=url;a.download="sanatana-hub-good-morning.png";a.click();
+      setTimeout(()=>URL.revokeObjectURL(url),1500);
+    },"image/png");
+  });
+  $("shareGodImage").addEventListener("click",()=>{
+    const text="శుభోదయం • Good Morning 🙏\n"+$("dailyGodBlessing").textContent+"\nSANATANA HUB";
+    const url=location.href.split("#")[0]+"#dailyImages";
+    window.open("https://wa.me/?text="+encodeURIComponent(text+"\n"+url),"_blank","noopener");
+  });
+  buildDailyGallery();
+
   applyLanguage();
   updateDetails();
   renderCalendar();
