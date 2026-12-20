@@ -502,7 +502,7 @@
     ctx.fillStyle="#ffe0a0";ctx.font="bold 58px sans-serif";
     ctx.fillText("శుభోదయం • Good Morning",450,865);
     ctx.fillStyle="#fff7e8";ctx.font="32px sans-serif";
-    ctx.fillText($("dailyGodBlessing").textContent,450,935,{});
+    ctx.fillText($("dailyGodBlessing").textContent,450,935);
     ctx.fillStyle="#f8d58a";ctx.font="bold 25px sans-serif";
     ctx.fillText("SANATANA HUB",450,1040);
     canvas.toBlob(blob=>{
