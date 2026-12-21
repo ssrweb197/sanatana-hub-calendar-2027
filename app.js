@@ -427,12 +427,24 @@
         alert("To install, open your browser menu and choose 'Add to Home screen' or 'Install app'.");
         return;
       }
+      if (typeof window.gtag === "function") {
+        window.gtag("event", "pwa_install_button_click", { event_category: "PWA" });
+      }
       deferredInstallPrompt.prompt();
-      await deferredInstallPrompt.userChoice;
+      const installChoice = await deferredInstallPrompt.userChoice;
+      if (typeof window.gtag === "function") {
+        window.gtag("event", "pwa_install_prompt_result", {
+          event_category: "PWA",
+          result: installChoice && installChoice.outcome ? installChoice.outcome : "unknown"
+        });
+      }
       deferredInstallPrompt = null;
       installButton.hidden = true;
     });
     window.addEventListener("appinstalled", () => {
+      if (typeof window.gtag === "function") {
+        window.gtag("event", "pwa_install", { event_category: "PWA" });
+      }
       deferredInstallPrompt = null;
       installButton.hidden = true;
     });
