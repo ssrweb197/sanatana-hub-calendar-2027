@@ -114,3 +114,9 @@
 .footer-nav a:hover,.footer-contact a:hover{text-decoration:underline;color:#f5d58b}
 .footer-bottom{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid #ffffff2b;padding:16px 0 4px;color:#c4d0da;font-size:10px;line-height:1.7}
 @media(max-width:700px){.site-footer{padding:0 16px}.footer-inner{padding:27px 4px 16px}.footer-main{grid-template-columns:1fr;gap:24px;padding-bottom:23px}.footer-about p{margin-top:12px}.footer-nav{gap:9px}.footer-bottom{flex-direction:column;gap:5px}}
+
+/* Mobile navigation: wrap labels instead of clipping the last item. */
+@media(max-width:850px){.nav{order:3;flex:1 0 100%;width:100%;justify-content:center;align-items:center;flex-wrap:wrap;overflow:visible;white-space:normal;gap:5px 14px;padding:4px 0}.nav a{white-space:normal;flex:0 0 auto;padding:7px 1px;font-size:11px;line-height:1.5}}
+@media(max-width:480px){.nav{gap:4px 10px}.nav a{font-size:10px;padding:6px 0}.header-actions{flex:0 0 auto}}
+.info-grid > div[hidden]{display:none!important}
+#vaikunthaEkadashi[hidden]{display:none!important}
