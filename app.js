@@ -516,13 +516,13 @@
     gradient.addColorStop(0,"rgba(35,17,12,0)");gradient.addColorStop(.38,"rgba(35,17,12,.82)");gradient.addColorStop(1,"rgba(35,17,12,.94)");
     ctx.fillStyle=gradient;ctx.fillRect(0,600,900,525);
     ctx.textAlign="center";ctx.fillStyle="#ffe5ad";ctx.font="30px sans-serif";
-    ctx.fillText($("dailyGodDate").textContent,450,770);
+    ctx.fillText($("dailyGodDate").textContent,450,800);
     ctx.fillStyle="#ffe0a0";ctx.font="bold 58px sans-serif";
-    ctx.fillText("శుభోదయం • Good Morning",450,865);
+    ctx.fillText("శుభోదయం • Good Morning",450,895);
     ctx.fillStyle="#fff7e8";ctx.font="32px sans-serif";
-    ctx.fillText($("dailyGodBlessing").textContent,450,935);
+    ctx.fillText($("dailyGodBlessing").textContent,450,970);
     ctx.fillStyle="#f8d58a";ctx.font="bold 25px sans-serif";
-    ctx.fillText("SANATANA HUB",450,1040);
+    ctx.fillText("SANATANA HUB",450,1080);
     canvas.toBlob(blob=>{
       if(!blob){alert("Could not create the image. Please try again.");return;}
       const url=URL.createObjectURL(blob);const a=document.createElement("a");
