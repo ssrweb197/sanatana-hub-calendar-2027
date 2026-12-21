@@ -33,145 +33,118 @@
 <section class="source-list"><h2 id="sourceTitle">ప్రశ్నలకు ఆధార గ్రంథం</h2><p id="sourceDesc">ఈ ప్రశ్నలు భగవద్గీత శ్లోకాల ఆధారంగా స్వంత మాటల్లో రూపొందించబడ్డాయి.</p><ul><li><a href="https://www.gitasupersite.iitk.ac.in/" target="_blank" rel="noopener">IIT Kanpur — Gita Supersite</a> (శ్లోకాలు, పాఠాంతరాలు, వ్యాఖ్యానాల పరిశీలన కోసం)</li><li><a href="https://www.gitasupersite.iitk.ac.in/srimad" target="_blank" rel="noopener">శ్రీమద్భగవద్గీత పాఠ్యం</a></li></ul><small id="sourceNote">వివిధ వ్యాఖ్యానాల్లో భావ వివరణలో స్వల్ప తేడాలు ఉండవచ్చు.</small></section>
 </main>
 <script>
-const sets={
+const bank={
+te:{
 beginner:{label:"ప్రారంభ స్థాయి",items:[
-{q:"భగవద్గీతలో శ్రీకృష్ణుడు అర్జునుడికి ప్రధానంగా ఏది బోధిస్తాడు?",a:["ధర్మం, కర్తవ్యం మరియు ఆత్మజ్ఞానం","రాజ్యపాలన మాత్రమే","యుద్ధ విద్య మాత్రమే","వ్యాపార విద్య"],c:0,ref:"అధ్యాయం 2 — సాంఖ్య యోగం",v:"శ్రీకృష్ణుడు అర్జునుడికి ఆత్మ స్వరూపం, ధర్మబద్ధమైన కర్తవ్యం గురించి బోధిస్తాడు."},
-{q:"‘కర్మణ్యేవాధికారస్తే’ అనే ప్రసిద్ధ శ్లోకం ఏ అధ్యాయంలో ఉంది?",a:["1వ అధ్యాయం","2వ అధ్యాయం","4వ అధ్యాయం","18వ అధ్యాయం"],c:1,ref:"2.47",v:"మనిషికి కర్మ చేయడంలోనే అధికారం ఉందని, ఫలితంపై ఆసక్తి బంధనానికి దారితీయకూడదని ఈ శ్లోకం బోధిస్తుంది."},
-{q:"భగవద్గీతలో అర్జునుడికి ఉపదేశం చేసినది ఎవరు?",a:["భీష్ముడు","విదురుడు","శ్రీకృష్ణుడు","ద్రోణాచార్యుడు"],c:2,ref:"భగవద్గీత — సమగ్ర సందర్భం",v:"కురుక్షేత్ర యుద్ధభూమిలో శ్రీకృష్ణుడు అర్జునుడికి గీతా బోధ చేశాడు."},
-{q:"‘యదా యదా హి ధర్మస్య’ శ్లోకం ఏ విషయాన్ని తెలియజేస్తుంది?",a:["ధర్మం క్షీణించినప్పుడు దైవ అవతరణ","విద్య ప్రాముఖ్యత మాత్రమే","దానధర్మం మాత్రమే","యజ్ఞ విధానం మాత్రమే"],c:0,ref:"4.7–4.8",v:"ధర్మానికి హాని కలిగి అధర్మం పెరిగినప్పుడు ధర్మ స్థాపన కోసం భగవంతుడు అవతరిస్తాడని ఈ శ్లోకాలు చెబుతాయి."},
-{q:"భగవద్గీతలో మొత్తం ఎన్ని అధ్యాయాలు ఉన్నాయి?",a:["10","12","18","20"],c:2,ref:"భగవద్గీత నిర్మాణం",v:"భగవద్గీతలో 18 అధ్యాయాలు ఉన్నాయి."}]},
+["భగవద్గీతలో శ్రీకృష్ణుడు అర్జునుడికి ప్రధానంగా ఏది బోధిస్తాడు?",["ధర్మం, కర్తవ్యం మరియు ఆత్మజ్ఞానం","రాజ్యపాలన మాత్రమే","యుద్ధ విద్య మాత్రమే","వ్యాపార విద్య"],0,"అధ్యాయం 2 — సాంఖ్య యోగం","శ్రీకృష్ణుడు ఆత్మ స్వరూపం, ధర్మబద్ధమైన కర్తవ్యం గురించి బోధిస్తాడు."],
+["‘కర్మణ్యేవాధికారస్తే’ అనే ప్రసిద్ధ శ్లోకం ఏ అధ్యాయంలో ఉంది?",["1వ అధ్యాయం","2వ అధ్యాయం","4వ అధ్యాయం","18వ అధ్యాయం"],1,"2.47","కర్మ చేయడంలోనే అధికారం ఉందని, ఫలితంపై ఆసక్తి చూపకూడదని ఈ శ్లోకం బోధిస్తుంది."],
+["భగవద్గీతలో అర్జునుడికి ఉపదేశం చేసినది ఎవరు?",["భీష్ముడు","విదురుడు","శ్రీకృష్ణుడు","ద్రోణాచార్యుడు"],2,"భగవద్గీత — సమగ్ర సందర్భం","కురుక్షేత్ర యుద్ధభూమిలో శ్రీకృష్ణుడు అర్జునుడికి గీతా బోధ చేశాడు."],
+["‘యదా యదా హి ధర్మస్య’ శ్లోకం ఏ విషయాన్ని తెలియజేస్తుంది?",["ధర్మం క్షీణించినప్పుడు దైవ అవతరణ","విద్య ప్రాముఖ్యత మాత్రమే","దానధర్మం మాత్రమే","యజ్ఞ విధానం మాత్రమే"],0,"4.7–4.8","ధర్మ స్థాపన కోసం భగవంతుడు అవతరిస్తాడని ఈ శ్లోకాలు చెబుతాయి."],
+["భగవద్గీతలో మొత్తం ఎన్ని అధ్యాయాలు ఉన్నాయి?",["10","12","18","20"],2,"భగవద్గీత నిర్మాణం","భగవద్గీతలో 18 అధ్యాయాలు ఉన్నాయి."]]},
 intermediate:{label:"మధ్యస్థ స్థాయి",items:[
-{q:"‘ఉద్ధరేదాత్మనాత్మానం’ అనే బోధ ఏ అధ్యాయంలో కనిపిస్తుంది?",a:["2వ అధ్యాయం","6వ అధ్యాయం","9వ అధ్యాయం","12వ అధ్యాయం"],c:1,ref:"6.5",v:"మనిషి తన మనస్సు, ఆత్మశక్తి ద్వారా తనను తాను ఉన్నత స్థితికి తీసుకెళ్లాలని ఈ శ్లోకం సూచిస్తుంది."},
-{q:"‘అనన్యాశ్చింతయంతో మాం’ శ్లోకం ఏ అధ్యాయంలో ఉంది?",a:["4వ అధ్యాయం","7వ అధ్యాయం","9వ అధ్యాయం","15వ అధ్యాయం"],c:2,ref:"9.22",v:"ఏకాగ్ర భక్తితో భగవంతుని ఆశ్రయించే వారి యోగక్షేమాన్ని తానే చూసుకుంటానని శ్రీకృష్ణుడు చెబుతాడు."},
-{q:"గీతలో ‘స్థితప్రజ్ఞుడు’ అనే భావం ప్రధానంగా ఏ అధ్యాయంలో వివరించబడింది?",a:["2వ అధ్యాయం","5వ అధ్యాయం","11వ అధ్యాయం","17వ అధ్యాయం"],c:0,ref:"2.54–2.72",v:"స్థిరమైన జ్ఞానం కలిగిన వ్యక్తి లక్షణాలను రెండవ అధ్యాయంలోని శ్లోకాలు వివరిస్తాయి."},
-{q:"భగవద్గీతలో విశ్వరూప దర్శన యోగం ఏ అధ్యాయం?",a:["7వ అధ్యాయం","9వ అధ్యాయం","11వ అధ్యాయం","13వ అధ్యాయం"],c:2,ref:"11వ అధ్యాయం",v:"11వ అధ్యాయంలో అర్జునుడు శ్రీకృష్ణుని విశ్వరూపాన్ని దర్శిస్తాడు."},
-{q:"‘భక్త్యా మామభిజానాతి’ అనే భావం దేనిని ప్రధాన మార్గంగా చెబుతుంది?",a:["భక్తి ద్వారా పరమాత్మను తెలుసుకోవడం","సంపద సంపాదించడం","శరీర బలం పెంచడం","కేవలం వాదించడం"],c:0,ref:"18.55",v:"భక్తి ద్వారా పరమాత్మ స్వరూపాన్ని యథార్థంగా తెలుసుకోవచ్చని ఈ శ్లోకం బోధిస్తుంది."}]},
+["‘ఉద్ధరేదాత్మనాత్మానం’ అనే బోధ ఏ అధ్యాయంలో కనిపిస్తుంది?",["2వ అధ్యాయం","6వ అధ్యాయం","9వ అధ్యాయం","12వ అధ్యాయం"],1,"6.5","మనిషి తనను తాను ఉన్నత స్థితికి తీసుకెళ్లాలని ఈ శ్లోకం సూచిస్తుంది."],
+["‘అనన్యాశ్చింతయంతో మాం’ శ్లోకం ఏ అధ్యాయంలో ఉంది?",["4వ అధ్యాయం","7వ అధ్యాయం","9వ అధ్యాయం","15వ అధ్యాయం"],2,"9.22","ఏకాగ్ర భక్తితో భగవంతుని ఆశ్రయించే వారి యోగక్షేమాన్ని తానే చూసుకుంటానని శ్రీకృష్ణుడు చెబుతాడు."],
+["‘స్థితప్రజ్ఞుడు’ అనే భావం ప్రధానంగా ఏ అధ్యాయంలో వివరించబడింది?",["2వ అధ్యాయం","5వ అధ్యాయం","11వ అధ్యాయం","17వ అధ్యాయం"],0,"2.54–2.72","స్థిరమైన జ్ఞానం కలిగిన వ్యక్తి లక్షణాలను రెండవ అధ్యాయం వివరిస్తుంది."],
+["విశ్వరూప దర్శన యోగం ఏ అధ్యాయం?",["7వ అధ్యాయం","9వ అధ్యాయం","11వ అధ్యాయం","13వ అధ్యాయం"],2,"11వ అధ్యాయం","11వ అధ్యాయంలో అర్జునుడు శ్రీకృష్ణుని విశ్వరూపాన్ని దర్శిస్తాడు."],
+["‘భక్త్యా మామభిజానాతి’ అనే భావం దేనిని ప్రధాన మార్గంగా చెబుతుంది?",["భక్తి ద్వారా పరమాత్మను తెలుసుకోవడం","సంపద సంపాదించడం","శరీర బలం పెంచడం","కేవలం వాదించడం"],0,"18.55","భక్తి ద్వారా పరమాత్మ స్వరూపాన్ని తెలుసుకోవచ్చని ఈ శ్లోకం బోధిస్తుంది."]]},
 advanced:{label:"ఉన్నత స్థాయి",items:[
-{q:"‘నాసతో విద్యతే భావో నాభావో విద్యతే సతః’ ఏ శ్లోక సంఖ్య?",a:["2.16","2.20","2.47","4.7"],c:0,ref:"2.16",v:"అసత్తుకు స్థిరమైన ఉనికి లేదని, సత్తుకు లేమి లేదని ఈ శ్లోకం వివరిస్తుంది."},
-{q:"‘వాసాంసి జీర్ణాని యథా విహాయ’ అనే ఉపమానం దేనిని వివరిస్తుంది?",a:["యజ్ఞ ఫలితం","ఆత్మ పాత శరీరాన్ని విడిచి కొత్త శరీరాన్ని స్వీకరించడం","ధ్యాన పద్ధతి","భక్తి లక్షణం"],c:1,ref:"2.22",v:"మనిషి పాత వస్త్రాలను విడిచి కొత్తవాటిని ధరించినట్లు ఆత్మ పాత శరీరాన్ని విడిచి మరొక శరీరాన్ని స్వీకరిస్తుందని ఉపమానం."},
-{q:"‘త్రైగుణ్యవిషయా వేదాః’ అనే వాక్యం ఏ శ్లోకంలో ఉంది?",a:["2.45","3.19","6.10","9.22"],c:0,ref:"2.45",v:"వేదాల కర్మకాండ సంబంధిత త్రిగుణ పరిధిని అధిగమించి ద్వంద్వాలకు అతీతంగా ఉండమని సూచిస్తుంది."},
-{q:"‘సర్వధర్మాన్ పరిత్యజ్య’ అనే శరణాగతి బోధ ఏ శ్లోకంలో ఉంది?",a:["12.8","15.7","18.66","18.78"],c:2,ref:"18.66",v:"సర్వధర్మాలను విడిచి తన ఒక్కనినే శరణు పొందమని, పాపాల నుంచి విముక్తి కలిగిస్తానని శ్రీకృష్ణుడు ఉపదేశిస్తాడు."},
-{q:"‘యత్ర యోగేశ్వరః కృష్ణో యత్ర పార్థో ధనుర్ధరః’ ఏ అధ్యాయంలోని చివరి శ్లోకం?",a:["10వ అధ్యాయం","11వ అధ్యాయం","17వ అధ్యాయం","18వ అధ్యాయం"],c:3,ref:"18.78",v:"భగవద్గీత 18వ అధ్యాయం చివరి శ్లోకం; కృష్ణుడు, అర్జునుడు ఉన్నచోట శ్రీ, విజయం, ధర్మం ఉంటాయని సంజయుడు చెబుతాడు."}]}
-};
-
-const englishSets={
+["‘నాసతో విద్యతే భావో నాభావో విద్యతే సతః’ ఏ శ్లోక సంఖ్య?",["2.16","2.20","2.47","4.7"],0,"2.16","అసత్తుకు స్థిరమైన ఉనికి లేదని, సత్తుకు లేమి లేదని ఈ శ్లోకం వివరిస్తుంది."],
+["‘వాసాంసి జీర్ణాని యథా విహాయ’ అనే ఉపమానం దేనిని వివరిస్తుంది?",["యజ్ఞ ఫలితం","ఆత్మ పాత శరీరాన్ని విడిచి కొత్త శరీరాన్ని స్వీకరించడం","ధ్యాన పద్ధతి","భక్తి లక్షణం"],1,"2.22","పాత వస్త్రాలను విడిచి కొత్తవాటిని ధరించినట్లు ఆత్మ పాత శరీరాన్ని విడిచి మరొక శరీరాన్ని స్వీకరిస్తుందని ఉపమానం."],
+["‘త్రైగుణ్యవిషయా వేదాః’ అనే వాక్యం ఏ శ్లోకంలో ఉంది?",["2.45","3.19","6.10","9.22"],0,"2.45","త్రిగుణ పరిధిని అధిగమించి ద్వంద్వాలకు అతీతంగా ఉండమని సూచిస్తుంది."],
+["‘సర్వధర్మాన్ పరిత్యజ్య’ అనే శరణాగతి బోధ ఏ శ్లోకంలో ఉంది?",["12.8","15.7","18.66","18.78"],2,"18.66","భగవంతుని శరణు పొందమని శ్రీకృష్ణుడు ఉపదేశిస్తాడు."],
+["‘యత్ర యోగేశ్వరః కృష్ణో యత్ర పార్థో ధనుర్ధరః’ ఏ అధ్యాయంలోని చివరి శ్లోకం?",["10వ అధ్యాయం","11వ అధ్యాయం","17వ అధ్యాయం","18వ అధ్యాయం"],3,"18.78","ఇది భగవద్గీత 18వ అధ్యాయంలోని చివరి శ్లోకం."]]}
+},
+en:{
 beginner:{label:"Beginner Level",items:[
-{q:"What does Lord Krishna primarily teach Arjuna in the Bhagavad Gita?",a:["Dharma, duty and knowledge of the Self","Only kingdom administration","Only warfare","Business skills"],c:0,ref:"Chapter 2 — Sankhya Yoga",v:"Krishna teaches Arjuna about the nature of the Self and performing one's duty in accordance with dharma."},
-{q:"In which chapter is the famous verse ‘Karmanyevadhikaraste’ found?",a:["Chapter 1","Chapter 2","Chapter 4","Chapter 18"],c:1,ref:"2.47",v:"This verse teaches that we have a right to perform our actions, but should not become attached to their results."},
-{q:"Who gives the teaching to Arjuna in the Bhagavad Gita?",a:["Bhishma","Vidura","Lord Krishna","Dronacharya"],c:2,ref:"Bhagavad Gita — overall context",v:"Lord Krishna gives the Gita's teaching to Arjuna on the battlefield of Kurukshetra."},
-{q:"What does the verse ‘Yada yada hi dharmasya’ convey?",a:["The Divine appears when dharma declines","Only the importance of education","Only charity","Only ritual procedures"],c:0,ref:"4.7–4.8",v:"These verses say that the Lord manifests to restore dharma when it declines and adharma increases."},
-{q:"How many chapters are there in the Bhagavad Gita?",a:["10","12","18","20"],c:2,ref:"Structure of the Bhagavad Gita",v:"The Bhagavad Gita has 18 chapters."}]},
+["What does Lord Krishna primarily teach Arjuna in the Bhagavad Gita?",["Dharma, duty and knowledge of the Self","Only kingdom administration","Only warfare","Business skills"],0,"Chapter 2 — Sankhya Yoga","Krishna teaches about the Self and performing one's duty in accordance with dharma."],
+["In which chapter is ‘Karmanyevadhikaraste’ found?",["Chapter 1","Chapter 2","Chapter 4","Chapter 18"],1,"2.47","The verse teaches us to perform our duty without attachment to its results."],
+["Who gives the teaching to Arjuna in the Bhagavad Gita?",["Bhishma","Vidura","Lord Krishna","Dronacharya"],2,"Overall context","Lord Krishna gives the Gita's teaching to Arjuna on the battlefield of Kurukshetra."],
+["What does ‘Yada yada hi dharmasya’ convey?",["The Divine appears when dharma declines","Only the importance of education","Only charity","Only rituals"],0,"4.7–4.8","These verses describe the Divine manifestation for restoring dharma."],
+["How many chapters are there in the Bhagavad Gita?",["10","12","18","20"],2,"Structure of the Bhagavad Gita","The Bhagavad Gita has 18 chapters."]]},
 intermediate:{label:"Intermediate Level",items:[
-{q:"In which chapter is the teaching ‘Uddhared atmanatmanam’ found?",a:["Chapter 2","Chapter 6","Chapter 9","Chapter 12"],c:1,ref:"6.5",v:"The verse encourages a person to uplift oneself through one's own mind and inner strength."},
-{q:"In which chapter is the verse ‘Ananyas chintayanto mam’ found?",a:["Chapter 4","Chapter 7","Chapter 9","Chapter 15"],c:2,ref:"9.22",v:"Krishna says that He takes care of the needs of those who worship Him with undivided devotion."},
-{q:"In which chapter are the characteristics of a ‘Sthitaprajna’ mainly described?",a:["Chapter 2","Chapter 5","Chapter 11","Chapter 17"],c:0,ref:"2.54–2.72",v:"The second chapter describes the qualities of a person established in steady wisdom."},
-{q:"Which chapter is known as Vishvarupa Darshana Yoga?",a:["Chapter 7","Chapter 9","Chapter 11","Chapter 13"],c:2,ref:"Chapter 11",v:"In Chapter 11, Arjuna beholds the universal form of Lord Krishna."},
-{q:"What path is highlighted by the teaching ‘Bhaktya mam abhijanati’?",a:["Knowing the Supreme through devotion","Accumulating wealth","Building physical strength","Debating alone"],c:0,ref:"18.55",v:"This verse teaches that the Supreme can be truly understood through devotion."}]},
+["In which chapter is ‘Uddhared atmanatmanam’ found?",["Chapter 2","Chapter 6","Chapter 9","Chapter 12"],1,"6.5","The verse encourages a person to uplift oneself through inner strength."],
+["In which chapter is ‘Ananyas chintayanto mam’ found?",["Chapter 4","Chapter 7","Chapter 9","Chapter 15"],2,"9.22","Krishna says He cares for those who worship Him with undivided devotion."],
+["In which chapter are the qualities of a ‘Sthitaprajna’ mainly described?",["Chapter 2","Chapter 5","Chapter 11","Chapter 17"],0,"2.54–2.72","The second chapter describes a person established in steady wisdom."],
+["Which chapter is known as Vishvarupa Darshana Yoga?",["Chapter 7","Chapter 9","Chapter 11","Chapter 13"],2,"Chapter 11","Arjuna beholds Krishna's universal form in Chapter 11."],
+["What path is highlighted by ‘Bhaktya mam abhijanati’?",["Knowing the Supreme through devotion","Accumulating wealth","Physical strength","Debating alone"],0,"18.55","The verse teaches that the Supreme can be understood through devotion."]]},
 advanced:{label:"Advanced Level",items:[
-{q:"What is the verse number of ‘Nasato vidyate bhavo nabhavo vidyate satah’?",a:["2.16","2.20","2.47","4.7"],c:0,ref:"2.16",v:"This verse explains that the unreal has no lasting existence, while the real never ceases to be."},
-{q:"What does the comparison ‘Vasamsi jirnani yatha vihaya’ explain?",a:["The result of a sacrifice","The Self leaving an old body and taking a new one","A method of meditation","The qualities of devotion"],c:1,ref:"2.22",v:"Just as a person discards worn-out clothes and puts on new ones, the Self leaves an old body and takes another."},
-{q:"In which verse does the phrase ‘Traigunya-vishaya vedah’ occur?",a:["2.45","3.19","6.10","9.22"],c:0,ref:"2.45",v:"The verse advises rising beyond the domain of the three gunas and remaining free from the pairs of opposites."},
-{q:"In which verse is the teaching ‘Sarva-dharman parityajya’ found?",a:["12.8","15.7","18.66","18.78"],c:2,ref:"18.66",v:"Krishna asks Arjuna to take refuge in Him alone and promises freedom from sin."},
-{q:"The phrase ‘Yatra yogeshvarah krishno yatra partho dhanurdharah’ is the final verse of which chapter?",a:["Chapter 10","Chapter 11","Chapter 17","Chapter 18"],c:3,ref:"18.78",v:"This is the final verse of Chapter 18. Sanjaya declares that where Krishna and Arjuna are present, there are prosperity, victory and righteousness."}]}
-};
-const uiText={
-te:{title:"జ్ఞాన పరీక్ష — భగవద్గీత",intro:"చదువుతూ నేర్చుకోండి… ప్రశ్నలకు సమాధానాలు ఇచ్చి మీ జ్ఞానాన్ని పరీక్షించుకోండి.",note:"మొదటి విడుదల: ప్రస్తుతం భగవద్గీత ఆధారంగా 15 నమూనా ప్రశ్నలు ఉన్నాయి. ప్రతి ప్రశ్నకు అధ్యాయం, శ్లోక సూచన మరియు సంక్షిప్త వివరణ ఇవ్వబడింది. తదుపరి దశల్లో రామాయణం, మహాభారతం, పండుగలు/వ్రతాల క్విజ్‌లు చేర్చుతాము.",choose:"మీ స్థాయిని ఎంచుకోండి",counter:"ప్రశ్న",next:"తదుపరి ప్రశ్న →",resultBtn:"ఫలితాలు చూడండి",restart:"మళ్లీ ప్రారంభించండి",correct:"సరైన సమాధానం! ✓",right:"సరైన సమాధానం:",source:"ఆధారం:",result:"మీ ఫలితం",completed:"పూర్తి చేసినందుకు అభినందనలు!",read:"ప్రతి శ్లోకాన్ని మూల గ్రంథంలో చదివి మరింత తెలుసుకోండి.",sourceTitle:"ప్రశ్నలకు ఆధార గ్రంథం",sourceDesc:"ఈ మొదటి క్విజ్‌లో భగవద్గీత శ్లోకాల భావాన్ని స్వంత తెలుగు మాటల్లో ప్రశ్నలుగా రూపొందించాము. అనువాదాలను యథాతథంగా కాపీ చేయలేదు.",sourceNote:"గమనిక: వివిధ వ్యాఖ్యానాల్లో భావ వివరణలో స్వల్ప తేడాలు ఉండవచ్చు. ఈ క్విజ్‌లో ఇచ్చినవి సంబంధిత శ్లోకాల సరళ భావసారాలు మాత్రమే."},
-en:{title:"Knowledge Quiz — Bhagavad Gita",intro:"Learn as you play. Answer the questions and test your understanding.",note:"First release: 15 sample questions based on the Bhagavad Gita. Each question includes a chapter or verse reference and a brief explanation. Ramayana, Mahabharata and festival/vrata quizzes will be added in later updates.",choose:"Choose your level",counter:"Question",next:"Next question →",resultBtn:"See results",restart:"Restart quiz",correct:"Correct answer! ✓",right:"Correct answer:",source:"Reference:",result:"Your Result",completed:"Congratulations on completing the quiz!",read:"Read the original verse to explore its meaning further.",sourceTitle:"Source for the questions",sourceDesc:"These questions are original summaries of Bhagavad Gita teachings written in our own words. Published translations have not been copied verbatim.",sourceNote:"Note: Interpretations may vary slightly across commentaries. The explanations here are brief summaries of the referenced verses."}
-};
-
-let language="te",level="beginner",index=0,score=0,locked=false;
-const $=id=>document.getElementById(id);
-const translations={
-te:{title:"జ్ఞాన పరీక్ష — భగవద్గీత",intro:"చదువుతూ నేర్చుకోండి… ప్రశ్నలకు సమాధానాలు ఇచ్చి మీ జ్ఞానాన్ని పరీక్షించుకోండి.",choose:"మీ స్థాయిని ఎంచుకోండి",counter:"ప్రశ్న",next:"తదుపరి ప్రశ్న →",result:"ఫలితాలు చూడండి",restart:"మళ్లీ ప్రారంభించండి",correct:"సరైన సమాధానం! ✓",wrong:"సరైన సమాధానం:",reference:"ఆధారం:",score:"మీ ఫలితం",done:"పూర్తి చేసినందుకు అభినందనలు!",again:"మళ్లీ ప్రయత్నించండి"},
-en:{title:"Knowledge Quiz — Bhagavad Gita",intro:"Learn as you play. Answer the questions and test your understanding.",choose:"Choose your level",counter:"Question",next:"Next question →",result:"See results",restart:"Restart quiz",correct:"Correct answer! ✓",wrong:"Correct answer:",reference:"Reference:",score:"Your Result",done:"Congratulations on completing the quiz!",again:"Try again"}
-};
-function activeSet(){return (language==="en"?englishSets:sets)[level]}
-function render(){
- const item=activeSet().items[index],t=translations[language];
- locked=false;
- $("levelName").textContent=activeSet().label;
- $("counter").textContent=t.counter+" "+(index+1)+" / "+activeSet().items.length;
- $("progressBar").style.width=((index+1)/activeSet().items.length*100)+"%";
- $("questionText").textContent=item.q;
- $("answerList").replaceChildren();
- $("feedback").hidden=true;
- $("nextBtn").disabled=true;
- $("nextBtn").textContent=index===activeSet().items.length-1?t.result:t.next;
- item.a.forEach((answer,i)=>{
-  const b=document.createElement("button");
-  b.type="button";b.className="answer";
-  b.textContent=String.fromCharCode(65+i)+". "+answer;
-  b.addEventListener("click",()=>choose(i));
-  $("answerList").appendChild(b);
- });
+["What is the verse number of ‘Nasato vidyate bhavo nabhavo vidyate satah’?",["2.16","2.20","2.47","4.7"],0,"2.16","The verse explains that the unreal has no lasting existence, while the real never ceases to be."],
+["What does ‘Vasamsi jirnani yatha vihaya’ explain?",["The result of sacrifice","The Self leaving an old body and taking a new one","A meditation method","Qualities of devotion"],1,"2.22","The Self changes bodies as a person changes worn-out clothes."],
+["In which verse does ‘Traigunya-vishaya vedah’ occur?",["2.45","3.19","6.10","9.22"],0,"2.45","The verse advises rising beyond the three gunas and the pairs of opposites."],
+["In which verse is ‘Sarva-dharman parityajya’ found?",["12.8","15.7","18.66","18.78"],2,"18.66","Krishna asks Arjuna to take refuge in Him alone."],
+["The phrase ‘Yatra yogeshvarah krishno yatra partho dhanurdharah’ is the final verse of which chapter?",["Chapter 10","Chapter 11","Chapter 17","Chapter 18"],3,"18.78","This is the final verse of Chapter 18."]}
 }
-function choose(choice){
- if(locked)return;
- locked=true;
- const item=activeSet().items[index],t=translations[language];
- [...$("answerList").children].forEach((b,i)=>{
-  b.disabled=true;
-  if(i===item.c)b.classList.add("correct");
-  if(i===choice&&choice!==item.c)b.classList.add("wrong");
+}};
+let lang="te",level="beginner",index=0,score=0,answered=false;
+const el=id=>document.getElementById(id);
+function render(){
+ const pack=bank[lang][level],item=pack.items[index];
+ answered=false;
+ el("levelName").textContent=pack.label;
+ el("counter").textContent=(lang==="te"?"ప్రశ్న ":"Question ")+(index+1)+" / "+pack.items.length;
+ el("progressBar").style.width=((index+1)/pack.items.length*100)+"%";
+ el("questionText").textContent=item[0];
+ el("answerList").replaceChildren();
+ item[1].forEach((choice,i)=>{
+  const btn=document.createElement("button");
+  btn.type="button";btn.className="answer";
+  btn.textContent=String.fromCharCode(65+i)+". "+choice;
+  btn.addEventListener("click",()=>selectAnswer(i));
+  el("answerList").appendChild(btn);
  });
- if(choice===item.c)score++;
- $("feedback").textContent=(choice===item.c?t.correct:t.wrong+" "+item.a[item.c])+" "+t.reference+" "+item.ref+" — "+item.v;
- $("feedback").hidden=false;
- $("nextBtn").disabled=false;
+ el("feedback").hidden=true;el("feedback").textContent="";
+ el("nextBtn").disabled=true;
+ el("nextBtn").textContent=index===pack.items.length-1?(lang==="te"?"ఫలితాలు చూడండి":"See Results"):(lang==="te"?"తదుపరి ప్రశ్న →":"Next Question →");
+ el("restartBtn").textContent=lang==="te"?"మళ్లీ ప్రారంభించండి":"Restart Quiz";
+}
+function selectAnswer(choice){
+ if(answered)return;
+ answered=true;
+ const item=bank[lang][level].items[index];
+ [...el("answerList").children].forEach((btn,i)=>{
+  btn.disabled=true;
+  if(i===item[2])btn.classList.add("correct");
+  if(i===choice&&choice!==item[2])btn.classList.add("wrong");
+ });
+ if(choice===item[2])score++;
+ el("feedback").hidden=false;
+ const prefix=choice===item[2]?(lang==="te"?"సరైన సమాధానం! ✓":"Correct answer! ✓"):(lang==="te"?"సరైన సమాధానం: ":"Correct answer: ")+item[1][item[2]];
+ el("feedback").textContent=prefix+" | "+(lang==="te"?"ఆధారం: ":"Reference: ")+item[3]+" — "+item[4];
+ el("nextBtn").disabled=false;
 }
 function showResult(){
- const t=translations[language],total=activeSet().items.length;
- $("quizArea").replaceChildren();
- const box=document.createElement("div");box.className="quiz-result";
- const heading=document.createElement("h2");heading.textContent=t.score;
- const points=document.createElement("p");points.className="quiz-score";points.textContent=score+" / "+total;
- const message=document.createElement("p");message.textContent=t.done;
- const again=document.createElement("button");again.type="button";again.className="primary";again.textContent=t.again;
- again.addEventListener("click",()=>{index=0;score=0;buildQuizArea();render()});
- box.append(heading,points,message,again);$("quizArea").appendChild(box);
+ const total=bank[lang][level].items.length;
+ el("quizArea").innerHTML='<div class="quiz-result"><div style="font-size:38px">🪔</div><h2>'+(lang==="te"?"మీ ఫలితం":"Your Result")+'</h2><p style="font-size:28px;color:#76242b;font-weight:800">'+score+" / "+total+'</p><p>'+(lang==="te"?"అభినందనలు! క్విజ్ పూర్తయింది.":"Congratulations! You completed the quiz.")+'</p><button class="primary" id="againBtn" type="button">'+(lang==="te"?"మళ్లీ ప్రయత్నించండి":"Try Again")+'</button></div>';
+ el("againBtn").onclick=()=>{index=0;score=0;render()};
 }
-function buildQuizArea(){
- $("quizArea").innerHTML='<div class="quiz-top"><span id="levelName"></span><span id="counter"></span></div><div class="progress"><span id="progressBar"></span></div><h2 class="question" id="questionText"></h2><div class="answers" id="answerList"></div><div id="feedback" class="feedback" hidden></div><div class="quiz-actions"><button type="button" id="nextBtn" disabled></button><button type="button" class="secondary" id="restartBtn"></button></div>';
- $("nextBtn").addEventListener("click",()=>{
-  if(!locked)return;
-  if(index>=activeSet().items.length-1){showResult();return;}
-  index++;render();
- });
- $("restartBtn").addEventListener("click",()=>{index=0;score=0;render()});
- $("restartBtn").textContent=translations[language].restart;
-}
-function applyLanguage(){
- const t=translations[language];
- document.documentElement.lang=language;
- $("pageTitle").textContent=t.title;$("pageIntro").textContent=t.intro;$("levelHeading").textContent=t.choose;
- document.querySelectorAll(".lang-btn").forEach(b=>{
-  b.classList.toggle("active",b.dataset.lang===language);
-  b.setAttribute("aria-pressed",String(b.dataset.lang===language));
- });
- document.querySelectorAll(".level").forEach(b=>{
-  const labels=language==="en"?{
-   beginner:["🌱 Beginner Level","Basic concepts • For new learners"],
-   intermediate:["📘 Intermediate Level","Teachings • Chapters • Understanding"],
-   advanced:["🪔 Advanced Level","Verse references • Deeper understanding"]
-  }:{
-   beginner:["🌱 ప్రారంభ స్థాయి","ప్రాథమిక భావాలు • కొత్తగా నేర్చుకునేవారికి"],
-   intermediate:["📘 మధ్యస్థ స్థాయి","బోధనలు • అధ్యాయాలు • భావ అవగాహన"],
-   advanced:["🪔 ఉన్నత స్థాయి","శ్లోక సూచనలు • లోతైన అవగాహన"]
-  };
-  b.querySelector("b").textContent=labels[b.dataset.level][0];
-  b.querySelector("small").textContent=labels[b.dataset.level][1];
- });
- $("sourceTitle").textContent=language==="en"?"Question Sources":"ప్రశ్నలకు ఆధార గ్రంథం";
- $("sourceDesc").textContent=language==="en"?"Questions are original summaries based on Bhagavad Gita verses. Translations are not reproduced verbatim.":"ఈ ప్రశ్నలు భగవద్గీత శ్లోకాల ఆధారంగా స్వంత మాటల్లో రూపొందించబడ్డాయి. అనువాదాలను యథాతథంగా కాపీ చేయలేదు.";
- $("sourceNote").textContent=language==="en"?"Interpretations may vary across commentaries. Explanations are brief summaries of the referenced verses.":"వివిధ వ్యాఖ్యానాల్లో భావ వివరణలో స్వల్ప తేడాలు ఉండవచ్చు. ఇక్కడి వివరణలు సంబంధిత శ్లోకాల సరళ భావసారాలు.";
-}
-document.querySelectorAll(".lang-btn").forEach(b=>b.addEventListener("click",()=>{
- language=b.dataset.lang;index=0;score=0;applyLanguage();render();
-}));
-document.querySelectorAll(".level").forEach(b=>b.addEventListener("click",()=>{
- level=b.dataset.level;index=0;score=0;
- document.querySelectorAll(".level").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));
- render();
-}));
-buildQuizArea();applyLanguage();render();
+el("nextBtn").onclick=()=>{
+ if(!answered)return;
+ if(index===bank[lang][level].items.length-1){showResult();return;}
+ index++;render();
+};
+el("restartBtn").onclick=()=>{index=0;score=0;render()};
+document.querySelectorAll(".level").forEach(btn=>{
+ btn.type="button";
+ btn.onclick=()=>{
+  level=btn.dataset.level;index=0;score=0;
+  document.querySelectorAll(".level").forEach(x=>x.setAttribute("aria-pressed",String(x===btn)));
+  render();
+ };
+});
+document.querySelectorAll(".lang-btn").forEach(btn=>{
+ btn.type="button";
+ btn.onclick=()=>{
+  lang=btn.dataset.lang;index=0;score=0;
+  document.querySelectorAll(".lang-btn").forEach(x=>{
+   x.classList.toggle("active",x===btn);
+   x.setAttribute("aria-pressed",String(x===btn));
+  });
+  document.documentElement.lang=lang;
+  el("pageTitle").textContent=lang==="te"?"జ్ఞాన పరీక్ష — భగవద్గీత":"Bhagavad Gita Knowledge Quiz";
+  el("pageIntro").textContent=lang==="te"?"చదువుతూ నేర్చుకోండి… ప్రశ్నలకు సమాధానాలు ఇచ్చి మీ జ్ఞానాన్ని పరీక్షించుకోండి.":"Learn as you play. Answer the questions and test your knowledge.";
+  el("levelHeading").textContent=lang==="te"?"మీ స్థాయిని ఎంచుకోండి":"Choose Your Level";
+  render();
+ };
+});
+render();
 </script></body></html>
