@@ -596,6 +596,51 @@
     const url=location.href.split("#")[0]+"#dailyImages";
     window.open("https://wa.me/?text="+encodeURIComponent(text+"\n"+url),"_blank","noopener");
   });
+  // Daily wisdom quote cards and poster download/share.
+  const wisdomQuotes=[
+   {te:"శాంతి బయట వెతికేది కాదు — ప్రతి క్షణం మనలో పెంచుకునేది.",en:"Peace is not found outside — it is cultivated within, moment by moment."},
+   {te:"ఆరోగ్యం గొప్ప వరం. సంతృప్తి గొప్ప సంపద. నమ్మకం గొప్ప బంధం.",en:"Health is the greatest gift. Contentment is the greatest wealth. Faithfulness is the best relationship."},
+   {te:"కోపాన్ని విడిచినప్పుడు మనసుకు ప్రశాంతతకు చోటు దొరుకుతుంది.",en:"When anger is released, the mind makes room for peace."},
+   {te:"ప్రతి క్షణాన్ని జాగరూకతతో జీవించండి. చిన్న అడుగులే మార్పును తీసుకొస్తాయి.",en:"Live each moment mindfully. Small steps can bring meaningful change."},
+   {te:"కరుణతో మాట్లాడండి. దయతో ప్రవర్తించండి. మీ మనసులో శాంతిని పెంచుకోండి.",en:"Speak with kindness. Act with compassion. Let peace grow within you."}
+  ];
+  let quoteIndex=0,quoteLanguage="te";
+  function renderWisdomQuote(){
+   const item=wisdomQuotes[quoteIndex];
+   $("dailyQuoteText").textContent=item[quoteLanguage];
+   $("quoteNumber").textContent=String(quoteIndex+1).padStart(2,"0")+" / 05";
+   $("quoteCounter").textContent=(quoteIndex+1)+" / 5";
+   $("quotePoster").setAttribute("lang",quoteLanguage);
+  }
+  $("previousQuote").addEventListener("click",()=>{quoteIndex=(quoteIndex+4)%5;renderWisdomQuote();});
+  $("nextQuote").addEventListener("click",()=>{quoteIndex=(quoteIndex+1)%5;renderWisdomQuote();});
+  function makeQuoteCanvas(){
+   const canvas=document.createElement("canvas");canvas.width=900;canvas.height=1125;
+   const ctx=canvas.getContext("2d");
+   const bg=ctx.createLinearGradient(0,0,900,1125);bg.addColorStop(0,"#fff8e9");bg.addColorStop(.58,"#eee2c8");bg.addColorStop(1,"#c5b58d");ctx.fillStyle=bg;ctx.fillRect(0,0,900,1125);
+   ctx.fillStyle="#fff0bb";ctx.beginPath();ctx.arc(720,220,120,0,Math.PI*2);ctx.fill();
+   ctx.fillStyle="#879574";ctx.beginPath();ctx.moveTo(0,780);ctx.quadraticCurveTo(270,600,520,790);ctx.quadraticCurveTo(710,660,900,760);ctx.lineTo(900,1125);ctx.lineTo(0,1125);ctx.fill();
+   ctx.fillStyle="#5d704f";ctx.beginPath();ctx.moveTo(0,890);ctx.quadraticCurveTo(280,740,570,880);ctx.quadraticCurveTo(740,770,900,850);ctx.lineTo(900,1125);ctx.lineTo(0,1125);ctx.fill();
+   ctx.textAlign="left";ctx.fillStyle="#a27b3b";ctx.font="64px serif";ctx.fillText("❋",78,170);
+   ctx.fillStyle="#65734e";ctx.font="bold 25px Arial";ctx.fillText(String(quoteIndex+1).padStart(2,"0")+" / 05",82,260);
+   const words=wisdomQuotes[quoteIndex][quoteLanguage].split(/\s+/);let lines=[],line="";ctx.font="bold 48px sans-serif";
+   for(const word of words){const t=line?line+" "+word:word;if(ctx.measureText(t).width>730&&line){lines.push(line);line=word;}else line=t;}if(line)lines.push(line);
+   ctx.fillStyle="#293522";let y=390;for(const ln of lines){ctx.fillText(ln,82,y);y+=78;}
+   ctx.strokeStyle="#fff8e9";ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(82,980);ctx.lineTo(818,980);ctx.stroke();
+   ctx.fillStyle="#fff8e9";ctx.font="bold 24px Arial";ctx.fillText("DAILY WISDOM  •  SANATANA HUB",82,1035);
+   return canvas;
+  }
+  $("downloadQuote").addEventListener("click",()=>{
+   makeQuoteCanvas().toBlob(blob=>{if(!blob){alert("చిత్రం తయారు కాలేదు. మళ్లీ ప్రయత్నించండి.");return;}
+    const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="sanatana-hub-wisdom-"+(quoteIndex+1)+".png";a.click();setTimeout(()=>URL.revokeObjectURL(url),1500);
+   },"image/png");
+  });
+  $("shareQuote").addEventListener("click",()=>{
+   const text=wisdomQuotes[quoteIndex][quoteLanguage]+"\n— SANATANA HUB";
+   window.open("https://wa.me/?text="+encodeURIComponent(text),"_blank","noopener");
+  });
+  renderWisdomQuote();
+
   buildDailyGallery();
 
   applyLanguage();
