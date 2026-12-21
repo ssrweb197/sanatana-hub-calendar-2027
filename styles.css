@@ -98,3 +98,19 @@
 .footer-links a{display:inline-block;padding:9px 16px;border:1px solid #d8b86d;border-radius:22px;color:#fff7e6;text-decoration:none;font-size:12px;transition:background .2s ease,color .2s ease}
 .footer-links a:hover,.footer-links a:focus{background:#e8c36b;color:#092744;outline:none}
 .footer-copy{margin:20px 0 0;color:#c7d3dc;font-size:10px}
+
+/* Professional responsive footer */
+.site-footer{margin-top:34px;padding:0 22px;background:linear-gradient(125deg,#061d36 0%,#0b3557 58%,#10496a 100%);color:#f8f3e9;border-top:4px solid #d8ad50;text-align:left}
+.footer-inner{max-width:1200px;margin:0 auto;padding:34px 12px 18px}
+.footer-main{display:grid;grid-template-columns:1.35fr 1fr 1fr;gap:38px;align-items:start;padding-bottom:28px}
+.footer-brand{display:flex;align-items:center;gap:12px}
+.footer-om{display:grid;place-items:center;flex:0 0 46px;width:46px;height:46px;border:1.5px solid #e8c36b;border-radius:50%;color:#f2cf78;font-size:26px}
+.footer-brand strong{display:block;color:#f5d58a;font:700 20px Georgia,serif;letter-spacing:1.5px}
+.footer-brand small{display:block;margin-top:5px;color:#e7d8b9;font-size:11px}
+.footer-about p{max-width:290px;margin:16px 0 0;color:#d8e1e8;font-size:13px;line-height:1.8}
+.footer-nav h3,.footer-contact h3{margin:3px 0 14px;color:#f4d58b;font-size:14px;font-weight:700}
+.footer-nav{display:flex;flex-direction:column;align-items:flex-start;gap:11px}
+.footer-nav a,.footer-contact a{color:#f5f2eb;text-decoration:none;font-size:13px;line-height:1.6;overflow-wrap:anywhere}
+.footer-nav a:hover,.footer-contact a:hover{text-decoration:underline;color:#f5d58b}
+.footer-bottom{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid #ffffff2b;padding:16px 0 4px;color:#c4d0da;font-size:10px;line-height:1.7}
+@media(max-width:700px){.site-footer{padding:0 16px}.footer-inner{padding:27px 4px 16px}.footer-main{grid-template-columns:1fr;gap:24px;padding-bottom:23px}.footer-about p{margin-top:12px}.footer-nav{gap:9px}.footer-bottom{flex-direction:column;gap:5px}}
