@@ -87,7 +87,7 @@ function render(){
  $("levelName").textContent=s.label;$("counter").textContent=uiText[language].counter+" "+(index+1)+" / "+s.items.length;
  $("progressBar").style.width=(index/s.items.length*100)+"%";
  $("questionText").textContent=item.q;$("answerList").innerHTML="";$("feedback").hidden=true;$("nextBtn").disabled=true;$("nextBtn").textContent=index===s.items.length-1?uiText[language].resultBtn:uiText[language].next;
- item.a.forEach((answer,i)=>{const b=document.createElement("button");b.className="answer";b.textContent=String.fromCharCode(65+i)+". "+answer;b.addEventListener("click",()=>choose(i));$("answerList").appendChild(b)});
+ item.a.forEach((answer,i)=>{const b=document.createElement("button");b.type="button";b.className="answer";b.textContent=String.fromCharCode(65+i)+". "+answer;b.addEventListener("click",()=>choose(i));$("answerList").appendChild(b)});
 }
 function choose(choice){
  if(locked)return;locked=true;const item=(language==="en"?englishSets:sets)[level].items[index];const buttons=[...$("answerList").children];buttons.forEach((b,i)=>{b.disabled=true;if(i===item.c)b.classList.add("correct");if(i===choice&&choice!==item.c)b.classList.add("wrong")});
@@ -99,12 +99,22 @@ document.querySelectorAll(".level").forEach(b=>b.addEventListener("click",()=>{l
 function applyLanguage(){const t=uiText[language];document.documentElement.lang=language;$("pageTitle").textContent=t.title;$("pageIntro").textContent=t.intro;$("levelHeading").textContent=t.choose;document.querySelector(".quiz-note").innerHTML="<b>"+(language==="en"?"First release:":"మొదటి విడుదల:")+"</b> "+t.note.replace(/^(మొదటి విడుదల:|First release:)/,"");document.querySelector(".source-list h2").textContent=t.sourceTitle;document.querySelector(".source-list p").textContent=t.sourceDesc;document.querySelector(".source-list small").textContent=t.sourceNote;document.querySelectorAll(".level").forEach(b=>{const label=(language==="en"?{beginner:["🌱 Beginner Level","Basic concepts • For new learners"],intermediate:["📘 Intermediate Level","Teachings • Chapters • Understanding"],advanced:["🪔 Advanced Level","Verse references • Deeper understanding"]}:{beginner:["🌱 ప్రారంభ స్థాయి","ప్రాథమిక భావాలు • కొత్తగా నేర్చుకునేవారికి"],intermediate:["📘 మధ్యస్థ స్థాయి","బోధనలు • అధ్యాయాలు • భావ అవగాహన"],advanced:["🪔 ఉన్నత స్థాయి","శ్లోక సూచనలు • లోతైన అవగాహన"]})[b.dataset.level];b.querySelector("b").textContent=label[0];b.querySelector("small").textContent=label[1]});document.querySelectorAll(".lang-btn").forEach(b=>{b.classList.toggle("active",b.dataset.lang===language);b.setAttribute("aria-pressed",String(b.dataset.lang===language))});$("nextBtn").textContent=index===((language==="en"?englishSets:sets)[level].items.length-1)?t.resultBtn:t.next;$("restartBtn").textContent=t.restart;}
 document.querySelectorAll(".lang-btn").forEach(b=>b.addEventListener("click",()=>{language=b.dataset.lang;applyLanguage();render()}));
 function bindButtons(){
- $("nextBtn").addEventListener("click",()=>{
-  if(!locked)return;
-  if(index===sets[level].items.length-1){result();return;}
-  index++;render();
- });
- $("restartBtn").addEventListener("click",()=>{index=0;score=0;render()});
+ const next=$("nextBtn");
+ const restart=$("restartBtn");
+ next.type="button";
+ restart.type="button";
+ next.onclick=()=>{
+  if(!locked){return;}
+  const activeItems=(language==="en"?englishSets:sets)[level].items;
+  if(index>=activeItems.length-1){result();return;}
+  index=index+1;
+  render();
+ };
+ restart.onclick=()=>{
+  index=0;
+  score=0;
+  render();
+ };
 }
 bindButtons();applyLanguage();render();
 </script></body></html>
