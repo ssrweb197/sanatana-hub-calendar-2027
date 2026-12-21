@@ -114,8 +114,9 @@ function selectAnswer(choice){
 }
 function showResult(){
  const total=bank[lang][level].items.length;
- el("quizArea").innerHTML='<div class="quiz-result"><div style="font-size:38px">🪔</div><h2>'+(lang==="te"?"మీ ఫలితం":"Your Result")+'</h2><p style="font-size:28px;color:#76242b;font-weight:800">'+score+" / "+total+'</p><p>'+(lang==="te"?"అభినందనలు! క్విజ్ పూర్తయింది.":"Congratulations! You completed the quiz.")+'</p><button class="primary" id="againBtn" type="button">'+(lang==="te"?"మళ్లీ ప్రయత్నించండి":"Try Again")+'</button></div>';
+ el("quizArea").innerHTML='<div class="quiz-result"><div style="font-size:38px">🪔</div><h2>'+(lang==="te"?"మీ ఫలితం":"Your Result")+'</h2><p style="font-size:28px;color:#76242b;font-weight:800">'+score+" / "+total+'</p><p>'+(lang==="te"?"అభినందనలు! క్విజ్ పూర్తయింది.":"Congratulations! You completed the quiz.")+'</p><div class="quiz-actions" style="justify-content:center"><button class="primary" id="againBtn" type="button">'+(lang==="te"?"మళ్లీ ప్రయత్నించండి":"Try Again")+'</button><button class="secondary" id="levelsBtn" type="button">'+(lang==="te"?"స్థాయిలకు తిరిగి వెళ్ళండి":"Back to Levels")+'</button><a class="secondary" href="/" style="display:inline-block;padding:11px 18px;border-radius:22px;text-decoration:none">'+(lang==="te"?"హోమ్‌కు వెళ్ళండి":"Home")+'</a></div></div>';
  el("againBtn").onclick=()=>{index=0;score=0;render()};
+ el("levelsBtn").onclick=()=>{index=0;score=0;render();document.querySelector(".levels").scrollIntoView({behavior:"smooth",block:"center"})};
 }
 el("nextBtn").onclick=()=>{
  if(!answered)return;
