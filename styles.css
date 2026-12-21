@@ -86,3 +86,15 @@
 .daily-gallery-heading button{border:1px solid #cda45c;background:#fff8e9;color:#702832;border-radius:20px;padding:9px 14px;font:inherit;font-size:11px;font-weight:800;cursor:pointer}
 .daily-image-gallery[hidden]{display:none}
 @media(max-width:650px){.ekadashi-feature{grid-template-columns:1fr}.ekadashi-feature>img{max-height:500px;object-fit:contain;background:#f4e4c6}.ekadashi-feature-copy h2{font-size:20px}}
+
+.site-footer{margin-top:30px;padding:0 22px 24px;background:linear-gradient(135deg,#061f3b,#0d4266);color:#fff;border-top:3px solid #d8ad50;text-align:center}
+.footer-inner{max-width:1200px;margin:0 auto;padding:28px 16px 18px}
+.footer-brand{display:flex;justify-content:center;align-items:center;gap:12px}
+.footer-om{display:grid;place-items:center;width:44px;height:44px;border:1.5px solid #e8c36b;border-radius:50%;color:#f2cf78;font-size:25px}
+.footer-brand strong{display:block;color:#f5d58a;font:700 19px Georgia,serif;letter-spacing:1px}
+.footer-brand small{display:block;margin-top:4px;color:#e7d8b9;font-size:10px}
+.footer-message{margin:17px 0 19px;color:#f5ead5;font-size:13px}
+.footer-links{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:10px}
+.footer-links a{display:inline-block;padding:9px 16px;border:1px solid #d8b86d;border-radius:22px;color:#fff7e6;text-decoration:none;font-size:12px;transition:background .2s ease,color .2s ease}
+.footer-links a:hover,.footer-links a:focus{background:#e8c36b;color:#092744;outline:none}
+.footer-copy{margin:20px 0 0;color:#c7d3dc;font-size:10px}
