@@ -521,8 +521,8 @@
     ctx.fillText("శుభోదయం • Good Morning",450,895);
     ctx.fillStyle="#fff7e8";ctx.font="32px sans-serif";
     ctx.fillText($("dailyGodBlessing").textContent,450,1010);
-    ctx.fillStyle="#f8d58a";ctx.font="bold 25px sans-serif";
-    ctx.fillText("SANATANA HUB",450,1080);
+    ctx.textAlign="right";ctx.fillStyle="#f8d58a";ctx.font="bold 25px sans-serif";
+    ctx.fillText("SANATANA HUB",860,1090);
     canvas.toBlob(blob=>{
       if(!blob){alert("Could not create the image. Please try again.");return;}
       const url=URL.createObjectURL(blob);const a=document.createElement("a");
