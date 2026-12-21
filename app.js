@@ -18,8 +18,21 @@
   const firstSupportedDate = new Date(2026, 11, 19);
   const lastSupportedDate = new Date(2027, 11, 31);
   const clampSupportedDate = date => date < firstSupportedDate ? firstSupportedDate : date > lastSupportedDate ? lastSupportedDate : date;
-  let selectedDate = clampSupportedDate(getIndiaToday());
+  const dateFromUrl = (() => {
+    const raw = new URLSearchParams(window.location.search).get("date");
+    if (!raw || !/^\\d{4}-\\d{2}-\\d{2}$/.test(raw)) return null;
+    const [y,m,d] = raw.split("-").map(Number);
+    const parsed = new Date(y,m-1,d);
+    return parsed.getFullYear()===y && parsed.getMonth()===m-1 && parsed.getDate()===d && inSupportedRange(parsed) ? parsed : null;
+  })();
+  function inSupportedRange(date) { return date >= new Date(2026,11,19) && date <= new Date(2027,11,31); }
+  let selectedDate = dateFromUrl || clampSupportedDate(getIndiaToday());
   let shownMonth = new Date(selectedDate.getFullYear(), selectedDate.getMonth(), 1);
+  const dateUrl = date => `${window.location.origin}${window.location.pathname}?date=${date.getFullYear()}-${String(date.getMonth()+1).padStart(2,"0")}-${String(date.getDate()).padStart(2,"0")}`;
+  function syncDateUrl() {
+    const url = dateUrl(selectedDate);
+    window.history.replaceState({}, "", url);
+  }
   const city = $("citySelect");
   const grid = $("daysGrid");
   const languageSelect = $("languageSelect");
@@ -276,6 +289,7 @@
       btn.addEventListener("click", () => {
         if (!inRange(date)) return;
         selectedDate = date;
+        syncDateUrl();
         updateDetails();
         renderCalendar();
       });
@@ -295,6 +309,7 @@
     const today = clampSupportedDate(getIndiaToday());
     selectedDate = today;
     shownMonth = new Date(today.getFullYear(), today.getMonth(), 1);
+    syncDateUrl();
     updateDetails();
     renderCalendar();
     $("day").scrollIntoView({behavior:"smooth",block:"start"});
@@ -400,6 +415,26 @@
     }
     document.querySelector("footer").textContent=t.footer;
     updateDetails(); renderCalendar();
+  }
+  const shareDateButton = $("shareDateLink");
+  if (shareDateButton) {
+    shareDateButton.addEventListener("click", async () => {
+      const url = dateUrl(selectedDate);
+      const title = "SANATANA HUB • " + (language === "en" ? monthsEn[selectedDate.getMonth()] : monthsTe[selectedDate.getMonth()]) + " " + selectedDate.getDate() + ", " + selectedDate.getFullYear();
+      const text = title + " — " + (language === "en" ? "Daily Panchangam" : "రోజువారీ పంచాంగం");
+      try {
+        if (navigator.share) await navigator.share({title, text, url});
+        else if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(url);
+          shareDateButton.textContent = language === "en" ? "Link copied ✓" : "లింక్ కాపీ అయింది ✓";
+          window.setTimeout(() => { shareDateButton.textContent = language === "en" ? "Share this date ↗" : "ఈ తేదీని షేర్ చేయండి ↗"; }, 2200);
+        } else {
+          window.prompt(language === "en" ? "Copy this date link:" : "ఈ తేదీ లింక్ కాపీ చేయండి:", url);
+        }
+      } catch (error) {
+        if (error && error.name !== "AbortError") window.prompt(language === "en" ? "Copy this date link:" : "ఈ తేదీ లింక్ కాపీ చేయండి:", url);
+      }
+    });
   }
   languageSelect.addEventListener("change",()=>{language=languageSelect.value;applyLanguage();});
   city.addEventListener("change", updateDetails);
@@ -564,6 +599,7 @@
   buildDailyGallery();
 
   applyLanguage();
+  syncDateUrl();
   updateDetails();
   renderCalendar();
   loadReference();
