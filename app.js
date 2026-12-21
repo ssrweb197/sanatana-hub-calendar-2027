@@ -226,6 +226,20 @@
       $("dataStatus").textContent = is2027 && !isHyd ? "ప్రాంతీయ రిఫరెన్స్ మాత్రమే" : "డేటా పెండింగ్";
       $("dataMessage").textContent = !isHyd ? "ఈ రిఫరెన్స్ డేటా ఎంచుకున్న ప్రాంతానికి మాత్రమే." : (!is2027 ? "ఈ రిఫరెన్స్ ఫైల్‌లో 2027 సంవత్సరం మాత్రమే ఉంది. డిసెంబర్ 2026 వివరాలు ఇంకా సిద్ధం కాలేదు." : "ఈ తేదీకి reference వివరాలు లోడ్ కాలేదు.");
     }
+
+    // Hide Panchangam fields that are unavailable, unverified, estimated, or only shown as a monthly range.
+    document.querySelectorAll(".info-grid > div").forEach(card => {
+      const value = card.querySelector("b")?.textContent?.trim() || "";
+      const unavailable = /ధృవీకరణ పెండింగ్|రిఫరెన్స్ డేటా పెండింగ్|డేటా అందుబాటులో లేదు|ఈ నెల reference PDFలో లేదు|ఈ reference sheetలో లేదు|అంచనా:|నెలవారీ పరిధి|సుమారు|—|Verification pending|Reference data pending|Data unavailable|not in (?:the )?(?:reference )?PDF|estimated|monthly range/i.test(value);
+      card.hidden = unavailable;
+    });
+
+    // The Vaikuntha Ekadashi / Gita Jayanti feature is date-specific; never leave it on unrelated dates.
+    const ekadashiFeature = $("vaikunthaEkadashi");
+    if (ekadashiFeature) {
+      const showEkadashi = d.getFullYear() === 2026 && d.getMonth() === 11 && d.getDate() === 20;
+      ekadashiFeature.hidden = !showEkadashi;
+    }
   }
 
   function renderCalendar() {
