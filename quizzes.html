@@ -48,7 +48,7 @@ intermediate:{label:"మధ్యస్థ స్థాయి",items:[
 advanced:{label:"ఉన్నత స్థాయి",items:[
 {q:"‘నాసతో విద్యతే భావో నాభావో విద్యతే సతః’ ఏ శ్లోక సంఖ్య?",a:["2.16","2.20","2.47","4.7"],c:0,ref:"2.16",v:"అసత్తుకు స్థిరమైన ఉనికి లేదని, సత్తుకు లేమి లేదని ఈ శ్లోకం వివరిస్తుంది."},
 {q:"‘వాసాంసి జీర్ణాని యథా విహాయ’ అనే ఉపమానం దేనిని వివరిస్తుంది?",a:["యజ్ఞ ఫలితం","ఆత్మ పాత శరీరాన్ని విడిచి కొత్త శరీరాన్ని స్వీకరించడం","ధ్యాన పద్ధతి","భక్తి లక్షణం"],c:1,ref:"2.22",v:"మనిషి పాత వస్త్రాలను విడిచి కొత్తవాటిని ధరించినట్లు ఆత్మ పాత శరీరాన్ని విడిచి మరొక శరీరాన్ని స్వీకరిస్తుందని ఉపమానం."},
-{q:"‘త్రైగుణ్యవిషయా వేదాః’ అనే వాక్యం ఏ శ్లోకంలో ఉంది?",a:["2.45","3.19","6.10","9.ัง"],c:0,ref:"2.45",v:"వేదాల కర్మకాండ సంబంధిత త్రిగుణ పరిధిని అధిగమించి ద్వంద్వాలకు అతీతంగా ఉండమని సూచిస్తుంది."},
+{q:"‘త్రైగుణ్యవిషయా వేదాః’ అనే వాక్యం ఏ శ్లోకంలో ఉంది?",a:["2.45","3.19","6.10","9.22"],c:0,ref:"2.45",v:"వేదాల కర్మకాండ సంబంధిత త్రిగుణ పరిధిని అధిగమించి ద్వంద్వాలకు అతీతంగా ఉండమని సూచిస్తుంది."},
 {q:"‘సర్వధర్మాన్ పరిత్యజ్య’ అనే శరణాగతి బోధ ఏ శ్లోకంలో ఉంది?",a:["12.8","15.7","18.66","18.78"],c:2,ref:"18.66",v:"సర్వధర్మాలను విడిచి తన ఒక్కనినే శరణు పొందమని, పాపాల నుంచి విముక్తి కలిగిస్తానని శ్రీకృష్ణుడు ఉపదేశిస్తాడు."},
 {q:"‘యత్ర యోగేశ్వరః కృష్ణో యత్ర పార్థో ధనుర్ధరః’ ఏ అధ్యాయంలోని చివరి శ్లోకం?",a:["10వ అధ్యాయం","11వ అధ్యాయం","17వ అధ్యాయం","18వ అధ్యాయం"],c:3,ref:"18.78",v:"భగవద్గీత 18వ అధ్యాయం చివరి శ్లోకం; కృష్ణుడు, అర్జునుడు ఉన్నచోట శ్రీ, విజయం, ధర్మం ఉంటాయని సంజయుడు చెబుతాడు."}]}
 };
@@ -59,7 +59,7 @@ function render(){
  $("levelName").textContent=s.label;$("counter").textContent="ప్రశ్న "+(index+1)+" / "+s.items.length;
  $("progressBar").style.width=(index/s.items.length*100)+"%";
  $("questionText").textContent=item.q;$("answerList").innerHTML="";$("feedback").hidden=true;$("nextBtn").disabled=true;$("nextBtn").textContent=index===s.items.length-1?"ఫలితాలు చూడండి":"తదుపరి ప్రశ్న →";
- item.a.forEach((answer,i)=>{const b=document.createElement("button");b.className="answer";b.textContent=String.fromCharCode( క=65+i)+". "+answer;b.addEventListener("click",()=>choose(i));$("answerList").appendChild(b)});
+ item.a.forEach((answer,i)=>{const b=document.createElement("button");b.className="answer";b.textContent=String.fromCharCode(65+i)+". "+answer;b.addEventListener("click",()=>choose(i));$("answerList").appendChild(b)});
 }
 function choose(choice){
  if(locked)return;locked=true;const item=sets[level].items[index];const buttons=[...$("answerList").children];buttons.forEach((b,i)=>{b.disabled=true;if(i===item.c)b.classList.add("correct");if(i===choice&&choice!==item.c)b.classList.add("wrong")});
@@ -68,6 +68,13 @@ function choose(choice){
 }
 function result(){const total=sets[level].items.length;$("quizArea").innerHTML='<div class="quiz-result"><div style="font-size:38px">🪔</div><h2>మీ ఫలితం</h2><p style="font-size:28px;color:#76242b;font-weight:800">'+score+' / '+total+'</p><p>'+sets[level].label+' పూర్తి చేసినందుకు అభినందనలు!</p><p>ప్రతి శ్లోకాన్ని మూల గ్రంథంలో చదివి మరింత తెలుసుకోండి.</p><button class="primary" id="again">మళ్లీ ప్రయత్నించండి</button></div>';$("again").onclick=()=>location.reload()}
 document.querySelectorAll(".level").forEach(b=>b.addEventListener("click",()=>{level=b.dataset.level;index=0;score=0;document.querySelectorAll(".level").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));$("quizArea").innerHTML='<div class="quiz-top"><span id="levelName"></span><span id="counter"></span></div><div class="progress"><span id="progressBar"></span></div><h2 class="question" id="questionText"></h2><div class="answers" id="answerList"></div><div id="feedback" class="feedback" hidden></div><div class="quiz-actions"><button id="nextBtn" disabled>తదుపరి ప్రశ్న →</button><button class="secondary" id="restartBtn">మళ్లీ ప్రారంభించండి</button></div>';bindButtons();render()}));
-function bindButtons(){$("nextBtn").onclick=()=>{if(index===sets[level].items.length-1)result();else{index++;render()}};$("restartBtn").onclick=()=>{index=0;score=0;render()}}
+function bindButtons(){
+ $("nextBtn").addEventListener("click",()=>{
+  if(!locked)return;
+  if(index===sets[level].items.length-1){result();return;}
+  index++;render();
+ });
+ $("restartBtn").addEventListener("click",()=>{index=0;score=0;render()});
+}
 bindButtons();render();
 </script></body></html>
