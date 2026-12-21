@@ -1,4 +1,4 @@
-const CACHE_NAME = "sanatana-panchang-v7";
+const CACHE_NAME = "sanatana-panchang-v8";
 const CORE_ASSETS = ["./","./index.html","./styles.css","./app.js","./panchang-data.js","./panchang-2026-data.js","./manifest.webmanifest","./icon.svg"];
 self.addEventListener("install", event => {
   event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(CORE_ASSETS)).then(() => self.skipWaiting()));
