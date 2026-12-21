@@ -8,7 +8,7 @@
 <style>
 .quiz-page{max-width:900px;margin:28px auto;padding:0 16px}.quiz-hero{padding:28px 22px;border-radius:22px;background:linear-gradient(120deg,#fff8e9,#f4e2c8);border:1px solid #ead8bd;text-align:center}.quiz-hero .om-mark{font-size:34px;color:#9b6a27}.quiz-hero h1{color:#76242b;margin:8px 0}.quiz-hero p{color:#705e54;margin:0 auto;max-width:650px}.quiz-note{margin:16px 0;padding:13px 16px;border-left:4px solid #bd914f;background:#fffdf8;border-radius:10px;color:#66564c;font-size:13px}
 .language-switch{display:flex;justify-content:center;gap:8px;margin-top:18px}.lang-btn{border:1px solid #d9c4a8;border-radius:22px;padding:8px 18px;background:#fff;color:#76242b;font-weight:700;cursor:pointer}.lang-btn.active{background:#76242b;color:#fff;border-color:#76242b}
-.levels{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:20px 0}.level{border:1px solid #ead8bd;background:#fffdf9;border-radius:16px;padding:15px;text-align:left;cursor:pointer;color:#50353a}.level[aria-pressed=true]{border:2px solid #8b3439;background:#fff5e9}.level b{display:block;color:#76242b;margin-bottom:5px}.level small{color:#806f66;line-height:1.5}.quiz-card{background:#fffdf9;border:1px solid #efdfca;border-radius:18px;padding:20px;margin:14px 0}.quiz-top{display:flex;justify-content:space-between;gap:10px;color:#856b55;font-size:13px}.progress{height:7px;background:#f0e7dc;border-radius:8px;overflow:hidden;margin:12px 0 18px}.progress span{display:block;height:100%;background:#9b6a27;width:0;transition:width .2s}.question{font-size:20px;color:#492b31;line-height:1.55;margin:12px 0 18px}.answers{display:grid;gap:10px}.answer{padding:12px 14px;border:1px solid #e8d9c8;border-radius:12px;background:#fff;text-align:left;color:#4e3c37;cursor:pointer;font:inherit}.answer:disabled{cursor:default}.answer.correct{background:#edf7ed;border-color:#78a77b}.answer.wrong{background:#fff0ed;border-color:#d78b80}.feedback{margin-top:14px;padding:12px;border-radius:12px;background:#f8f0e5;color:#57463e;line-height:1.6}.quiz-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}.quiz-actions button,.primary{border:0;border-radius:22px;padding:11px 18px;background:#76242b;color:#fff;font-weight:700;cursor:pointer}.quiz-actions button.secondary{background:#eee4d7;color:#5d4540}.quiz-result{text-align:center;padding:18px}.quiz-result h2{color:#76242b}.source-list{padding:18px;background:#fffdf9;border:1px solid #efdfca;border-radius:16px;margin:20px 0}.source-list h2{color:#76242b;font-size:19px}.source-list li{margin:8px 0}.source-list a{color:#76242b;overflow-wrap:anywhere}
+.levels{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:20px 0}.level{border:1px solid #ead8bd;background:#fffdf9;border-radius:16px;padding:15px;text-align:left;cursor:pointer;color:#50353a}.level[aria-pressed=true]{border:2px solid #8b3439;background:#fff5e9}.level b{display:block;color:#76242b;margin-bottom:5px}.level small{color:#806f66;line-height:1.5}.quiz-card{background:#fffdf9;border:1px solid #efdfca;border-radius:18px;padding:20px;margin:14px 0}.quiz-top{display:flex;justify-content:space-between;gap:10px;color:#856b55;font-size:13px}.progress{height:7px;background:#f0e7dc;border-radius:8px;overflow:hidden;margin:12px 0 18px}.progress span{display:block;height:100%;background:#9b6a27;width:0;transition:width .2s}.question{font-size:20px;color:#492b31;line-height:1.55;margin:12px 0 18px}.answers{display:grid;gap:10px}.answer{padding:12px 14px;border:1px solid #e8d9c8;border-radius:12px;background:#fff;text-align:left;color:#4e3c37;cursor:pointer;font:inherit}.answer:disabled{cursor:default}.answer.correct{background:#edf7ed;border-color:#78a77b}.answer.wrong{background:#fff0ed;border-color:#d78b80}.feedback{margin-top:14px;padding:12px;border-radius:12px;background:#f8f0e5;color:#57463e;line-height:1.6}.quiz-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}.quiz-actions button,.primary{border:0;border-radius:22px;padding:11px 18px;background:#76242b;color:#fff;font-weight:700;cursor:pointer}.quiz-actions button.secondary{background:#eee4d7;color:#5d4540}.quiz-result{text-align:center;padding:18px}.quiz-score{font-size:30px;color:#76242b;font-weight:800}.quiz-result h2{color:#76242b}.source-list{padding:18px;background:#fffdf9;border:1px solid #efdfca;border-radius:16px;margin:20px 0}.source-list h2{color:#76242b;font-size:19px}.source-list li{margin:8px 0}.source-list a{color:#76242b;overflow-wrap:anywhere}
 @media(max-width:620px){.levels{grid-template-columns:1fr}.level{padding:12px}.question{font-size:18px}.quiz-card{padding:15px}}
 </style></head>
 <body>
@@ -30,7 +30,7 @@
 <div id="feedback" class="feedback" hidden></div>
 <div class="quiz-actions"><button id="nextBtn" disabled>తదుపరి ప్రశ్న →</button><button class="secondary" id="restartBtn">మళ్లీ ప్రారంభించండి</button></div>
 </section>
-<section class="source-list"><h2>ప్రశ్నలకు ఆధార గ్రంథం</h2><p>ఈ మొదటి క్విజ్‌లో భగవద్గీత శ్లోకాల భావాన్ని స్వంత తెలుగు మాటల్లో ప్రశ్నలుగా రూపొందించాము. అనువాదాలను యథాతథంగా కాపీ చేయలేదు.</p><ul><li><a href="https://www.gitasupersite.iitk.ac.in/" target="_blank" rel="noopener">IIT Kanpur — Gita Supersite</a> (శ్లోకాలు, పాఠాంతరాలు, వ్యాఖ్యానాల పరిశీలన కోసం)</li><li><a href="https://www.gitasupersite.iitk.ac.in/srimad" target="_blank" rel="noopener">శ్రీమద్భగవద్గీత పాఠ్యం</a></li></ul><small>గమనిక: వివిధ వ్యాఖ్యానాల్లో భావ వివరణలో స్వల్ప తేడాలు ఉండవచ్చు. ఈ క్విజ్‌లో ఇచ్చినవి సంబంధిత శ్లోకాల సరళ భావసారాలు మాత్రమే.</small></section>
+<section class="source-list"><h2 id="sourceTitle">ప్రశ్నలకు ఆధార గ్రంథం</h2><p id="sourceDesc">ఈ ప్రశ్నలు భగవద్గీత శ్లోకాల ఆధారంగా స్వంత మాటల్లో రూపొందించబడ్డాయి.</p><ul><li><a href="https://www.gitasupersite.iitk.ac.in/" target="_blank" rel="noopener">IIT Kanpur — Gita Supersite</a> (శ్లోకాలు, పాఠాంతరాలు, వ్యాఖ్యానాల పరిశీలన కోసం)</li><li><a href="https://www.gitasupersite.iitk.ac.in/srimad" target="_blank" rel="noopener">శ్రీమద్భగవద్గీత పాఠ్యం</a></li></ul><small id="sourceNote">వివిధ వ్యాఖ్యానాల్లో భావ వివరణలో స్వల్ప తేడాలు ఉండవచ్చు.</small></section>
 </main>
 <script>
 const sets={
@@ -78,43 +78,100 @@ const uiText={
 te:{title:"జ్ఞాన పరీక్ష — భగవద్గీత",intro:"చదువుతూ నేర్చుకోండి… ప్రశ్నలకు సమాధానాలు ఇచ్చి మీ జ్ఞానాన్ని పరీక్షించుకోండి.",note:"మొదటి విడుదల: ప్రస్తుతం భగవద్గీత ఆధారంగా 15 నమూనా ప్రశ్నలు ఉన్నాయి. ప్రతి ప్రశ్నకు అధ్యాయం, శ్లోక సూచన మరియు సంక్షిప్త వివరణ ఇవ్వబడింది. తదుపరి దశల్లో రామాయణం, మహాభారతం, పండుగలు/వ్రతాల క్విజ్‌లు చేర్చుతాము.",choose:"మీ స్థాయిని ఎంచుకోండి",counter:"ప్రశ్న",next:"తదుపరి ప్రశ్న →",resultBtn:"ఫలితాలు చూడండి",restart:"మళ్లీ ప్రారంభించండి",correct:"సరైన సమాధానం! ✓",right:"సరైన సమాధానం:",source:"ఆధారం:",result:"మీ ఫలితం",completed:"పూర్తి చేసినందుకు అభినందనలు!",read:"ప్రతి శ్లోకాన్ని మూల గ్రంథంలో చదివి మరింత తెలుసుకోండి.",sourceTitle:"ప్రశ్నలకు ఆధార గ్రంథం",sourceDesc:"ఈ మొదటి క్విజ్‌లో భగవద్గీత శ్లోకాల భావాన్ని స్వంత తెలుగు మాటల్లో ప్రశ్నలుగా రూపొందించాము. అనువాదాలను యథాతథంగా కాపీ చేయలేదు.",sourceNote:"గమనిక: వివిధ వ్యాఖ్యానాల్లో భావ వివరణలో స్వల్ప తేడాలు ఉండవచ్చు. ఈ క్విజ్‌లో ఇచ్చినవి సంబంధిత శ్లోకాల సరళ భావసారాలు మాత్రమే."},
 en:{title:"Knowledge Quiz — Bhagavad Gita",intro:"Learn as you play. Answer the questions and test your understanding.",note:"First release: 15 sample questions based on the Bhagavad Gita. Each question includes a chapter or verse reference and a brief explanation. Ramayana, Mahabharata and festival/vrata quizzes will be added in later updates.",choose:"Choose your level",counter:"Question",next:"Next question →",resultBtn:"See results",restart:"Restart quiz",correct:"Correct answer! ✓",right:"Correct answer:",source:"Reference:",result:"Your Result",completed:"Congratulations on completing the quiz!",read:"Read the original verse to explore its meaning further.",sourceTitle:"Source for the questions",sourceDesc:"These questions are original summaries of Bhagavad Gita teachings written in our own words. Published translations have not been copied verbatim.",sourceNote:"Note: Interpretations may vary slightly across commentaries. The explanations here are brief summaries of the referenced verses."}
 };
-let language="te";
 
-let level="beginner",index=0,score=0,locked=false;
+let language="te",level="beginner",index=0,score=0,locked=false;
 const $=id=>document.getElementById(id);
+const translations={
+te:{title:"జ్ఞాన పరీక్ష — భగవద్గీత",intro:"చదువుతూ నేర్చుకోండి… ప్రశ్నలకు సమాధానాలు ఇచ్చి మీ జ్ఞానాన్ని పరీక్షించుకోండి.",choose:"మీ స్థాయిని ఎంచుకోండి",counter:"ప్రశ్న",next:"తదుపరి ప్రశ్న →",result:"ఫలితాలు చూడండి",restart:"మళ్లీ ప్రారంభించండి",correct:"సరైన సమాధానం! ✓",wrong:"సరైన సమాధానం:",reference:"ఆధారం:",score:"మీ ఫలితం",done:"పూర్తి చేసినందుకు అభినందనలు!",again:"మళ్లీ ప్రయత్నించండి"},
+en:{title:"Knowledge Quiz — Bhagavad Gita",intro:"Learn as you play. Answer the questions and test your understanding.",choose:"Choose your level",counter:"Question",next:"Next question →",result:"See results",restart:"Restart quiz",correct:"Correct answer! ✓",wrong:"Correct answer:",reference:"Reference:",score:"Your Result",done:"Congratulations on completing the quiz!",again:"Try again"}
+};
+function activeSet(){return (language==="en"?englishSets:sets)[level]}
 function render(){
- const activeSets=language==="en"?englishSets:sets;const s=activeSets[level],item=s.items[index];locked=false;
- $("levelName").textContent=s.label;$("counter").textContent=uiText[language].counter+" "+(index+1)+" / "+s.items.length;
- $("progressBar").style.width=(index/s.items.length*100)+"%";
- $("questionText").textContent=item.q;$("answerList").innerHTML="";$("feedback").hidden=true;$("nextBtn").disabled=true;$("nextBtn").textContent=index===s.items.length-1?uiText[language].resultBtn:uiText[language].next;
- item.a.forEach((answer,i)=>{const b=document.createElement("button");b.type="button";b.className="answer";b.textContent=String.fromCharCode(65+i)+". "+answer;b.addEventListener("click",()=>choose(i));$("answerList").appendChild(b)});
+ const item=activeSet().items[index],t=translations[language];
+ locked=false;
+ $("levelName").textContent=activeSet().label;
+ $("counter").textContent=t.counter+" "+(index+1)+" / "+activeSet().items.length;
+ $("progressBar").style.width=((index+1)/activeSet().items.length*100)+"%";
+ $("questionText").textContent=item.q;
+ $("answerList").replaceChildren();
+ $("feedback").hidden=true;
+ $("nextBtn").disabled=true;
+ $("nextBtn").textContent=index===activeSet().items.length-1?t.result:t.next;
+ item.a.forEach((answer,i)=>{
+  const b=document.createElement("button");
+  b.type="button";b.className="answer";
+  b.textContent=String.fromCharCode(65+i)+". "+answer;
+  b.addEventListener("click",()=>choose(i));
+  $("answerList").appendChild(b);
+ });
 }
 function choose(choice){
- if(locked)return;locked=true;const item=(language==="en"?englishSets:sets)[level].items[index];const buttons=[...$("answerList").children];buttons.forEach((b,i)=>{b.disabled=true;if(i===item.c)b.classList.add("correct");if(i===choice&&choice!==item.c)b.classList.add("wrong")});
+ if(locked)return;
+ locked=true;
+ const item=activeSet().items[index],t=translations[language];
+ [...$("answerList").children].forEach((b,i)=>{
+  b.disabled=true;
+  if(i===item.c)b.classList.add("correct");
+  if(i===choice&&choice!==item.c)b.classList.add("wrong");
+ });
  if(choice===item.c)score++;
- $("feedback").hidden=false;$("feedback").innerHTML=(choice===item.c?"<b>"+uiText[language].correct+"</b>":"<b>"+uiText[language].right+" "+item.a[item.c]+"</b>")+"<br><b>"+uiText[language].source+"</b> "+item.ref+"<br>"+item.v;$("nextBtn").disabled=false;
+ $("feedback").textContent=(choice===item.c?t.correct:t.wrong+" "+item.a[item.c])+" "+t.reference+" "+item.ref+" — "+item.v;
+ $("feedback").hidden=false;
+ $("nextBtn").disabled=false;
 }
-function result(){const total=(language==="en"?englishSets:sets)[level].items.length;$("quizArea").innerHTML='<div class="quiz-result"><div style="font-size:38px">🪔</div><h2>'+uiText[language].result+</h2><p style="font-size:28px;color:#76242b;font-weight:800">'+score+' / '+total+'</p><p>'+((language==='en'?englishSets:sets)[level].label)+' '+uiText[language].completed+'</p><p>'+uiText[language].read+'</p><button class="primary" id="again">మళ్లీ ప్రయత్నించండి</button></div>';$("again").onclick=()=>location.reload()}
-document.querySelectorAll(".level").forEach(b=>b.addEventListener("click",()=>{level=b.dataset.level;index=0;score=0;document.querySelectorAll(".level").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));$("quizArea").innerHTML='<div class="quiz-top"><span id="levelName"></span><span id="counter"></span></div><div class="progress"><span id="progressBar"></span></div><h2 class="question" id="questionText"></h2><div class="answers" id="answerList"></div><div id="feedback" class="feedback" hidden></div><div class="quiz-actions"><button id="nextBtn" disabled>తదుపరి ప్రశ్న →</button><button class="secondary" id="restartBtn">మళ్లీ ప్రారంభించండి</button></div>';bindButtons();render()}));
-function applyLanguage(){const t=uiText[language];document.documentElement.lang=language;$("pageTitle").textContent=t.title;$("pageIntro").textContent=t.intro;$("levelHeading").textContent=t.choose;document.querySelector(".quiz-note").innerHTML="<b>"+(language==="en"?"First release:":"మొదటి విడుదల:")+"</b> "+t.note.replace(/^(మొదటి విడుదల:|First release:)/,"");document.querySelector(".source-list h2").textContent=t.sourceTitle;document.querySelector(".source-list p").textContent=t.sourceDesc;document.querySelector(".source-list small").textContent=t.sourceNote;document.querySelectorAll(".level").forEach(b=>{const label=(language==="en"?{beginner:["🌱 Beginner Level","Basic concepts • For new learners"],intermediate:["📘 Intermediate Level","Teachings • Chapters • Understanding"],advanced:["🪔 Advanced Level","Verse references • Deeper understanding"]}:{beginner:["🌱 ప్రారంభ స్థాయి","ప్రాథమిక భావాలు • కొత్తగా నేర్చుకునేవారికి"],intermediate:["📘 మధ్యస్థ స్థాయి","బోధనలు • అధ్యాయాలు • భావ అవగాహన"],advanced:["🪔 ఉన్నత స్థాయి","శ్లోక సూచనలు • లోతైన అవగాహన"]})[b.dataset.level];b.querySelector("b").textContent=label[0];b.querySelector("small").textContent=label[1]});document.querySelectorAll(".lang-btn").forEach(b=>{b.classList.toggle("active",b.dataset.lang===language);b.setAttribute("aria-pressed",String(b.dataset.lang===language))});$("nextBtn").textContent=index===((language==="en"?englishSets:sets)[level].items.length-1)?t.resultBtn:t.next;$("restartBtn").textContent=t.restart;}
-document.querySelectorAll(".lang-btn").forEach(b=>b.addEventListener("click",()=>{language=b.dataset.lang;applyLanguage();render()}));
-function bindButtons(){
- const next=$("nextBtn");
- const restart=$("restartBtn");
- next.type="button";
- restart.type="button";
- next.onclick=()=>{
-  if(!locked){return;}
-  const activeItems=(language==="en"?englishSets:sets)[level].items;
-  if(index>=activeItems.length-1){result();return;}
-  index=index+1;
-  render();
- };
- restart.onclick=()=>{
-  index=0;
-  score=0;
-  render();
- };
+function showResult(){
+ const t=translations[language],total=activeSet().items.length;
+ $("quizArea").replaceChildren();
+ const box=document.createElement("div");box.className="quiz-result";
+ const heading=document.createElement("h2");heading.textContent=t.score;
+ const points=document.createElement("p");points.className="quiz-score";points.textContent=score+" / "+total;
+ const message=document.createElement("p");message.textContent=t.done;
+ const again=document.createElement("button");again.type="button";again.className="primary";again.textContent=t.again;
+ again.addEventListener("click",()=>{index=0;score=0;buildQuizArea();render()});
+ box.append(heading,points,message,again);$("quizArea").appendChild(box);
 }
-bindButtons();applyLanguage();render();
+function buildQuizArea(){
+ $("quizArea").innerHTML='<div class="quiz-top"><span id="levelName"></span><span id="counter"></span></div><div class="progress"><span id="progressBar"></span></div><h2 class="question" id="questionText"></h2><div class="answers" id="answerList"></div><div id="feedback" class="feedback" hidden></div><div class="quiz-actions"><button type="button" id="nextBtn" disabled></button><button type="button" class="secondary" id="restartBtn"></button></div>';
+ $("nextBtn").addEventListener("click",()=>{
+  if(!locked)return;
+  if(index>=activeSet().items.length-1){showResult();return;}
+  index++;render();
+ });
+ $("restartBtn").addEventListener("click",()=>{index=0;score=0;render()});
+ $("restartBtn").textContent=translations[language].restart;
+}
+function applyLanguage(){
+ const t=translations[language];
+ document.documentElement.lang=language;
+ $("pageTitle").textContent=t.title;$("pageIntro").textContent=t.intro;$("levelHeading").textContent=t.choose;
+ document.querySelectorAll(".lang-btn").forEach(b=>{
+  b.classList.toggle("active",b.dataset.lang===language);
+  b.setAttribute("aria-pressed",String(b.dataset.lang===language));
+ });
+ document.querySelectorAll(".level").forEach(b=>{
+  const labels=language==="en"?{
+   beginner:["🌱 Beginner Level","Basic concepts • For new learners"],
+   intermediate:["📘 Intermediate Level","Teachings • Chapters • Understanding"],
+   advanced:["🪔 Advanced Level","Verse references • Deeper understanding"]
+  }:{
+   beginner:["🌱 ప్రారంభ స్థాయి","ప్రాథమిక భావాలు • కొత్తగా నేర్చుకునేవారికి"],
+   intermediate:["📘 మధ్యస్థ స్థాయి","బోధనలు • అధ్యాయాలు • భావ అవగాహన"],
+   advanced:["🪔 ఉన్నత స్థాయి","శ్లోక సూచనలు • లోతైన అవగాహన"]
+  };
+  b.querySelector("b").textContent=labels[b.dataset.level][0];
+  b.querySelector("small").textContent=labels[b.dataset.level][1];
+ });
+ $("sourceTitle").textContent=language==="en"?"Question Sources":"ప్రశ్నలకు ఆధార గ్రంథం";
+ $("sourceDesc").textContent=language==="en"?"Questions are original summaries based on Bhagavad Gita verses. Translations are not reproduced verbatim.":"ఈ ప్రశ్నలు భగవద్గీత శ్లోకాల ఆధారంగా స్వంత మాటల్లో రూపొందించబడ్డాయి. అనువాదాలను యథాతథంగా కాపీ చేయలేదు.";
+ $("sourceNote").textContent=language==="en"?"Interpretations may vary across commentaries. Explanations are brief summaries of the referenced verses.":"వివిధ వ్యాఖ్యానాల్లో భావ వివరణలో స్వల్ప తేడాలు ఉండవచ్చు. ఇక్కడి వివరణలు సంబంధిత శ్లోకాల సరళ భావసారాలు.";
+}
+document.querySelectorAll(".lang-btn").forEach(b=>b.addEventListener("click",()=>{
+ language=b.dataset.lang;index=0;score=0;applyLanguage();render();
+}));
+document.querySelectorAll(".level").forEach(b=>b.addEventListener("click",()=>{
+ level=b.dataset.level;index=0;score=0;
+ document.querySelectorAll(".level").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));
+ render();
+}));
+buildQuizArea();applyLanguage();render();
 </script></body></html>
