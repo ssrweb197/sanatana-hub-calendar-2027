@@ -474,3 +474,25 @@
     font-size:11px;
   }
 }
+
+
+/* Hanuman daily greeting: reserve clear space above the SANATANA HUB watermark */
+.daily-image-overlay{
+  padding:68px 18px 42px;
+  background:linear-gradient(transparent 0%,#321a13d9 32%,#321a13f2 100%);
+}
+.daily-image-overlay small{
+  max-width:90%;
+  margin:16px auto 24px;
+  line-height:1.55;
+}
+.daily-image-overlay b{
+  right:16px;
+  bottom:10px;
+}
+@media(max-width:520px){
+  .daily-image-overlay{padding:58px 14px 38px}
+  .daily-image-overlay strong{font-size:21px}
+  .daily-image-overlay small{font-size:12px;margin:12px auto 22px}
+  .daily-image-overlay b{font-size:9px;letter-spacing:1.5px}
+}
