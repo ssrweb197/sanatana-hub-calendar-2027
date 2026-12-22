@@ -154,3 +154,88 @@
 .good-morning-card-actions button{background:#176b48}
 @media(max-width:700px){.good-morning-gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.good-morning-wishes{padding:14px}}
 @media(max-width:380px){.good-morning-gallery{grid-template-columns:1fr}.good-morning-card{max-width:320px;width:100%;margin:0 auto}}
+
+
+/* SANATANA HUB unified devotional gallery — compact two-column layout */
+.daily-devotion{
+  padding:26px;
+  border:1px solid #ead8bb;
+  border-radius:26px;
+  background:linear-gradient(145deg,#fffaf0,#fff1d9);
+}
+.daily-devotion > .daily-devotion-intro{margin-bottom:18px}
+.daily-devotion .good-morning-wishes{
+  margin:24px 0 0;
+  padding:20px 0 0;
+  border:0;
+  border-top:1px solid #ead8bb;
+  border-radius:0;
+  background:transparent;
+}
+.daily-devotion .good-morning-wishes .daily-devotion-intro{margin-bottom:16px}
+.daily-devotion .good-morning-gallery{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:14px;
+  max-width:760px;
+  margin:0 auto;
+}
+.daily-devotion .good-morning-card{
+  padding:9px;
+  border:1px solid #ead9c2;
+  border-radius:18px;
+  background:#fff;
+  box-shadow:0 7px 20px #59391a12;
+}
+.daily-devotion .good-morning-card>img{
+  width:100%;
+  aspect-ratio:3/4;
+  object-fit:cover;
+  border-radius:13px;
+}
+.daily-devotion .good-morning-card-actions{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:8px;
+}
+.daily-devotion .good-morning-card-actions>a,
+.daily-devotion .good-morning-card-actions>button{
+  display:flex;
+  min-height:42px;
+  align-items:center;
+  justify-content:center;
+  padding:8px 5px;
+  border:0;
+  border-radius:12px;
+  background:#176b4d;
+  color:#fff;
+  font:inherit;
+  font-size:13px;
+  font-weight:700;
+  text-align:center;
+  text-decoration:none;
+  cursor:pointer;
+}
+.daily-devotion .good-morning-card-actions>a{background:#792630}
+.daily-devotion .daily-gallery-heading{
+  margin-top:24px;
+  padding-top:18px;
+  border-top:1px solid #ead8bb;
+}
+.daily-devotion .quote-section{
+  margin-top:24px;
+  padding-top:22px;
+  border-top:1px solid #ead8bb;
+}
+.daily-devotion .quote-section .daily-devotion-intro{margin-bottom:16px}
+.daily-devotion .quote-card{max-width:760px}
+.daily-devotion .quote-poster img{display:block;width:100%;height:auto;max-height:620px;object-fit:contain}
+@media(max-width:520px){
+  .daily-devotion{padding:16px}
+  .daily-devotion .good-morning-gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+  .daily-devotion .good-morning-card{padding:7px;border-radius:14px}
+  .daily-devotion .good-morning-card>img{aspect-ratio:3/4;border-radius:10px}
+  .daily-devotion .good-morning-card-actions{grid-template-columns:1fr;gap:6px}
+  .daily-devotion .good-morning-card-actions>a,
+  .daily-devotion .good-morning-card-actions>button{min-height:38px;font-size:12px}
+}
