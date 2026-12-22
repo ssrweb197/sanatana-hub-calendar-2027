@@ -451,3 +451,26 @@
     font-size:12px;
   }
 }
+
+
+/* Compact the main daily devotional Download / WhatsApp buttons */
+.daily-devotion .daily-image-actions{
+  justify-content:center;
+  gap:10px;
+}
+.daily-devotion .daily-image-actions button{
+  flex:0 1 190px;
+  min-height:42px;
+  padding:8px 10px;
+  border-radius:22px;
+  font-size:12px;
+  line-height:1.2;
+}
+@media(max-width:520px){
+  .daily-devotion .daily-image-actions button{
+    flex:1 1 0;
+    min-height:42px;
+    padding:8px 6px;
+    font-size:11px;
+  }
+}
