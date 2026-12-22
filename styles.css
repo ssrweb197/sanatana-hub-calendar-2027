@@ -264,3 +264,53 @@
   margin-right:auto;
 }
 .daily-devotion .quote-controls{padding-top:14px}
+
+
+/* One shared box for all seven Good Morning posters */
+.daily-devotion .good-morning-wishes{
+  margin:24px 0 0;
+  padding:22px;
+  border:1px solid #ead8bb;
+  border-radius:22px;
+  background:linear-gradient(145deg,#fffdf8,#fff3df);
+}
+.daily-devotion .good-morning-wishes .daily-devotion-intro{
+  margin:0 auto 18px;
+}
+.daily-devotion .good-morning-gallery{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:14px;
+  max-width:100%;
+  margin:0 auto;
+  padding:14px;
+  border:1px solid #ead9c2;
+  border-radius:18px;
+  background:#fff;
+}
+.daily-devotion .good-morning-card{
+  min-width:0;
+  padding:0;
+  border:0;
+  border-radius:12px;
+  background:transparent;
+  box-shadow:none;
+}
+.daily-devotion .good-morning-card>img{
+  display:block;
+  width:100%;
+  aspect-ratio:3/4;
+  object-fit:cover;
+  border-radius:12px;
+}
+.daily-devotion .good-morning-card-actions{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:7px;
+  margin-top:8px;
+}
+@media(max-width:520px){
+  .daily-devotion .good-morning-wishes{padding:14px}
+  .daily-devotion .good-morning-gallery{gap:9px;padding:9px}
+  .daily-devotion .good-morning-card-actions{grid-template-columns:1fr}
+}
