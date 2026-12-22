@@ -396,3 +396,39 @@
   .daily-devotion .good-morning-controls{gap:16px}
   .daily-devotion .good-morning-slider .good-morning-card-actions{gap:8px}
 }
+
+
+/* Match the devotional greeting Download / WhatsApp buttons */
+.daily-devotion .good-morning-slider .good-morning-card-actions{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+  margin-top:16px;
+}
+.daily-devotion .good-morning-slider .good-morning-card-actions>a,
+.daily-devotion .good-morning-slider .good-morning-card-actions>button{
+  min-height:64px;
+  padding:14px 12px;
+  border-radius:34px;
+  font-size:clamp(15px,2.2vw,19px);
+  line-height:1.25;
+  text-align:center;
+}
+.daily-devotion .good-morning-slider .good-morning-card-actions>a{
+  background:#792630;
+}
+.daily-devotion .good-morning-slider .good-morning-card-actions>button{
+  background:#176b4d;
+}
+@media(max-width:520px){
+  .daily-devotion .good-morning-slider .good-morning-card-actions{
+    grid-template-columns:1fr 1fr;
+    gap:9px;
+  }
+  .daily-devotion .good-morning-slider .good-morning-card-actions>a,
+  .daily-devotion .good-morning-slider .good-morning-card-actions>button{
+    min-height:60px;
+    padding:12px 7px;
+    font-size:14px;
+  }
+}
