@@ -622,17 +622,19 @@
   function makeQuoteCanvas(){
    const canvas=document.createElement("canvas");canvas.width=900;canvas.height=1125;
    const ctx=canvas.getContext("2d");
-   const bg=ctx.createLinearGradient(0,0,900,1125);bg.addColorStop(0,"#fff8e9");bg.addColorStop(.58,"#eee2c8");bg.addColorStop(1,"#c5b58d");ctx.fillStyle=bg;ctx.fillRect(0,0,900,1125);
-   ctx.fillStyle="#fff0bb";ctx.beginPath();ctx.arc(720,220,120,0,Math.PI*2);ctx.fill();
-   ctx.fillStyle="#879574";ctx.beginPath();ctx.moveTo(0,780);ctx.quadraticCurveTo(270,600,520,790);ctx.quadraticCurveTo(710,660,900,760);ctx.lineTo(900,1125);ctx.lineTo(0,1125);ctx.fill();
-   ctx.fillStyle="#5d704f";ctx.beginPath();ctx.moveTo(0,890);ctx.quadraticCurveTo(280,740,570,880);ctx.quadraticCurveTo(740,770,900,850);ctx.lineTo(900,1125);ctx.lineTo(0,1125);ctx.fill();
-   ctx.textAlign="left";ctx.fillStyle="#a27b3b";ctx.font="64px serif";ctx.fillText("❋",78,170);
-   ctx.fillStyle="#65734e";ctx.font="bold 25px Arial";ctx.fillText(String(quoteIndex+1).padStart(2,"0")+" / 10",82,260);
-   const words=wisdomQuotes[quoteIndex][quoteLanguage].split(/\s+/);let lines=[],line="";ctx.font="bold 48px sans-serif";
-   for(const word of words){const t=line?line+" "+word:word;if(ctx.measureText(t).width>730&&line){lines.push(line);line=word;}else line=t;}if(line)lines.push(line);
-   ctx.fillStyle="#293522";let y=390;for(const ln of lines){ctx.fillText(ln,82,y);y+=78;}
-   ctx.strokeStyle="#fff8e9";ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(82,980);ctx.lineTo(818,980);ctx.stroke();
-   ctx.fillStyle="#fff8e9";ctx.font="bold 24px Arial";ctx.fillText("DAILY WISDOM  •  SANATANA HUB",82,1035);
+   const bg=ctx.createLinearGradient(0,0,900,1125);bg.addColorStop(0,"#fff8e9");bg.addColorStop(.62,"#f0e3c8");bg.addColorStop(1,"#c5b58d");ctx.fillStyle=bg;ctx.fillRect(0,0,900,1125);
+   ctx.fillStyle="#fff0bb";ctx.beginPath();ctx.arc(730,185,105,0,Math.PI*2);ctx.fill();
+   ctx.fillStyle="#879574";ctx.beginPath();ctx.moveTo(0,830);ctx.quadraticCurveTo(270,700,520,830);ctx.quadraticCurveTo(710,710,900,810);ctx.lineTo(900,1125);ctx.lineTo(0,1125);ctx.fill();
+   ctx.fillStyle="#5d704f";ctx.beginPath();ctx.moveTo(0,930);ctx.quadraticCurveTo(280,820,570,930);ctx.quadraticCurveTo(740,830,900,900);ctx.lineTo(900,1125);ctx.lineTo(0,1125);ctx.fill();
+   ctx.textAlign="left";ctx.fillStyle="#a27b3b";ctx.font="58px serif";ctx.fillText("❋",78,145);
+   ctx.fillStyle="#65734e";ctx.font="bold 25px Arial";ctx.fillText(String(quoteIndex+1).padStart(2,"0")+" / 10",82,220);
+   const words=wisdomQuotes[quoteIndex][quoteLanguage].split(/\\s+/);let lines=[],line="";
+   ctx.font="bold 46px sans-serif";
+   for(const word of words){const t=line?line+" "+word:word;if(ctx.measureText(t).width>720&&line){lines.push(line);line=word;}else line=t;}if(line)lines.push(line);
+   const lineHeight=68;let y=Math.max(365,390+(4-lines.length)*28);
+   ctx.fillStyle="#293522";for(const ln of lines){ctx.fillText(ln,82,y);y+=lineHeight;}
+   ctx.strokeStyle="#fff8e9";ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(82,1000);ctx.lineTo(818,1000);ctx.stroke();
+   ctx.fillStyle="#fff8e9";ctx.font="bold 24px Arial";ctx.fillText("DAILY WISDOM  •  SANATANA HUB",82,1055);
    return canvas;
   }
   $("downloadQuote").addEventListener("click",()=>{
