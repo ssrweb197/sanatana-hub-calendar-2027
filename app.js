@@ -639,7 +639,7 @@
     window.open("https://wa.me/?text="+encodeURIComponent(text+"\n"+url),"_blank","noopener");
   });
   // Daily Wisdom: five uploaded Buddha quote posters.
-  const wisdomPosters=["file_000000005b408211b7547597d0fda769.png","file_0000000069708211a6ab26b99e0e9f3f.png","file_00000000b2a08211b8628bde8aeb6375.png","file_00000000cb6c82119f47ccb3835fd287.png","file_00000000e97c8211a109362dbb4b5810.png"];
+  const wisdomPosters=["file_00000000955c8211b6ef412d3ff0f300.png","file_0000000069708211a6ab26b99e0e9f3f.png","file_00000000b2a08211b8628bde8aeb6375.png","file_00000000cb6c82119f47ccb3835fd287.png","file_00000000e97c8211a109362dbb4b5810.png"];
   let quoteIndex=0;
   const quoteImage=$("quotePosterImage");
   function renderWisdomQuote(){
