@@ -146,3 +146,8 @@
 .quote-controls button{border:0;border-radius:22px;background:#76242b;color:white;padding:10px 17px;font:inherit;cursor:pointer}
 .quote-controls button:first-child{background:#f0e4d4;color:#76242b}
 @media(max-width:520px){.quote-poster{min-height:430px;padding:26px 22px}.quote-poster blockquote{font-size:24px}.quote-lotus{font-size:38px}}
+
+/* Buddha artwork for all ten Daily Wisdom quote cards */
+.quote-poster{background-image:linear-gradient(90deg,rgba(255,248,233,.04) 0%,rgba(255,248,233,.72) 42%,rgba(255,248,233,.94) 100%),url("./buddha-wisdom.svg");background-size:cover;background-position:center}
+.quote-poster blockquote{max-width:64%;margin-left:auto;text-align:center}
+.quote-credit{margin-left:auto;max-width:64%;color:#fff8e9;text-align:center}
