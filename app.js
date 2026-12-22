@@ -256,6 +256,12 @@
   }
 
   function renderCalendar() {
+    const yearTransition = $("calendarYearTransition");
+    if (yearTransition) {
+      yearTransition.textContent = language === "en"
+        ? (shownMonth.getFullYear() === 2026 ? "2026 YEAR END  →  2027 CALENDAR" : "2027 CALENDAR")
+        : (shownMonth.getFullYear() === 2026 ? "2026 ముగింపు  →  2027 క్యాలెండర్" : "2027 క్యాలెండర్");
+    }
     $("monthTitle").textContent = (language === "en" ? monthsEn[shownMonth.getMonth()] : monthsTe[shownMonth.getMonth()]) + " " + shownMonth.getFullYear();
     $("prevMonth").disabled = shownMonth <= minMonth;
     $("nextMonth").disabled = shownMonth >= maxMonth;
