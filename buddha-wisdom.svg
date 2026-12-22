@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1125">
+<defs>
+ <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#fff8e8"/><stop offset=".58" stop-color="#f4dfb4"/><stop offset="1" stop-color="#b7a47c"/></linearGradient>
+ <linearGradient id="robe" x2="1" y2="1"><stop stop-color="#f5c66b"/><stop offset=".55" stop-color="#b77b2c"/><stop offset="1" stop-color="#70451e"/></linearGradient>
+ <linearGradient id="water" x2="0" y2="1"><stop stop-color="#e9c77e"/><stop offset="1" stop-color="#63775a"/></linearGradient>
+ <radialGradient id="sun"><stop stop-color="#fff7c8"/><stop offset="1" stop-color="#f5d98e" stop-opacity=".15"/></radialGradient>
+</defs>
+<rect width="900" height="1125" fill="url(#sky)"/>
+<circle cx="690" cy="410" r="205" fill="url(#sun)"/><circle cx="690" cy="410" r="105" fill="#fff0b5" opacity=".8"/>
+<path d="M0 720 Q160 600 310 700 T620 690 T900 670 V1125 H0Z" fill="#a5a47a"/>
+<path d="M0 790 Q180 690 380 790 T900 760 V1125 H0Z" fill="url(#water)"/>
+<g opacity=".55" fill="#61714d"><path d="M0 620 Q120 480 240 620 Q350 510 460 650 V820 H0Z"/><path d="M530 650 Q650 500 760 630 Q830 550 900 620 V820 H530Z"/></g>
+<g fill="#536b45"><path d="M0 0 Q100 10 170 0 Q130 65 85 95 Q35 70 0 0Z"/><path d="M90 0 Q200 15 250 0 Q205 75 160 95 Q120 60 90 0Z"/><path d="M0 90 Q70 70 110 105 Q70 155 20 150Z"/></g>
+<!-- seated Buddha silhouette -->
+<g transform="translate(65 175)">
+ <ellipse cx="255" cy="730" rx="245" ry="50" fill="#5a4a35" opacity=".35"/>
+ <path d="M95 650 Q95 520 160 445 Q205 390 260 390 Q340 395 390 480 Q445 570 455 700 Q400 770 265 770 Q135 760 95 650Z" fill="url(#robe)" stroke="#865a2d" stroke-width="8"/>
+ <path d="M135 510 Q230 600 390 520 M115 575 Q250 665 425 585 M105 635 Q255 715 440 655" fill="none" stroke="#f8d58c" stroke-width="15" opacity=".75"/>
+ <path d="M155 665 Q225 610 285 655 Q350 700 420 665 Q390 760 265 765 Q155 755 115 700Z" fill="#d39a48"/>
+ <path d="M155 425 Q125 365 145 285 Q160 205 250 180 Q345 200 365 285 Q380 360 345 425 Q315 470 250 470 Q190 465 155 425Z" fill="#c79a68" stroke="#916b43" stroke-width="7"/>
+ <path d="M155 300 Q140 185 250 155 Q360 180 350 300 Q320 245 290 240 Q250 275 210 240 Q180 250 155 300Z" fill="#4d493e"/>
+ <g fill="#6c6250"><circle cx="175" cy="210" r="13"/><circle cx="205" cy="180" r="13"/><circle cx="240" cy="165" r="13"/><circle cx="275" cy="165" r="13"/><circle cx="310" cy="185" r="13"/><circle cx="335" cy="220" r="13"/></g>
+ <path d="M205 315 Q225 330 242 315 M265 315 Q285 330 303 315" stroke="#514234" stroke-width="7" fill="none" stroke-linecap="round"/>
+ <path d="M250 320 Q240 350 250 360" stroke="#8b6845" stroke-width="6" fill="none"/>
+ <path d="M220 385 Q250 400 285 385" stroke="#8b5f43" stroke-width="8" fill="none" stroke-linecap="round"/>
+ <path d="M145 340 Q105 355 125 410 Q145 440 175 420 M355 340 Q395 355 375 410 Q355 440 325 420" fill="#c79a68" stroke="#916b43" stroke-width="7"/>
+ <path d="M175 695 Q240 640 310 695 Q350 730 390 700" fill="none" stroke="#f5d18b" stroke-width="18" stroke-linecap="round"/>
+ <path d="M200 710 Q260 675 330 710" fill="none" stroke="#694b2d" stroke-width="13" stroke-linecap="round"/>
+</g>
+<!-- lotus -->
+<g transform="translate(610 875)" fill="#e8a5a4" stroke="#fff0d7" stroke-width="5"><path d="M0 55 Q-90 -25 -110 55 Q-65 105 0 55Z"/><path d="M0 55 Q-45 -75 0 -105 Q45 -75 0 55Z"/><path d="M0 55 Q90 -25 110 55 Q65 105 0 55Z"/><ellipse cx="0" cy="62" rx="68" ry="20" fill="#d6a54e" stroke="none"/></g>
+<path d="M0 1030 Q220 960 450 1035 T900 1015 V1125 H0Z" fill="#536b49" opacity=".75"/>
+</svg>
