@@ -412,7 +412,43 @@
         ".book-category:nth-child(6) h3",".book-category:nth-child(6) p",
         ".books-cta b",".books-cta p",".books-cta a",".diary-book .amazon-book-link",".krishna-book .amazon-book-link"];
       nodes.forEach((selector,i)=>{const el=bookSection.querySelector(selector);if(el)el.textContent=bookTexts[i];});
+      if (language === "te") {
+        bookSection.querySelector(".diary-book small").textContent = "2027 ప్రత్యేకం";
+        bookSection.querySelector(".krishna-book small").textContent = "జ్ఞానం • ఆత్మపరిశీలన";
+        bookSection.querySelector(".amazon-featured-cta a").textContent = "అమెజాన్‌లో మా పుస్తకాలు చూడండి ↗";
+      } else {
+        bookSection.querySelector(".diary-book small").textContent = "2027 SPECIAL";
+        bookSection.querySelector(".krishna-book small").textContent = "WISDOM & REFLECTION";
+        bookSection.querySelector(".amazon-featured-cta a").textContent = "Our Own Books on Amazon ↗";
+      }
     }
+    const devotionalText = language === "te" ? {
+      mainPill:"నిత్య భక్తి శుభాకాంక్షలు",
+      wishesPill:"రోజువారీ శుభోదయ శుభాకాంక్షలు",
+      wisdomPill:"నిత్య జ్ఞానామృతం",
+      download:"⬇ చిత్రాన్ని దించుకోండి",
+      share:"↗ వాట్సాప్‌లో పంచుకోండి",
+      wisdomDesc:"భగవద్గీత, ఉపనిషత్తులు మరియు భక్తి సూక్తుల స్ఫూర్తితో ధర్మం, జ్ఞానం, ప్రశాంతత గురించి ఆలోచనలు."
+    } : {
+      mainPill:"DAILY DEVOTIONAL GREETINGS",
+      wishesPill:"DAILY GOOD MORNING WISHES",
+      wisdomPill:"DAILY WISDOM",
+      download:"⬇ Download Image",
+      share:"↗ WhatsApp Share",
+      wisdomDesc:"Reflections on dharma, wisdom and peace inspired by the Bhagavad Gita, Upanishads and devotional teachings."
+    };
+    const devotionalIntro = document.querySelector(".daily-devotion > .daily-devotion-intro .pill");
+    const wishesIntro = document.querySelector(".good-morning-wishes .daily-devotion-intro .pill");
+    const wisdomIntro = document.querySelector(".quote-section .daily-devotion-intro .pill");
+    if (devotionalIntro) devotionalIntro.textContent = devotionalText.mainPill;
+    if (wishesIntro) wishesIntro.textContent = devotionalText.wishesPill;
+    if (wisdomIntro) wisdomIntro.textContent = devotionalText.wisdomPill;
+    const wisdomDesc = document.querySelector(".quote-section .daily-devotion-intro p");
+    if (wisdomDesc) wisdomDesc.textContent = devotionalText.wisdomDesc;
+    if ($("downloadGodImage")) $("downloadGodImage").textContent = devotionalText.download;
+    if ($("shareGodImage")) $("shareGodImage").textContent = devotionalText.share;
+    if ($("downloadGoodMorning")) $("downloadGoodMorning").textContent = devotionalText.download;
+    if ($("shareGoodMorning")) $("shareGoodMorning").textContent = devotionalText.share;
     document.querySelector("footer").textContent=t.footer;
     updateDetails(); renderCalendar();
   }
