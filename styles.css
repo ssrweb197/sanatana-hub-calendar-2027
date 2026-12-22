@@ -496,3 +496,24 @@
   .daily-image-overlay small{font-size:12px;margin:12px auto 22px}
   .daily-image-overlay b{font-size:9px;letter-spacing:1.5px}
 }
+
+
+/* Clear 2026-to-2027 calendar year transition marker */
+.calendar-year-transition{
+  display:table;
+  margin:12px auto 2px;
+  padding:6px 13px;
+  border:1px solid #d9ae58;
+  border-radius:18px;
+  background:linear-gradient(100deg,#f8e8c8,#fff8e9);
+  color:#7b2630;
+  font-size:11px;
+  font-weight:800;
+  letter-spacing:.2px;
+  text-align:center;
+}
+.month-control{margin-top:9px}
+@media(max-width:520px){
+  .calendar-year-transition{font-size:10px;padding:5px 11px}
+  .month-control b{font-size:16px}
+}
