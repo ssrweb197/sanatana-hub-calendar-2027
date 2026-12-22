@@ -622,6 +622,45 @@
   });
   renderWisdomQuote();
 
+  // Daily Good Morning greeting posters uploaded to the repository.
+  const goodMorningPosters=[
+    "file_0000000037b8820abc80fbe719bfa2fc.png",
+    "file_0000000052b88210899255a68b8d5dcb.png",
+    "file_000000005fac820abdec653e27ea75ef.png",
+    "file_00000000663c8210b42ab4683a4aff5b.png",
+    "file_000000007714820aa1c8d44999fe57a4.png",
+    "file_00000000a8908210ae07eec95f4a09ef.png",
+    "file_00000000eff0820a95e964c8c44d2bba.png"
+  ];
+  const goodMorningGallery=$("goodMorningGallery");
+  if(goodMorningGallery){
+    goodMorningPosters.forEach((src,index)=>{
+      const card=document.createElement("article");
+      card.className="good-morning-card";
+      const img=document.createElement("img");
+      img.src=src;img.alt="SANATANA HUB Good Morning greeting poster "+(index+1);img.loading="lazy";
+      const actions=document.createElement("div");actions.className="good-morning-card-actions";
+      const download=document.createElement("a");
+      download.href=src;download.download="sanatana-hub-good-morning-"+(index+1)+".png";
+      download.textContent="⬇ Download";
+      const share=document.createElement("button");
+      share.type="button";share.textContent="↗ Share";
+      share.addEventListener("click",async()=>{
+        const imageUrl=new URL(src,location.href).href;
+        try{
+          const response=await fetch(imageUrl);
+          const blob=await response.blob();
+          const file=new File([blob],"sanatana-hub-good-morning-"+(index+1)+".png",{type:"image/png"});
+          if(navigator.canShare&&navigator.canShare({files:[file]})){
+            await navigator.share({files:[file],title:"SANATANA HUB Good Morning"});return;
+          }
+        }catch(error){}
+        window.open("https://wa.me/?text="+encodeURIComponent("Good Morning 🌸\nSANATANA HUB\n"+imageUrl),"_blank","noopener");
+      });
+      actions.append(download,share);card.append(img,actions);goodMorningGallery.appendChild(card);
+    });
+  }
+
   buildDailyGallery();
 
   applyLanguage();
