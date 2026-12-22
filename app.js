@@ -596,55 +596,29 @@
     const url=location.href.split("#")[0]+"#dailyImages";
     window.open("https://wa.me/?text="+encodeURIComponent(text+"\n"+url),"_blank","noopener");
   });
-  // Daily wisdom quote cards and poster download/share.
-  const wisdomQuotes=[
-   {te:"శాంతి బయట వెతికేది కాదు — ప్రతి క్షణం మనలో పెంచుకునేది.",en:"Peace is not found outside — it is cultivated within, moment by moment."},
-   {te:"ఆరోగ్యం గొప్ప వరం. సంతృప్తి గొప్ప సంపద. నమ్మకం గొప్ప బంధం.",en:"Health is the greatest gift. Contentment is the greatest wealth. Faithfulness is the best relationship."},
-   {te:"కోపాన్ని విడిచినప్పుడు మనసుకు ప్రశాంతతకు చోటు దొరుకుతుంది.",en:"When anger is released, the mind makes room for peace."},
-   {te:"ప్రతి క్షణాన్ని జాగరూకతతో జీవించండి. చిన్న అడుగులే మార్పును తీసుకొస్తాయి.",en:"Live each moment mindfully. Small steps can bring meaningful change."},
-   {te:"కరుణతో మాట్లాడండి. దయతో ప్రవర్తించండి. మీ మనసులో శాంతిని పెంచుకోండి.",en:"Speak with kindness. Act with compassion. Let peace grow within you."},
-   {te:"మన ఆలోచనలు స్వచ్ఛంగా ఉంటే, మన మాటలు మధురంగా మారుతాయి.",en:"When our thoughts are clear, our words become gentle."},
-   {te:"గతాన్ని మార్చలేము. కానీ ఈ క్షణాన్ని మంచిగా మలచుకోవచ్చు.",en:"We cannot change the past, but we can make this moment better."},
-   {te:"ఇతరులను అర్థం చేసుకోవడం కరుణకు మొదటి అడుగు.",en:"Understanding others is the first step toward compassion."},
-   {te:"ఆశను వదలకండి. ఓర్పుతో వేసే చిన్న అడుగులు గొప్ప మార్పును తెస్తాయి.",en:"Do not lose hope. Patient, small steps can create meaningful change."},
-   {te:"మనసును ప్రశాంతంగా ఉంచి, ప్రతి పనిని శ్రద్ధతో చేయండి.",en:"Keep your mind calm and give each task your full attention."}
-  ];
-  let quoteIndex=0,quoteLanguage="te";
+  // Daily Wisdom: five uploaded Buddha quote posters.
+  const wisdomPosters=["file_000000005b408211b7547597d0fda769.png","file_0000000069708211a6ab26b99e0e9f3f.png","file_00000000b2a08211b8628bde8aeb6375.png","file_00000000cb6c82119f47ccb3835fd287.png","file_00000000e97c8211a109362dbb4b5810.png"];
+  let quoteIndex=0;
+  const quoteImage=$("quotePosterImage");
   function renderWisdomQuote(){
-   const item=wisdomQuotes[quoteIndex];
-   $("dailyQuoteText").textContent=item[quoteLanguage];
-   $("quoteNumber").textContent=String(quoteIndex+1).padStart(2,"0")+" / 10";
-   $("quoteCounter").textContent=(quoteIndex+1 )+" / 10";
-   $("quotePoster").setAttribute("lang",quoteLanguage);
+    quoteImage.src=wisdomPosters[quoteIndex];
+    quoteImage.alt="SANATANA HUB Daily Wisdom Buddha quote "+(quoteIndex+1);
+    $("quoteNumber").textContent=String(quoteIndex+1).padStart(2,"0")+" / 05";
+    $("quoteCounter").textContent=(quoteIndex+1)+" / 5";
   }
-  $("previousQuote").addEventListener("click",()=>{quoteIndex=(quoteIndex+9)%10;renderWisdomQuote();});
-  $("nextQuote").addEventListener("click",()=>{quoteIndex=(quoteIndex+1)%10;renderWisdomQuote();});
-  function makeQuoteCanvas(){
-   const canvas=document.createElement("canvas");canvas.width=900;canvas.height=1125;
-   const ctx=canvas.getContext("2d");
-   const bg=ctx.createLinearGradient(0,0,900,1125);bg.addColorStop(0,"#fff8e9");bg.addColorStop(.62,"#f0e3c8");bg.addColorStop(1,"#c5b58d");ctx.fillStyle=bg;ctx.fillRect(0,0,900,1125);
-   ctx.fillStyle="#fff0bb";ctx.beginPath();ctx.arc(730,185,105,0,Math.PI*2);ctx.fill();
-   ctx.fillStyle="#879574";ctx.beginPath();ctx.moveTo(0,830);ctx.quadraticCurveTo(270,700,520,830);ctx.quadraticCurveTo(710,710,900,810);ctx.lineTo(900,1125);ctx.lineTo(0,1125);ctx.fill();
-   ctx.fillStyle="#5d704f";ctx.beginPath();ctx.moveTo(0,930);ctx.quadraticCurveTo(280,820,570,930);ctx.quadraticCurveTo(740,830,900,900);ctx.lineTo(900,1125);ctx.lineTo(0,1125);ctx.fill();
-   ctx.textAlign="left";ctx.fillStyle="#a27b3b";ctx.font="58px serif";ctx.fillText("❋",78,145);
-   ctx.fillStyle="#65734e";ctx.font="bold 25px Arial";ctx.fillText(String(quoteIndex+1).padStart(2,"0")+" / 10",82,220);
-   const words=wisdomQuotes[quoteIndex][quoteLanguage].split(/\\s+/);let lines=[],line="";
-   ctx.font="bold 46px sans-serif";
-   for(const word of words){const t=line?line+" "+word:word;if(ctx.measureText(t).width>720&&line){lines.push(line);line=word;}else line=t;}if(line)lines.push(line);
-   const lineHeight=68;let y=Math.max(365,390+(4-lines.length)*28);
-   ctx.fillStyle="#293522";for(const ln of lines){ctx.fillText(ln,82,y);y+=lineHeight;}
-   ctx.strokeStyle="#fff8e9";ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(82,1000);ctx.lineTo(818,1000);ctx.stroke();
-   ctx.fillStyle="#fff8e9";ctx.font="bold 24px Arial";ctx.fillText("DAILY WISDOM  •  SANATANA HUB",82,1055);
-   return canvas;
-  }
+  $("previousQuote").addEventListener("click",()=>{quoteIndex=(quoteIndex+4)%5;renderWisdomQuote();});
+  $("nextQuote").addEventListener("click",()=>{quoteIndex=(quoteIndex+1)%5;renderWisdomQuote();});
   $("downloadQuote").addEventListener("click",()=>{
-   makeQuoteCanvas().toBlob(blob=>{if(!blob){alert("చిత్రం తయారు కాలేదు. మళ్లీ ప్రయత్నించండి.");return;}
-    const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="sanatana-hub-wisdom-"+(quoteIndex+1)+".png";a.click();setTimeout(()=>URL.revokeObjectURL(url),1500);
-   },"image/png");
+    const link=document.createElement("a");link.href=wisdomPosters[quoteIndex];link.download="sanatana-hub-buddha-wisdom-"+(quoteIndex+1)+".png";document.body.appendChild(link);link.click();link.remove();
   });
-  $("shareQuote").addEventListener("click",()=>{
-   const text=wisdomQuotes[quoteIndex][quoteLanguage]+"\n— SANATANA HUB";
-   window.open("https://wa.me/?text="+encodeURIComponent(text),"_blank","noopener");
+  $("shareQuote").addEventListener("click",async()=>{
+    const imageUrl=new URL(wisdomPosters[quoteIndex],location.href).href;
+    try{
+      const response=await fetch(imageUrl);const blob=await response.blob();
+      const file=new File([blob],"sanatana-hub-buddha-wisdom-"+(quoteIndex+1)+".png",{type:"image/png"});
+      if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:"SANATANA HUB Daily Wisdom"});return;}
+    }catch(error){}
+    window.open("https://wa.me/?text="+encodeURIComponent("SANATANA HUB • Daily Wisdom\n"+imageUrl),"_blank","noopener");
   });
   renderWisdomQuote();
 
