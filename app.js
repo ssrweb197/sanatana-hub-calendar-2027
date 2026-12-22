@@ -602,18 +602,23 @@
    {te:"ఆరోగ్యం గొప్ప వరం. సంతృప్తి గొప్ప సంపద. నమ్మకం గొప్ప బంధం.",en:"Health is the greatest gift. Contentment is the greatest wealth. Faithfulness is the best relationship."},
    {te:"కోపాన్ని విడిచినప్పుడు మనసుకు ప్రశాంతతకు చోటు దొరుకుతుంది.",en:"When anger is released, the mind makes room for peace."},
    {te:"ప్రతి క్షణాన్ని జాగరూకతతో జీవించండి. చిన్న అడుగులే మార్పును తీసుకొస్తాయి.",en:"Live each moment mindfully. Small steps can bring meaningful change."},
-   {te:"కరుణతో మాట్లాడండి. దయతో ప్రవర్తించండి. మీ మనసులో శాంతిని పెంచుకోండి.",en:"Speak with kindness. Act with compassion. Let peace grow within you."}
+   {te:"కరుణతో మాట్లాడండి. దయతో ప్రవర్తించండి. మీ మనసులో శాంతిని పెంచుకోండి.",en:"Speak with kindness. Act with compassion. Let peace grow within you."},
+   {te:"మన ఆలోచనలు స్వచ్ఛంగా ఉంటే, మన మాటలు మధురంగా మారుతాయి.",en:"When our thoughts are clear, our words become gentle."},
+   {te:"గతాన్ని మార్చలేము. కానీ ఈ క్షణాన్ని మంచిగా మలచుకోవచ్చు.",en:"We cannot change the past, but we can make this moment better."},
+   {te:"ఇతరులను అర్థం చేసుకోవడం కరుణకు మొదటి అడుగు.",en:"Understanding others is the first step toward compassion."},
+   {te:"ఆశను వదలకండి. ఓర్పుతో వేసే చిన్న అడుగులు గొప్ప మార్పును తెస్తాయి.",en:"Do not lose hope. Patient, small steps can create meaningful change."},
+   {te:"మనసును ప్రశాంతంగా ఉంచి, ప్రతి పనిని శ్రద్ధతో చేయండి.",en:"Keep your mind calm and give each task your full attention."}
   ];
   let quoteIndex=0,quoteLanguage="te";
   function renderWisdomQuote(){
    const item=wisdomQuotes[quoteIndex];
    $("dailyQuoteText").textContent=item[quoteLanguage];
-   $("quoteNumber").textContent=String(quoteIndex+1).padStart(2,"0")+" / 05";
-   $("quoteCounter").textContent=(quoteIndex+1)+" / 5";
+   $("quoteNumber").textContent=String(quoteIndex+1).padStart(2,"0")+" / 10";
+   $("quoteCounter").textContent=(quoteIndex+1 )+" / 10";
    $("quotePoster").setAttribute("lang",quoteLanguage);
   }
-  $("previousQuote").addEventListener("click",()=>{quoteIndex=(quoteIndex+4)%5;renderWisdomQuote();});
-  $("nextQuote").addEventListener("click",()=>{quoteIndex=(quoteIndex+1)%5;renderWisdomQuote();});
+  $("previousQuote").addEventListener("click",()=>{quoteIndex=(quoteIndex+9)%10;renderWisdomQuote();});
+  $("nextQuote").addEventListener("click",()=>{quoteIndex=(quoteIndex+1)%10;renderWisdomQuote();});
   function makeQuoteCanvas(){
    const canvas=document.createElement("canvas");canvas.width=900;canvas.height=1125;
    const ctx=canvas.getContext("2d");
@@ -622,7 +627,7 @@
    ctx.fillStyle="#879574";ctx.beginPath();ctx.moveTo(0,780);ctx.quadraticCurveTo(270,600,520,790);ctx.quadraticCurveTo(710,660,900,760);ctx.lineTo(900,1125);ctx.lineTo(0,1125);ctx.fill();
    ctx.fillStyle="#5d704f";ctx.beginPath();ctx.moveTo(0,890);ctx.quadraticCurveTo(280,740,570,880);ctx.quadraticCurveTo(740,770,900,850);ctx.lineTo(900,1125);ctx.lineTo(0,1125);ctx.fill();
    ctx.textAlign="left";ctx.fillStyle="#a27b3b";ctx.font="64px serif";ctx.fillText("❋",78,170);
-   ctx.fillStyle="#65734e";ctx.font="bold 25px Arial";ctx.fillText(String(quoteIndex+1).padStart(2,"0")+" / 05",82,260);
+   ctx.fillStyle="#65734e";ctx.font="bold 25px Arial";ctx.fillText(String(quoteIndex+1).padStart(2,"0")+" / 10",82,260);
    const words=wisdomQuotes[quoteIndex][quoteLanguage].split(/\s+/);let lines=[],line="";ctx.font="bold 48px sans-serif";
    for(const word of words){const t=line?line+" "+word:word;if(ctx.measureText(t).width>730&&line){lines.push(line);line=word;}else line=t;}if(line)lines.push(line);
    ctx.fillStyle="#293522";let y=390;for(const ln of lines){ctx.fillText(ln,82,y);y+=78;}
