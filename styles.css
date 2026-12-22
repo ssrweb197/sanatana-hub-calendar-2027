@@ -239,3 +239,28 @@
   .daily-devotion .good-morning-card-actions>a,
   .daily-devotion .good-morning-card-actions>button{min-height:38px;font-size:12px}
 }
+
+
+/* Keep the featured devotional and wisdom posters inside the same outer gallery panel */
+.daily-devotion .daily-image-card,
+.daily-devotion .quote-card{
+  border:0;
+  border-radius:0;
+  background:transparent;
+  box-shadow:none;
+  padding:0;
+}
+.daily-devotion .daily-image-card{
+  max-width:760px;
+  margin:0 auto;
+}
+.daily-devotion .daily-image-frame,
+.daily-devotion .quote-poster{
+  border-radius:16px;
+}
+.daily-devotion .daily-image-actions{
+  max-width:760px;
+  margin-left:auto;
+  margin-right:auto;
+}
+.daily-devotion .quote-controls{padding-top:14px}
