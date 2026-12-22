@@ -567,3 +567,15 @@
   .nav{gap:6px}
   .nav a{padding:7px 9px;font-size:10px}
 }
+
+
+/* Monthly wall calendar gallery */
+.monthly-wall-calendar{margin:28px 0;padding:clamp(18px,3vw,30px);background:linear-gradient(145deg,#fffaf0,#fff2d9);border:1px solid #ead4ae;border-radius:26px;text-align:center}
+.monthly-wall-calendar .section-heading{justify-content:center;text-align:center;margin-bottom:18px}
+.monthly-wall-calendar .section-heading h2{margin:10px 0 4px;color:#762b31}
+.monthly-wall-calendar .section-heading p{margin:0;color:#8b7665}
+.monthly-calendar-figure{max-width:760px;margin:0 auto 18px}
+.monthly-calendar-figure img{display:block;width:100%;height:auto;border-radius:14px;border:1px solid #dfc89f;box-shadow:0 12px 30px rgba(65,38,14,.12)}
+.monthly-calendar-figure figcaption{padding:9px;color:#80664b;font-size:.9rem}
+.monthly-calendar-download{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:11px 20px;border-radius:999px;background:#762b31;color:#fff8e9;text-decoration:none;font-weight:700}
+@media(max-width:600px){.monthly-wall-calendar{padding:16px;border-radius:20px}.monthly-calendar-download{width:100%;font-size:.92rem}}
