@@ -681,3 +681,42 @@
 /* Explicitly style the two festival actions consistently across mobile browsers. */
 .festival-greeting-actions button{appearance:none;-webkit-appearance:none;border:0!important;box-shadow:0 4px 12px #4c1d1d18;white-space:normal}
 .festival-greeting-actions button:focus-visible{outline:3px solid #d7a849;outline-offset:3px}
+
+
+/* Show the complete original devotional artwork without cropping or forced aspect ratio. */
+.festival-greeting-art{
+  width:100%;
+  max-width:680px;
+  height:auto;
+  aspect-ratio:auto;
+  min-height:0;
+  justify-self:center;
+  overflow:hidden;
+  background:#32151d;
+}
+.festival-greeting-art>img{
+  display:block;
+  width:100%;
+  height:auto;
+  min-height:0;
+  max-height:none;
+  aspect-ratio:auto;
+  object-fit:contain;
+  object-position:center;
+}
+@media(max-width:650px){
+  .festival-greeting-art{
+    width:100%;
+    max-width:100%;
+    height:auto;
+    aspect-ratio:auto;
+    min-height:0;
+  }
+  .festival-greeting-art>img{
+    width:100%;
+    height:auto;
+    min-height:0;
+    max-height:none;
+    object-fit:contain;
+  }
+}
