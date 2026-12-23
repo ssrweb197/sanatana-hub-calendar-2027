@@ -720,3 +720,58 @@
     object-fit:contain;
   }
 }
+
+
+/* Attractive expand button for the remaining 10 monthly calendar cards */
+.extra-months-toggle-wrap{
+  display:flex;
+  justify-content:center;
+  width:100%;
+  margin:22px auto 4px;
+}
+.extra-months-toggle{
+  appearance:none;
+  -webkit-appearance:none;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:12px;
+  min-height:54px;
+  padding:13px 25px;
+  border:1px solid #b98235;
+  border-radius:999px;
+  background:linear-gradient(135deg,#8b3038 0%,#67212c 58%,#4e1c2a 100%);
+  color:#fff9ed;
+  font-family:inherit;
+  font-size:clamp(14px,2.2vw,17px);
+  font-weight:800;
+  letter-spacing:.1px;
+  box-shadow:0 7px 18px rgba(103,33,44,.2),inset 0 1px 0 rgba(255,255,255,.2);
+  cursor:pointer;
+  transition:transform .18s ease,box-shadow .18s ease,filter .18s ease;
+}
+.extra-months-toggle::before{
+  content:"🗓️";
+  font-size:20px;
+}
+.extra-months-toggle::after{
+  content:"＋";
+  display:inline-grid;
+  place-items:center;
+  width:27px;
+  height:27px;
+  border-radius:50%;
+  background:#fff3d9;
+  color:#76242b;
+  font-size:20px;
+  line-height:1;
+  font-weight:700;
+}
+.extra-months-toggle[aria-expanded="true"]::after{content:"−"}
+.extra-months-toggle:hover{filter:brightness(1.08);transform:translateY(-2px);box-shadow:0 10px 22px rgba(103,33,44,.25)}
+.extra-months-toggle:active{transform:translateY(0) scale(.98)}
+.extra-months-toggle:focus-visible{outline:3px solid #e5b64e;outline-offset:4px}
+@media(max-width:520px){
+  .extra-months-toggle-wrap{margin-top:18px}
+  .extra-months-toggle{width:100%;max-width:340px;min-height:52px;padding:11px 16px;font-size:14px}
+}
