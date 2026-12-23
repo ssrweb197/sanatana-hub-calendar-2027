@@ -253,7 +253,61 @@
       const showEkadashi = d.getFullYear() === 2026 && d.getMonth() === 11 && d.getDate() === 20;
       ekadashiFeature.hidden = !showEkadashi;
     }
+    renderFestivalGreeting();
   }
+
+  // Match a festival name from the selected Panchangam date to an existing site deity image.
+  function renderFestivalGreeting() {
+    const value = $("festivalValue")?.textContent || "";
+    const text = value.trim();
+    const items = [
+      { keys:["దత్తాత్రేయ","dattatreya"], title:"దత్త జయంతి శుభాకాంక్షలు", image:"12-dattatreya.png", alt:"దత్తాత్రేయ స్వామి" },
+      { keys:["హనుమాన్","హనుమ","hanuman"], title:"హనుమాన్ జయంతి శుభాకాంక్షలు", image:"11-hanuman.png", alt:"శ్రీ హనుమంతుడు" },
+      { keys:["వైకుంఠ ఏకాదశి","మోక్షద ఏకాదశి","ekadashi","ekadasi","గీతా జయంతి"], title:"వైకుంఠ ఏకాదశి శుభాకాంక్షలు", image:"04-krishna.png", alt:"శ్రీకృష్ణ పరమాత్మ" },
+      { keys:["జన్మాష్టమి","కృష్ణ","janmashtami","krishna"], title:"శ్రీకృష్ణ జన్మాష్టమి శుభాకాంక్షలు", image:"04-krishna.png", alt:"శ్రీకృష్ణుడు" },
+      { keys:["శివరాత్రి","ప్రదోష","శివ","shivaratri","pradosha"], title:"శివుని ఆశీస్సులు మీకు కలగాలి", image:"05-shiva.png", alt:"పరమశివుడు" },
+      { keys:["రామ నవమి","రామ","rama navami"], title:"శ్రీరామ నవమి శుభాకాంక్షలు", image:"06-rama.png", alt:"శ్రీరాముడు" },
+      { keys:["లక్ష్మి","దీపావళి","వరలక్ష్మి","lakshmi","diwali"], title:"శుభాకాంక్షలు • శ్రీ మహాలక్ష్మీ కటాక్షం కలగాలి", image:"09-lakshmi.png", alt:"శ్రీ మహాలక్ష్మీ దేవి" },
+      { keys:["సరస్వతి","వసంత పంచమి","saraswati"], title:"విద్యా దాయిని సరస్వతీ దేవి ఆశీస్సులు కలగాలి", image:"03-saraswati.png", alt:"సరస్వతీ దేవి" },
+      { keys:["సంకష్టి","వినాయక","గణేశ","గణపతి","ganesha"], title:"వినాయకుని ఆశీస్సులతో శుభం కలగాలి", image:"10-ganesha.png", alt:"శ్రీ గణపతి" }
+    ];
+    const lower = text.toLowerCase();
+    const match = items.find(item => item.keys.some(key => lower.includes(key.toLowerCase())));
+    const image = $("festivalGreetingImage");
+    if (!image) return;
+    image.src = match ? match.image : "10-ganesha.png";
+    image.alt = match ? match.alt : "శ్రీ గణపతి";
+    $("festivalGreetingTitle").textContent = match ? match.title : "ఈ రోజు శుభాకాంక్షలు";
+    $("festivalGreetingText").textContent = text && !/డేటా అందుబాటులో లేదు|verified festival information is not available|ప్రత్యేక పండుగ \/ వ్రతం నమోదు లేదు/i.test(text)
+      ? text + " • మీకు, మీ కుటుంబ సభ్యులకు శుభం కలగాలి."
+      : "మీకు, మీ కుటుంబ సభ్యులకు భగవంతుని ఆశీస్సులు ఎల్లప్పుడూ ఉండాలి.";
+  }
+
+  // Lightweight flower shower, triggered only when the visitor taps the button.
+  const flowerButton = $("flowerShowerBtn");
+  if (flowerButton) flowerButton.addEventListener("click", () => {
+    const art = $("festivalGreetingArt");
+    const status = $("flowerShowerStatus");
+    if (!art) return;
+    const flowers = ["🌸","🌺","🌼","💮","🌷"];
+    for (let i = 0; i < 22; i++) {
+      const petal = document.createElement("span");
+      petal.className = "festival-petal";
+      petal.textContent = flowers[i % flowers.length];
+      petal.style.left = (4 + Math.random() * 92) + "%";
+      petal.style.animationDelay = (Math.random() * 650) + "ms";
+      petal.style.setProperty("--petal-drift", ((Math.random() - .5) * 100) + "px");
+      art.appendChild(petal);
+      petal.addEventListener("animationend", () => petal.remove(), {once:true});
+    }
+    if (status) status.textContent = "🌸 శుభాకాంక్షలతో పూల వర్షం!";
+  });
+  const shareFestivalButton = $("shareFestivalGreeting");
+  if (shareFestivalButton) shareFestivalButton.addEventListener("click", () => {
+    const title = $("festivalGreetingTitle")?.textContent || "శుభాకాంక్షలు";
+    const message = title + "\n" + ($("festivalGreetingText")?.textContent || "") + "\nSANATANA HUB\n" + location.href.split("#")[0] + "#festivalGreeting";
+    window.open("https://wa.me/?text=" + encodeURIComponent(message), "_blank", "noopener");
+  });
 
   function renderCalendar() {
     const yearTransition = $("calendarYearTransition");
