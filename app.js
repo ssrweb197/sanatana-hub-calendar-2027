@@ -303,9 +303,27 @@
     if (status) status.textContent = "🌸 శుభాకాంక్షలతో పూల వర్షం!";
   });
   const shareFestivalButton = $("shareFestivalGreeting");
-  if (shareFestivalButton) shareFestivalButton.addEventListener("click", () => {
+  if (shareFestivalButton) shareFestivalButton.addEventListener("click", async () => {
     const title = $("festivalGreetingTitle")?.textContent || "శుభాకాంక్షలు";
-    const message = title + "\n" + ($("festivalGreetingText")?.textContent || "") + "\nSANATANA HUB\n" + location.href.split("#")[0] + "#festivalGreeting";
+    const description = $("festivalGreetingText")?.textContent || "మీకు, మీ కుటుంబ సభ్యులకు శుభం కలగాలి.";
+    const pageUrl = location.href.split("#")[0] + "#festivalGreeting";
+    const message = title + "\n" + description + "\nSANATANA HUB\n" + pageUrl;
+    const image = $("festivalGreetingImage");
+    try {
+      if (image && image.complete && image.naturalWidth > 0 && navigator.share && navigator.canShare) {
+        const response = await fetch(image.currentSrc || image.src, { mode: "cors" });
+        if (!response.ok) throw new Error("Image could not be loaded");
+        const blob = await response.blob();
+        const file = new File([blob], "sanatana-hub-greetings.png", { type: blob.type || "image/png" });
+        if (navigator.canShare({ files: [file] })) {
+          await navigator.share({ title, text: message, files: [file] });
+          return;
+        }
+      }
+    } catch (error) {
+      if (error && error.name === "AbortError") return;
+      // Fall back to a text-and-link share when image sharing is unavailable.
+    }
     window.open("https://wa.me/?text=" + encodeURIComponent(message), "_blank", "noopener");
   });
 
