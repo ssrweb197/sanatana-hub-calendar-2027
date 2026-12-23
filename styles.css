@@ -659,3 +659,21 @@
 .calendar-feature-actions>div{display:grid;gap:4px}.calendar-feature-actions strong{color:#4b2923;font-size:clamp(15px,2vw,20px)}.calendar-feature-actions span{color:#8b7665;font-size:13px}
 .calendar-feature-pdf{display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:999px;background:#a43e2d;color:#fff;padding:13px 22px;font:inherit;font-weight:700;text-decoration:none;cursor:pointer;white-space:nowrap}
 @media(max-width:600px){.calendar-feature{padding:8px}.calendar-feature-actions{align-items:flex-start;flex-direction:column}.calendar-feature-pdf{width:100%;min-height:48px}.calendar-feature-image img{max-height:460px}}
+
+
+/* Main-page festival greeting card and tap-to-shower flower animation */
+.festival-greeting{position:relative;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:24px;margin:20px 0;padding:24px;overflow:hidden;border:1px solid #e8c995;border-radius:22px;background:radial-gradient(circle at 15% 10%,#fff7df 0,transparent 42%),linear-gradient(135deg,#fff9ed,#f8e4d2)}
+.festival-greeting-copy{text-align:left;position:relative;z-index:1}
+.festival-greeting-copy h2{margin:10px 0;color:#762b2b;font-size:clamp(22px,3vw,32px)}
+.festival-greeting-copy p{color:#70564c;line-height:1.8;margin:8px 0}
+.festival-greeting-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.festival-greeting-actions button{border:0;border-radius:24px;padding:11px 17px;background:#8b3038;color:#fff;font:inherit;font-weight:800;cursor:pointer}
+.festival-greeting-actions button+button{background:#176b48}
+.festival-greeting-art{position:relative;isolation:isolate;overflow:hidden;min-height:230px;border:2px solid #d9ad61;border-radius:16px;background:#32151d;box-shadow:0 10px 25px #51251c24}
+.festival-greeting-art>img{display:block;width:100%;height:100%;min-height:230px;max-height:360px;object-fit:cover}
+.festival-greeting-brand{position:absolute;right:10px;bottom:9px;padding:5px 9px;border-radius:12px;background:#180d0dcc;color:#fff;font-size:11px;font-weight:900;letter-spacing:1px}
+.flower-shower-status{min-height:22px;font-size:13px!important;color:#8b3038!important;font-weight:800}
+.festival-petal{position:absolute;z-index:3;top:-35px;font-size:clamp(19px,3vw,30px);pointer-events:none;animation:festivalPetalFall 2.7s ease-in forwards}
+@keyframes festivalPetalFall{0%{transform:translate3d(0,-25px,0) rotate(0deg);opacity:0}10%{opacity:1}100%{transform:translate3d(var(--petal-drift),330px,0) rotate(540deg);opacity:0}}
+@media(max-width:650px){.festival-greeting{grid-template-columns:1fr;padding:17px;gap:16px}.festival-greeting-copy{text-align:center}.festival-greeting-actions{justify-content:center}.festival-greeting-art,.festival-greeting-art>img{min-height:210px}.festival-greeting-art>img{max-height:300px}}
+@media(prefers-reduced-motion:reduce){.festival-petal{animation-duration:1ms!important}}
