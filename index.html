@@ -67,7 +67,7 @@
    </a>
    <div class="calendar-feature-actions">
     <div><strong>సాంప్రదాయిక తెలుగు క్యాలెండర్</strong><span>2027 • హైదరాబాద్ పంచాంగ వివరాలు</span></div>
-    <button type="button" class="calendar-feature-pdf" onclick="printCalendarImage('file_00000000fc18821197e292e1997e6c9b.png','SANATANA HUB January 2027')">↓ PDF (ప్రింట్ / సేవ్)</button>
+    <button type="button" class="calendar-feature-pdf" onclick="printAllCalendars()">↓ PDF (12 పేజీలు)</button>
    </div>
   </div>
   <div class="monthly-calendar-grid">
@@ -291,6 +291,6 @@
 <script src="app.js"></script>
 
 <script>
-function printCalendarImage(src,title){const w=window.open('','_blank');if(!w){alert('PDF కోసం pop-up అనుమతించండి.');return;}w.document.write('<!doctype html><html><head><title>'+title+'</title><style>@page{size:A4 landscape;margin:8mm}html,body{margin:0;padding:0}img{display:block;width:100%;height:auto;max-height:275mm;object-fit:contain}</style></head><body><img src="'+src+'" alt="'+title+'"><script>window.onload=function(){setTimeout(function(){window.print()},500)};<\/script></body></html>');w.document.close();}
+function printAllCalendars(){const files=["file_00000000fc18821197e292e1997e6c9b.png","file_00000000ae149211a0fedf9557f0c5e4.png","file_000000008c7092a795c4254f7fe86ffe.png","file_000000005c6092129060ac51c4a67c6b.png","file_00000000157092a785faa0bcab68b4ac.png","file_00000000b73092a7aa0b4264362232a7.png","file_00000000c4c0920bab0484ec87ecf284.png","file_000000007ec0920ba73625451d21d992.png","file_00000000aff0920b9cf11d7a20e02147.png","file_00000000bb24920ba1d85e1abdc99057.png","file_000000000fc89211b65e6ec92bb250ef.png","file_0000000012749211841ee6fece7de1e2.png"];const months=["జనవరి","ఫిబ్రవరి","మార్చి","ఏప్రిల్","మే","జూన్","జూలై","ఆగస్టు","సెప్టెంబర్","అక్టోబర్","నవంబర్","డిసెంబర్"];const w=window.open('','_blank');if(!w){alert('PDF కోసం pop-up అనుమతించండి.');return;}const pages=files.map((src,i)=>'<section><img src="'+src+'" alt="SANATANA HUB '+months[i]+' 2027"></section>').join('');w.document.write('<!doctype html><html><head><meta charset="utf-8"><title>SANATANA HUB Telugu Calendar 2027</title><style>@page{size:A4 portrait;margin:8mm}*{box-sizing:border-box}html,body{margin:0;padding:0}section{height:281mm;display:flex;align-items:center;justify-content:center;page-break-after:always;break-after:page}section:last-child{page-break-after:auto;break-after:auto}img{display:block;max-width:100%;max-height:100%;object-fit:contain}</style></head><body>'+pages+'<script>window.onload=function(){const imgs=[...document.images];Promise.all(imgs.map(im=>im.complete?Promise.resolve():new Promise(res=>{im.onload=im.onerror=res}))).then(()=>setTimeout(()=>window.print(),400))};<\/script></body></html>');w.document.close();}
 </script>
 </body></html>
