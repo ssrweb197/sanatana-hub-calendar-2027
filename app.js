@@ -268,7 +268,7 @@
       { keys:["వైకుంఠ ఏకాదశి","మోక్షద ఏకాదశి","వైకుంఠద్వార","vaikuntha ekadashi","mokshada ekadashi"], title:"వైకుంఠ ఏకాదశి శుభాకాంక్షలు", image:"04-krishna.png", alt:"శ్రీమహావిష్ణువు" },
       { keys:["గీతా జయంతి","gita jayanti"], title:"గీతా జయంతి శుభాకాంక్షలు", image:"04-krishna.png", alt:"శ్రీకృష్ణ పరమాత్మ" },
       { keys:["జన్మాష్టమి","కృష్ణాష్టమి","janmashtami","krishna ashtami"], title:"శ్రీకృష్ణ జన్మాష్టమి శుభాకాంక్షలు", image:"04-krishna.png", alt:"శ్రీకృష్ణుడు" },
-      { keys:["మహాశివరాత్రి","శివరాత్రి","maha shivaratri"], title:"మహాశివరాత్రి శుభాకాంక్షలు", image:"08-shiva.png", alt:"పరమశివుడు" },
+      { keys:["మహాశివరాత్రి","maha shivaratri"], title:"మహాశివరాత్రి శుభాకాంక్షలు", image:"08-shiva.png", alt:"పరమశివుడు" },
       { keys:["రామ నవమి","శ్రీరామ నవమి","rama navami"], title:"శ్రీరామ నవమి శుభాకాంక్షలు", image:"06-rama.png", alt:"శ్రీరాముడు" },
       { keys:["దీపావళి","దీపావళి అమావాస్య","వరలక్ష్మీ వ్రతం","లక్ష్మీ పూజ","diwali","varalakshmi"], title:"శుభ దీపావళి • శ్రీ మహాలక్ష్మీ కటాక్షం కలగాలి", image:"09-lakshmi.png", alt:"శ్రీ మహాలక్ష్మీ దేవి" },
       { keys:["వసంత పంచమి","శ్రీపంచమి","సరస్వతి పూజ","vasanta panchami"], title:"వసంత పంచమి శుభాకాంక్షలు", image:"03-saraswati.png", alt:"సరస్వతీ దేవి" },
@@ -639,9 +639,7 @@
       0: {src:"file_00000000dba88211981806fc5b19fa90.png",name:"శ్రీ సూర్య భగవానుడు",blessing:"ఆరోగ్యం, తేజస్సు, శుభం కలగాలి"},
       1: {src:"08-shiva.png",name:"పరమశివుడు",blessing:"శాంతి, ఆరోగ్యం, శుభం కలగాలి"},
       2: {src:"11-hanuman.png",name:"శ్రీ హనుమంతుడు",blessing:"ధైర్యం, బలం, భక్తి మీకు కలగాలి"},
-      3: alternate === 0
-        ? {src:"03-saraswati.png",name:"శ్రీ సరస్వతీ దేవి",blessing:"జ్ఞానం, వివేకం మీకు తోడుగా ఉండాలి"}
-        : {src:"10-ganesha.png",name:"శ్రీ గణేశుడు",blessing:"విఘ్నాలు తొలగి, విజయాలు కలగాలి"},
+      3: {src:"03-saraswati.png",name:"శ్రీ సరస్వతీ దేవి",blessing:"జ్ఞానం, వివేకం, విద్యాభివృద్ధి మీకు కలగాలి"},
       4: {src:"12-dattatreya.png",name:"శ్రీ దత్తాత్రేయ స్వామి",blessing:"గురువుల అనుగ్రహం మీకు కలగాలి"},
       5: {src:"09-lakshmi.png",name:"శ్రీ మహాలక్ష్మి",blessing:"సిరిసంపదలు, సంతోషం మీ ఇంట నిండాలి"},
       6: {src:"07-venkateswara.png",name:"శ్రీ వేంకటేశ్వర స్వామి",blessing:"శ్రీనివాసుని కృప మీకు కలగాలి"}
