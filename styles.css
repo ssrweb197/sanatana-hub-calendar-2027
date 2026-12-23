@@ -582,6 +582,7 @@
 
 
 /* Twelve-month calendar gallery: two cards per row, responsive */
+.extra-months{display:contents}.extra-months[hidden]{display:none}
 .monthly-calendar-grid{
   display:grid;
   grid-template-columns:repeat(2,minmax(0,1fr));
@@ -656,5 +657,5 @@
 .calendar-feature-image img{display:block;width:100%;max-height:620px;object-fit:contain}
 .calendar-feature-actions{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px 4px 2px}
 .calendar-feature-actions>div{display:grid;gap:4px}.calendar-feature-actions strong{color:#4b2923;font-size:clamp(15px,2vw,20px)}.calendar-feature-actions span{color:#8b7665;font-size:13px}
-.calendar-feature-pdf{border:0;border-radius:999px;background:#a43e2d;color:#fff;padding:13px 22px;font:inherit;font-weight:700;cursor:pointer;white-space:nowrap}
+.calendar-feature-pdf{display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:999px;background:#a43e2d;color:#fff;padding:13px 22px;font:inherit;font-weight:700;text-decoration:none;cursor:pointer;white-space:nowrap}
 @media(max-width:600px){.calendar-feature{padding:8px}.calendar-feature-actions{align-items:flex-start;flex-direction:column}.calendar-feature-pdf{width:100%;min-height:48px}.calendar-feature-image img{max-height:460px}}
