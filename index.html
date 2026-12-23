@@ -61,6 +61,15 @@
  </section>
  <section class="monthly-wall-calendar panel" id="monthlyWallCalendar">
   <div class="section-heading"><div><span class="pill">2027 నెలవారీ క్యాలెండర్</span><h2>12 నెలల చిత్రాలు</h2><p>ప్రతి నెల క్యాలెండర్‌ను వీక్షించండి లేదా PDF డౌన్‌లోడ్ చేసుకోండి.</p></div></div>
+  <div class="calendar-feature">
+   <a class="calendar-feature-image" href="file_00000000fc18821197e292e1997e6c9b.png" target="_blank" rel="noopener">
+    <img src="file_00000000fc18821197e292e1997e6c9b.png" alt="SANATANA HUB జనవరి 2027 తెలుగు క్యాలెండర్ పెద్ద చిత్రం">
+   </a>
+   <div class="calendar-feature-actions">
+    <div><strong>సాంప్రదాయిక తెలుగు క్యాలెండర్</strong><span>2027 • హైదరాబాద్ పంచాంగ వివరాలు</span></div>
+    <button type="button" class="calendar-feature-pdf" onclick="printCalendarImage('file_00000000fc18821197e292e1997e6c9b.png','SANATANA HUB January 2027')">↓ PDF (ప్రింట్ / సేవ్)</button>
+   </div>
+  </div>
   <div class="monthly-calendar-grid">
    <article class="monthly-calendar-card">
     <a class="monthly-calendar-preview" href="file_00000000fc18821197e292e1997e6c9b.png" target="_blank" rel="noopener" aria-label="January 2027 calendar preview">
@@ -280,4 +289,8 @@
 <script src="panchang-january-2027.js"></script>
 <script src="panchang-february-2027.js"></script>
 <script src="app.js"></script>
+
+<script>
+function printCalendarImage(src,title){const w=window.open('','_blank');if(!w){alert('PDF కోసం pop-up అనుమతించండి.');return;}w.document.write('<!doctype html><html><head><title>'+title+'</title><style>@page{size:A4 landscape;margin:8mm}html,body{margin:0;padding:0}img{display:block;width:100%;height:auto;max-height:275mm;object-fit:contain}</style></head><body><img src="'+src+'" alt="'+title+'"><script>window.onload=function(){setTimeout(function(){window.print()},500)};<\/script></body></html>');w.document.close();}
+</script>
 </body></html>
