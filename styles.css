@@ -579,3 +579,72 @@
 .monthly-calendar-figure figcaption{padding:9px;color:#80664b;font-size:.9rem}
 .monthly-calendar-download{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:11px 20px;border-radius:999px;background:#762b31;color:#fff8e9;text-decoration:none;font-weight:700}
 @media(max-width:600px){.monthly-wall-calendar{padding:16px;border-radius:20px}.monthly-calendar-download{width:100%;font-size:.92rem}}
+
+
+/* Twelve-month calendar gallery: two cards per row, responsive */
+.monthly-calendar-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:22px;
+  max-width:1040px;
+  margin:0 auto;
+  text-align:left;
+}
+.monthly-calendar-card{
+  min-width:0;
+  padding:10px;
+  border:1px solid #ead9c2;
+  border-radius:15px;
+  background:#fffdf8;
+  box-shadow:0 5px 16px rgba(73,43,20,.08);
+}
+.monthly-calendar-preview{
+  display:block;
+  overflow:hidden;
+  border-radius:9px;
+  background:#f8f2e8;
+}
+.monthly-calendar-preview img{
+  display:block;
+  width:100%;
+  aspect-ratio:3/4;
+  object-fit:contain;
+  transition:transform .2s ease;
+}
+.monthly-calendar-preview:hover img{transform:scale(1.015)}
+.monthly-calendar-card-footer{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  padding:10px 2px 2px;
+}
+.monthly-calendar-card-footer>div{display:grid;gap:2px}
+.monthly-calendar-card-footer strong{color:#4b2923;font-size:1rem}
+.monthly-calendar-card-footer small{color:#8b7665;font-size:.78rem}
+.monthly-calendar-pdf{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  flex:0 0 64px;
+  min-height:48px;
+  border:1px solid #eee7df;
+  border-radius:999px;
+  background:#fff;
+  color:#9a3b2d;
+  font-family:Georgia,serif;
+  font-size:1.05rem;
+  font-weight:700;
+  letter-spacing:.5px;
+  text-decoration:none;
+  box-shadow:0 2px 6px rgba(50,30,15,.05);
+}
+.monthly-calendar-pdf:hover{background:#762b31;color:#fff}
+@media(max-width:520px){
+  .monthly-calendar-grid{gap:12px}
+  .monthly-calendar-card{padding:6px;border-radius:11px}
+  .monthly-calendar-card-footer{gap:5px;padding-top:7px}
+  .monthly-calendar-card-footer strong{font-size:.9rem}
+  .monthly-calendar-card-footer small{font-size:.68rem}
+  .monthly-calendar-pdf{flex-basis:48px;min-height:42px;font-size:.95rem}
+}
