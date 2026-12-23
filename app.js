@@ -261,7 +261,7 @@
     const value = $("festivalValue")?.textContent || "";
     const text = value.trim();
     const items = [
-      { keys:["దత్తాత్రేయ","dattatreya"], title:"దత్త జయంతి శుభాకాంక్షలు", image:"12-dattatreya.png", alt:"దత్తాత్రేయ స్వామి" },
+      { keys:["దత్తాత్రేయ","dattatreya"], title:"దత్త జయంతి శుభాకాంక్షలు", image:"12-dattatreya.png?v=festival-2", alt:"దత్తాత్రేయ స్వామి" },
       { keys:["హనుమాన్","హనుమ","hanuman"], title:"హనుమాన్ జయంతి శుభాకాంక్షలు", image:"11-hanuman.png", alt:"శ్రీ హనుమంతుడు" },
       { keys:["వైకుంఠ ఏకాదశి","మోక్షద ఏకాదశి","ekadashi","ekadasi","గీతా జయంతి"], title:"వైకుంఠ ఏకాదశి శుభాకాంక్షలు", image:"04-krishna.png", alt:"శ్రీకృష్ణ పరమాత్మ" },
       { keys:["జన్మాష్టమి","కృష్ణ","janmashtami","krishna"], title:"శ్రీకృష్ణ జన్మాష్టమి శుభాకాంక్షలు", image:"04-krishna.png", alt:"శ్రీకృష్ణుడు" },
@@ -275,7 +275,7 @@
     const match = items.find(item => item.keys.some(key => lower.includes(key.toLowerCase())));
     const image = $("festivalGreetingImage");
     if (!image) return;
-    image.src = match ? match.image : "10-ganesha.png";
+    image.src = match ? match.image : "10-ganesha.png?v=festival-2";
     image.alt = match ? match.alt : "శ్రీ గణపతి";
     $("festivalGreetingTitle").textContent = match ? match.title : "ఈ రోజు శుభాకాంక్షలు";
     $("festivalGreetingText").textContent = text && !/డేటా అందుబాటులో లేదు|verified festival information is not available|ప్రత్యేక పండుగ \/ వ్రతం నమోదు లేదు/i.test(text)
