@@ -775,3 +775,44 @@
   .extra-months-toggle-wrap{margin-top:18px}
   .extra-months-toggle{width:100%;max-width:340px;min-height:52px;padding:11px 16px;font-size:14px}
 }
+
+
+/* Compact single-line calendar expansion control */
+.extra-months-toggle-wrap{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  width:100%;
+  margin:18px auto 2px;
+}
+.extra-months-toggle{
+  display:inline-flex;
+  flex:0 1 auto;
+  width:auto;
+  max-width:100%;
+  min-width:0;
+  min-height:48px;
+  align-items:center;
+  justify-content:center;
+  flex-direction:row;
+  gap:9px;
+  padding:10px 20px;
+  border-radius:999px;
+  white-space:nowrap;
+  word-break:keep-all;
+  overflow-wrap:normal;
+  font-size:15px;
+  line-height:1.25;
+}
+.extra-months-toggle::before{font-size:17px;flex:0 0 auto}
+.extra-months-toggle::after{
+  width:23px;
+  height:23px;
+  font-size:18px;
+  flex:0 0 auto;
+}
+@media(max-width:380px){
+  .extra-months-toggle{gap:7px;padding:10px 13px;font-size:13px;min-height:44px}
+  .extra-months-toggle::before{font-size:15px}
+  .extra-months-toggle::after{width:21px;height:21px;font-size:16px}
+}
