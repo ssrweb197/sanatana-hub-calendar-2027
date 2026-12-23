@@ -260,27 +260,38 @@
   function renderFestivalGreeting() {
     const value = $("festivalValue")?.textContent || "";
     const text = value.trim();
-    const items = [
-      { keys:["దత్తాత్రేయ","dattatreya"], title:"దత్త జయంతి శుభాకాంక్షలు", image:"12-dattatreya.png?v=festival-2", alt:"దత్తాత్రేయ స్వామి" },
-      { keys:["హనుమాన్","హనుమ","hanuman"], title:"హనుమాన్ జయంతి శుభాకాంక్షలు", image:"11-hanuman.png", alt:"శ్రీ హనుమంతుడు" },
-      { keys:["వైకుంఠ ఏకాదశి","మోక్షద ఏకాదశి","ekadashi","ekadasi","గీతా జయంతి"], title:"వైకుంఠ ఏకాదశి శుభాకాంక్షలు", image:"04-krishna.png", alt:"శ్రీకృష్ణ పరమాత్మ" },
-      { keys:["జన్మాష్టమి","కృష్ణ","janmashtami","krishna"], title:"శ్రీకృష్ణ జన్మాష్టమి శుభాకాంక్షలు", image:"04-krishna.png", alt:"శ్రీకృష్ణుడు" },
-      { keys:["శివరాత్రి","ప్రదోష","శివ","shivaratri","pradosha"], title:"శివుని ఆశీస్సులు మీకు కలగాలి", image:"05-shiva.png", alt:"పరమశివుడు" },
-      { keys:["రామ నవమి","రామ","rama navami"], title:"శ్రీరామ నవమి శుభాకాంక్షలు", image:"06-rama.png", alt:"శ్రీరాముడు" },
-      { keys:["లక్ష్మి","దీపావళి","వరలక్ష్మి","lakshmi","diwali"], title:"శుభాకాంక్షలు • శ్రీ మహాలక్ష్మీ కటాక్షం కలగాలి", image:"09-lakshmi.png", alt:"శ్రీ మహాలక్ష్మీ దేవి" },
-      { keys:["సరస్వతి","వసంత పంచమి","saraswati"], title:"విద్యా దాయిని సరస్వతీ దేవి ఆశీస్సులు కలగాలి", image:"03-saraswati.png", alt:"సరస్వతీ దేవి" },
-      { keys:["సంకష్టి","వినాయక","గణేశ","గణపతి","ganesha"], title:"వినాయకుని ఆశీస్సులతో శుభం కలగాలి", image:"10-ganesha.png", alt:"శ్రీ గణపతి" }
-    ];
     const lower = text.toLowerCase();
-    const match = items.find(item => item.keys.some(key => lower.includes(key.toLowerCase())));
+    // These are named observances: show their special poster only when the selected date's Panchangam names them.
+    const specialItems = [
+      { keys:["దత్త జయంతి","దత్తాత్రేయ జయంతి","దత్తాత్రేయ","dattatreya jayanti"], title:"దత్త జయంతి శుభాకాంక్షలు", image:"12-dattatreya.png", alt:"శ్రీ దత్తాత్రేయ స్వామి" },
+      { keys:["హనుమాన్ జయంతి","హనుమజ్జయంతి","hanuman jayanti"], title:"హనుమాన్ జయంతి శుభాకాంక్షలు", image:"11-hanuman.png", alt:"శ్రీ హనుమంతుడు" },
+      { keys:["వైకుంఠ ఏకాదశి","మోక్షద ఏకాదశి","వైకుంఠద్వార","vaikuntha ekadashi","mokshada ekadashi"], title:"వైకుంఠ ఏకాదశి శుభాకాంక్షలు", image:"04-krishna.png", alt:"శ్రీమహావిష్ణువు" },
+      { keys:["గీతా జయంతి","gita jayanti"], title:"గీతా జయంతి శుభాకాంక్షలు", image:"04-krishna.png", alt:"శ్రీకృష్ణ పరమాత్మ" },
+      { keys:["జన్మాష్టమి","కృష్ణాష్టమి","janmashtami","krishna ashtami"], title:"శ్రీకృష్ణ జన్మాష్టమి శుభాకాంక్షలు", image:"04-krishna.png", alt:"శ్రీకృష్ణుడు" },
+      { keys:["మహాశివరాత్రి","శివరాత్రి","maha shivaratri"], title:"మహాశివరాత్రి శుభాకాంక్షలు", image:"08-shiva.png", alt:"పరమశివుడు" },
+      { keys:["రామ నవమి","శ్రీరామ నవమి","rama navami"], title:"శ్రీరామ నవమి శుభాకాంక్షలు", image:"06-rama.png", alt:"శ్రీరాముడు" },
+      { keys:["దీపావళి","దీపావళి అమావాస్య","వరలక్ష్మీ వ్రతం","లక్ష్మీ పూజ","diwali","varalakshmi"], title:"శుభ దీపావళి • శ్రీ మహాలక్ష్మీ కటాక్షం కలగాలి", image:"09-lakshmi.png", alt:"శ్రీ మహాలక్ష్మీ దేవి" },
+      { keys:["వసంత పంచమి","శ్రీపంచమి","సరస్వతి పూజ","vasanta panchami"], title:"వసంత పంచమి శుభాకాంక్షలు", image:"03-saraswati.png", alt:"సరస్వతీ దేవి" },
+      { keys:["వినాయక చవితి","గణేశ చతుర్థి","గణేష్ చతుర్థి","ganesh chaturthi"], title:"వినాయక చవితి శుభాకాంక్షలు", image:"10-ganesha.png", alt:"శ్రీ గణపతి" }
+    ];
+    const match = specialItems.find(item => item.keys.some(key => lower.includes(key.toLowerCase())));
     const image = $("festivalGreetingImage");
     if (!image) return;
-    image.src = match ? match.image : "10-ganesha.png?v=festival-2";
-    image.alt = match ? match.alt : "శ్రీ గణపతి";
-    $("festivalGreetingTitle").textContent = match ? match.title : "ఈ రోజు శుభాకాంక్షలు";
-    $("festivalGreetingText").textContent = text && !/డేటా అందుబాటులో లేదు|verified festival information is not available|ప్రత్యేక పండుగ \/ వ్రతం నమోదు లేదు/i.test(text)
-      ? text + " • మీకు, మీ కుటుంబ సభ్యులకు శుభం కలగాలి."
-      : "మీకు, మీ కుటుంబ సభ్యులకు భగవంతుని ఆశీస్సులు ఎల్లప్పుడూ ఉండాలి.";
+    if (match) {
+      $("festivalGreetingLabel").textContent = "పండుగ ప్రత్యేక శుభాకాంక్షలు";
+      image.src = match.image;
+      image.alt = match.alt;
+      $("festivalGreetingTitle").textContent = match.title;
+      $("festivalGreetingText").textContent = text + " • మీకు, మీ కుటుంబ సభ్యులకు శుభం కలగాలి.";
+    } else {
+      // On all other dates, use the site's existing weekday-based devotional image and blessing.
+      const daily = getDailyGodImage(selectedDate);
+      $("festivalGreetingLabel").textContent = "రోజువారీ భక్తి సందేశం";
+      image.src = daily.src;
+      image.alt = daily.name + " — రోజువారీ భక్తి చిత్రం";
+      $("festivalGreetingTitle").textContent = daily.name + " ఆశీస్సులు మీకు కలగాలి";
+      $("festivalGreetingText").textContent = daily.blessing + " • మీకు, మీ కుటుంబ సభ్యులకు శుభం కలగాలి.";
+    }
   }
 
   // Lightweight flower shower, triggered only when the visitor taps the button.
