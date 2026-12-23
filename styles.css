@@ -648,3 +648,13 @@
   .monthly-calendar-card-footer small{font-size:.68rem}
   .monthly-calendar-pdf{flex-basis:48px;min-height:42px;font-size:.95rem}
 }
+
+
+/* Reference-inspired featured calendar and PDF action */
+.calendar-feature{max-width:1040px;margin:0 auto 24px;background:#fffdf8;border:1px solid #e8d5b8;border-radius:18px;padding:12px;box-shadow:0 8px 24px rgba(65,38,14,.09)}
+.calendar-feature-image{display:block;background:#f8f1e7;border:1px solid #d9bd8d;border-radius:9px;overflow:hidden}
+.calendar-feature-image img{display:block;width:100%;max-height:620px;object-fit:contain}
+.calendar-feature-actions{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px 4px 2px}
+.calendar-feature-actions>div{display:grid;gap:4px}.calendar-feature-actions strong{color:#4b2923;font-size:clamp(15px,2vw,20px)}.calendar-feature-actions span{color:#8b7665;font-size:13px}
+.calendar-feature-pdf{border:0;border-radius:999px;background:#a43e2d;color:#fff;padding:13px 22px;font:inherit;font-weight:700;cursor:pointer;white-space:nowrap}
+@media(max-width:600px){.calendar-feature{padding:8px}.calendar-feature-actions{align-items:flex-start;flex-direction:column}.calendar-feature-pdf{width:100%;min-height:48px}.calendar-feature-image img{max-height:460px}}
