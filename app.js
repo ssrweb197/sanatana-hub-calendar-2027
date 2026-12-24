@@ -20,7 +20,7 @@
   const clampSupportedDate = date => date < firstSupportedDate ? firstSupportedDate : date > lastSupportedDate ? lastSupportedDate : date;
   const dateFromUrl = (() => {
     const raw = new URLSearchParams(window.location.search).get("date");
-    if (!raw || !/^\\d{4}-\\d{2}-\\d{2}$/.test(raw)) return null;
+    if (!raw || !/^\d{4}-\d{2}-\d{2}$/.test(raw)) return null;
     const [y,m,d] = raw.split("-").map(Number);
     const parsed = new Date(y,m-1,d);
     return parsed.getFullYear()===y && parsed.getMonth()===m-1 && parsed.getDate()===d && inSupportedRange(parsed) ? parsed : null;
