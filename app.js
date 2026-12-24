@@ -405,7 +405,7 @@
   });
   const uiText = {
     en: {
-      nav:["⌂ Home","▦ Panchangam","✦ Festivals","▤ Vratas","▣ Books"],
+      nav:["⌂ Home","▦ Panchangam","✦ Festivals","🏛️ Government Holidays","🙏 Devotional Images","🌸 Good Morning"],
       miniTitle:"▦ SANATANA CALENDAR", selected:"Selected day", selectedBtn:"View selected date details →",
       welcomePill:"A collection of auspicious days",welcomeTitle:"Our tradition…",welcomeTitle2:"with us every day.",
       welcomeDesc:"Explore Telugu Panchangam, festivals, Vratas and Sanatana Dharma in one place.",
@@ -419,7 +419,7 @@
       install:"Install App"
     },
     te: {
-      nav:["⌂ హోమ్","▦ పంచాంగం","✦ పండుగలు","▤ వ్రతాలు","▣ పుస్తకాలు"],
+      nav:["⌂ హోమ్","▦ పంచాంగం","✦ పండుగలు","🏛️ ప్రభుత్వ సెలవులు","🙏 భక్తి చిత్రాలు","🌸 శుభోదయం"],
       miniTitle:"▦ సనాతన క్యాలెండర్", selected:"ఎంపిక చేసిన రోజు", selectedBtn:"ఎంపిక చేసిన రోజు వివరాలు చూడండి →",
       welcomePill:"శుభ దినాల సమాహారం",welcomeTitle:"మన సంప్రదాయం…",welcomeTitle2:"ప్రతి రోజు మనతోనే.",
       welcomeDesc:"తెలుగు పంచాంగం, పండుగలు, వ్రతాలు మరియు సనాతన ధర్మ విశేషాలను ఒకేచోట తెలుసుకోండి.",
