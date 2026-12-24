@@ -7,65 +7,8 @@ window.PANCHANG_2027_DETAILS_GZIP_B64 = "H4sIAAAAAAAC/61d3Y4ex3F9lQ+84gKM3L8z0/s
   try {
     const bytes = Uint8Array.from(atob(b64), c => c.charCodeAt(0));
     new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream("gzip"))).json().then(payload => {
-      window.PANCHANG_2027_DETAILS = payload.m;
-      window.PANCHANG_2027_MONTH_META = payload.s;
-      const te = ["జనవరి","ఫిబ్రవరి","మార్చి","ఏప్రిల్","మే","జూన్","జూలై","ఆగస్టు","సెప్టెంబరు","అక్టోబరు","నవంబరు","డిసెంబరు"];
-      const en = ["January","February","March","April","May","June","July","August","September","October","November","December"];
-      function apply(){
-        const dateEl = document.getElementById("selectedFullDate");
-        if (!dateEl) return;
-        const dateText = dateEl.textContent || "";
-        if (!dateText.includes("2027")) return;
-        let month = te.findIndex(x => dateText.includes(x)) + 1;
-        if (!month) month = en.findIndex(x => dateText.includes(x)) + 1;
-        if (month < 3 || month > 12) return;
-        const monthName = te[month-1] && dateText.includes(te[month-1]) ? te[month-1] : en[month-1];
-        const match = dateText.match(new RegExp(monthName + "\\s+(\\d{1,2})"));
-        if (!match) return;
-        const day = Number(match[1]);
-        const row = payload.m[String(month)] && payload.m[String(month)][String(day)];
-        if (!row) return;
-        const put = (id, value) => {
-          const el = document.getElementById(id);
-          if (!el) return;
-          const text = value || "";
-          el.textContent = text || "డేటా అందుబాటులో లేదు";
-          const card = el.closest(".info-grid > div") || el.parentElement;
-          if (card) { card.hidden = !text; card.style.display = text ? "" : "none"; }
-        };
-        const tithi = row[0] || "";
-        put("paksha", tithi.startsWith("బ.") || tithi.startsWith("అమావాస్య") ? "కృష్ణ పక్షం" : "శుక్ల పక్షం");
-        put("tithi", row[0]);
-        put("nakshatra", row[1]);
-        put("rahu", row[2]);
-        const meta = payload.s[String(month)] || [];
-        put("sunrise", meta[0] ? "నెలవారీ పరిధి: " + meta[0] : "");
-        put("sunset", meta[1] ? "నెలవారీ పరిధి: " + meta[1] : "");
-        const yama = document.getElementById("yamaganda");
-        const gulika = document.getElementById("gulika");
-        if (yama && yama.textContent && !yama.textContent.startsWith("అంచనా:")) yama.textContent = "అంచనా: " + yama.textContent;
-        if (gulika && gulika.textContent && !gulika.textContent.startsWith("అంచనా:")) gulika.textContent = "అంచనా: " + gulika.textContent;
-        put("yoga", "");
-        put("karana", "");
-        put("varjyam", row[3]);
-        put("amrita", row[4]);
-        const festival = document.getElementById("festivalValue");
-        if (festival) festival.textContent = row[5] || "ప్రత్యేక పండుగ / వ్రతం నమోదు లేదు";
-        const msg = document.getElementById("dataMessage");
-        if (msg) msg.textContent = te[month-1] + " 2027 పంచాంగ వివరాలు తెలుగు సంపద మూల PDF (హైదరాబాద్, IST) నుంచి తీసుకున్నవి. యోగం, కరణం మూల PDFలో లేవు. యమగండం, గుళిక గణనలు అంచనా మాత్రమే; సూర్యోదయం/సూర్యాస్తమయం నెలవారీ పరిధి.";
-        const status = document.getElementById("dataStatus");
-        if (status) status.textContent = "మూల PDF ఆధారం • కొన్ని కాలాలు అంచనా";
-      }
-      const attach = () => {
-        const dateEl = document.getElementById("selectedFullDate");
-        if (!dateEl) { window.setTimeout(attach, 50); return; }
-        new MutationObserver(apply).observe(dateEl, {childList:true, characterData:true, subtree:true});
-        apply();
-      };
-      attach();
+      window.PANCHANG_2027_DETAILS = payload.m || {};
+      window.PANCHANG_2027_MONTH_META = payload.s || {};
     }).catch(() => {});
   } catch (_) {}
 })();
-
-// Compatibility alias: app.js reads this global name.
-window.PANCHANG_GZIP_B64 = window.PANCHANG_2027_DETAILS_GZIP_B64;
