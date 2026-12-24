@@ -176,28 +176,7 @@
     const jan = d.getFullYear()===2027 && d.getMonth()===0 && isHyd ? january2027[d.getDate()] : null;
     const r = is2027 && isHyd && referenceReady ? referenceRows.find(x => x.m === d.getMonth()+1 && x.d === d.getDate()) : null;
     const set = (id, value) => $(id).textContent = language === "en" ? translateValue(value || "—") : (value || "—");
-    if (d.getFullYear() === 2026 && d.getMonth() === 11 && d.getDate() === 24) {
-      const row = Array.isArray(window.PANCHANG_2026_ROWS) ? window.PANCHANG_2026_ROWS.find(x => Number(x.d) === 24) : null;
-      const p = (typeof december2026 !== "undefined" && december2026) ? december2026[24] : null;
-      const pakshaValue = row ? (row.p === "K" ? "కృష్ణ పక్షం" : "శుక్ల పక్షం") : (p && p.paksha);
-      const tithiValue = row ? ((tithiTe[row.t] || row.t || "") + (row.te ? " • " + row.te + " వరకు" : "")) : (p && p.tithi);
-      const nakValue = row ? ((nakTe[String(row.n || "").replace(/ /g,"_")] || row.n || "") + (row.ne ? " • " + row.ne + " వరకు" : "")) : (p && p.nakshatra);
-      set("paksha", pakshaValue);
-      set("tithi", tithiValue);
-      set("nakshatra", nakValue);
-      set("yoga", p ? p.yoga : (row && row.y));
-      set("karana", p ? p.karana : (row && row.k));
-      set("sunrise", row && row.sr ? row.sr : (p && p.sunrise));
-      set("sunset", row && row.ss ? row.ss : (p && p.sunset));
-      set("rahu", row && row.r ? row.r : (p && p.rahu));
-      set("yamaganda", row && row.ym ? row.ym : (p && p.yamaganda));
-      set("gulika", row && row.g ? row.g : (p && p.gulika));
-      set("varjyam", "ఈ reference dataలో లేదు");
-      set("amrita", "ఈ reference dataలో లేదు");
-      $("festivalValue").textContent = (row && row.f && row.f !== "—") ? row.f : ((p && p.festival) || "ప్రత్యేక పండుగ / వ్రతం నమోదు లేదు");
-      $("dataMessage").textContent = "డిసెంబర్ 24, 2026 హైదరాబాద్ పంచాంగం: PANCHANG_2026_ROWS మరియు తేదీ reference వివరాల ఆధారంగా. వర్జ్యం, అమృతకాలం ఈ డేటాలో లేవు. అన్ని సమయాలు IST.";
-      $("dataStatus").textContent = "డిసెంబర్ 24 • reference data";
-    } else if (dec19) {
+    if (dec19) {
       set("paksha","శుక్ల పక్షం");
       set("tithi","దశమి • రాత్రి 10:09 వరకు; ఏకాదశి తర్వాత");
       set("nakshatra","రేవతి • సాయంత్రం 3:58 వరకు; అశ్విని తర్వాత");
