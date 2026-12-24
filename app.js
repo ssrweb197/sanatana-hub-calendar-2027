@@ -134,7 +134,7 @@
     $("selectedFullDate").textContent = (language === "en" ? monthsEn[d.getMonth()] : monthsTe[d.getMonth()]) + " " + d.getDate() + ", " + d.getFullYear();
     $("weekday").textContent = (language === "en" ? weekdaysEn[d.getDay()] : weekdaysTe[d.getDay()]);
     const is2027 = d.getFullYear() === 2027;
-    const isHyd = city.value === "Hyderabad";
+    const isHyd = !city.value || city.value === "Hyderabad";
     const dec19 = d.getFullYear()===2026 && d.getMonth()===11 && d.getDate()===19 && isHyd;
     const dec20 = d.getFullYear()===2026 && d.getMonth()===11 && d.getDate()===20 && isHyd;
     const decOther = d.getFullYear()===2026 && d.getMonth()===11 && d.getDate()>=21 && d.getDate()<=31 && isHyd ? december2026[d.getDate()] : null;
