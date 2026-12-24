@@ -135,10 +135,10 @@
     $("selectedFullDate").textContent = (language === "en" ? monthsEn[d.getMonth()] : monthsTe[d.getMonth()]) + " " + d.getDate() + ", " + d.getFullYear();
     $("weekday").textContent = (language === "en" ? weekdaysEn[d.getDay()] : weekdaysTe[d.getDay()]);
     const is2027 = d.getFullYear() === 2027;
-    const isHyd = !city.value || city.value === "Hyderabad";
+    const cityValue = city && city.value ? String(city.value).trim().toLowerCase() : "hyderabad"; const isHyd = cityValue === "hyderabad" || cityValue === "hyderabad, telangana";
     const dec19 = d.getFullYear()===2026 && d.getMonth()===11 && d.getDate()===19 && isHyd;
     const dec20 = d.getFullYear()===2026 && d.getMonth()===11 && d.getDate()===20 && isHyd;
-    const decOther = d.getFullYear()===2026 && d.getMonth()===11 && d.getDate()>=21 && d.getDate()<=31 && isHyd ? december2026[d.getDate()] : null;
+    const decOther = d.getFullYear()===2026 && d.getMonth()===11 && d.getDate()>=21 && d.getDate()<=31 ? december2026[d.getDate()] : null;
     const jan = d.getFullYear()===2027 && d.getMonth()===0 && isHyd ? january2027[d.getDate()] : null;
     const r = is2027 && isHyd && referenceReady ? referenceRows.find(x => x.m === d.getMonth()+1 && x.d === d.getDate()) : null;
     const set = (id, value) => $(id).textContent = language === "en" ? translateValue(value || "—") : (value || "—");
@@ -170,7 +170,7 @@
       $("festivalValue").textContent = "మోక్షద ఏకాదశి • వైకుంఠ ఏకాదశి • గీతా జయంతి";
       $("dataMessage").textContent = "డిసెంబర్ 20, 2026 పంచాంగ వివరాలు Drik Panchang మరియు KalPanchangతో పోల్చి చేర్చబడ్డాయి. వేర్వేరు మూలాల్లో కొన్ని సమయాలకు 1 నిమిషం తేడా ఉంది. అన్ని సమయాలు IST.";
       $("dataStatus").textContent = "పోల్చి పరిశీలించిన డేటా";
-    } else if (decOther) {
+    } else if (decOther && isHyd) {
       ["paksha","tithi","nakshatra","yoga","karana","sunrise","sunset","rahu","yamaganda","gulika"].forEach(id => set(id, decOther[id]));
       $("festivalValue").textContent = language === "en" ? translateValue(decOther.festival) : decOther.festival;
       set("varjyam", decOther.varjyam);
