@@ -66,3 +66,6 @@ window.PANCHANG_2027_DETAILS_GZIP_B64 = "H4sIAAAAAAAC/61d3Y4ex3F9lQ+84gKM3L8z0/s
     }).catch(() => {});
   } catch (_) {}
 })();
+
+// Compatibility alias: app.js reads this global name.
+window.PANCHANG_GZIP_B64 = window.PANCHANG_2027_DETAILS_GZIP_B64;
