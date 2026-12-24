@@ -82,7 +82,7 @@
     21:{paksha:"శుక్ల పక్షం",tithi:"ద్వాదశి • సాయంత్రం 5:36 వరకు",nakshatra:"భరణి • మధ్యాహ్నం 1:08 వరకు",yoga:"సిద్ధ • డిసెంబర్ 22 తెల్లవారుజామున 1:32 వరకు",karana:"బవ • ఉదయం 7:00 వరకు; బాలవ • సాయంత్రం 5:36 వరకు; కౌలవ తర్వాత",sunrise:"ఉదయం 6:41",sunset:"సాయంత్రం 5:47",rahu:"ఉదయం 8:05 – 9:28",yamaganda:"ఉదయం 10:51 – మధ్యాహ్నం 12:14",gulika:"మధ్యాహ్నం 1:37 – 3:01",festival:"మోక్షద ఏకాదశి పారణం • మత్స్య ద్వాదశి • సోమ ప్రదోష వ్రతం"},
     22:{paksha:"శుక్ల పక్షం",tithi:"త్రయోదశి • మధ్యాహ్నం 2:23 వరకు",nakshatra:"కృత్తిక • ఉదయం 10:45 వరకు",yoga:"సాధ్య • రాత్రి 9:32 వరకు",karana:"తైతుల • మధ్యాహ్నం 2:23 వరకు; గరజ • రాత్రి 12:37 వరకు",sunrise:"ఉదయం 6:42",sunset:"సాయంత్రం 5:48",rahu:"మధ్యాహ్నం 3:01 – 4:24",yamaganda:"ఉదయం 9:28 – 10:52",gulika:"మధ్యాహ్నం 12:15 – 1:38",festival:"హనుమాన్ జయంతి (కన్నడ సంప్రదాయం) • సంవత్సరంలో అతి తక్కువ పగటి సమయం"},
     23:{paksha:"శుక్ల పక్షం",tithi:"చతుర్దశి • ఉదయం 10:47 వరకు",nakshatra:"రోహిణి • ఉదయం 7:56 వరకు; మృగశిర తర్వాత",yoga:"శుభ • సాయంత్రం 5:15 వరకు",karana:"వణిజ • ఉదయం 10:47 వరకు; విష్టి • రాత్రి 8:53 వరకు; బవ తర్వాత",sunrise:"ఉదయం 6:42",sunset:"సాయంత్రం 5:48",rahu:"మధ్యాహ్నం 12:15 – 1:38",yamaganda:"ఉదయం 8:06 – 9:29",gulika:"ఉదయం 10:52 – మధ్యాహ్నం 12:15",festival:"దత్తాత్రేయ జయంతి • మార్గశిర పౌర్ణమి వ్రతం • అన్వాధానం"},
-    24:{paksha:"శుక్ల పక్షం",tithi:"పౌర్ణమి • ఉదయం 6:57 వరకు; కృష్ణ పాడ్యమి తర్వాత",nakshatra:"ఆర్ద్ర • డిసెంబర్ 25 తెల్లవారుజామున 1:47 వరకు",yoga:"శుక్ల • మధ్యాహ్నం 12:51 వరకు; బ్రహ్మ తర్వాత",karana:"బవ • ఉదయం 6:57 వరకు; బాలవ • సాయంత్రం 5:01 వరకు; కౌలవ తర్వాత",sunrise:"ఉదయం 6:43",sunset:"సాయంత్రం 5:49",rahu:"మధ్యాహ్నం 1:39 – 3:02",yamaganda:"ఉదయం 6:43 – 8:06",gulika:"ఉదయం 9:29 – 10:53",festival:"మార్గశిర పౌర్ణమి • దత్తాత్రేయ జయంతి (పంచాంగ సూచన ప్రకారం 23వ తేదీతో కూడిన ఆచరణ)"},
+    24:{paksha:"శుక్ల పక్షం",tithi:"పౌర్ణమి • ఉదయం 6:57 వరకు; కృష్ణ పాడ్యమి తర్వాత",nakshatra:"ఆర్ద్ర • డిసెంబర్ 25 తెల్లవారుజామున 1:47 వరకు",yoga:"శుక్ల • మధ్యాహ్నం 12:51 వరకు; బ్రహ్మ తర్వాత",karana:"బవ • ఉదయం 6:57 వరకు; బాలవ • సాయంత్రం 5:01 వరకు; కౌలవ తర్వాత",sunrise:"ఉదయం 6:43",sunset:"సాయంత్రం 5:49",rahu:"మధ్యాహ్నం 1:39 – 3:02",yamaganda:"ఉదయం 6:43 – 8:06",gulika:"ఉదయం 9:29 – 10:53",festival:"మార్గశిర పౌర్ణమి • మార్గశిర లక్ష్మీవారం"},
     25:{paksha:"కృష్ణ పక్షం",tithi:"ద్వితీయ • రాత్రి 11:25 వరకు",nakshatra:"పునర్వసు • రాత్రి 10:50 వరకు",yoga:"బ్రహ్మ • ఉదయం 8:28 వరకు; వైధృతి తర్వాత",karana:"తైతుల • మధ్యాహ్నం 1:14 వరకు; గరజ • రాత్రి 11:25 వరకు",sunrise:"ఉదయం 6:43",sunset:"సాయంత్రం 5:49",rahu:"ఉదయం 10:53 – మధ్యాహ్నం 12:16",yamaganda:"మధ్యాహ్నం 3:03 – 4:26",gulika:"ఉదయం 8:07 – 9:30",festival:"పౌష మాస ప్రారంభం (ఉత్తర భారత పూర్ణిమాంత పద్ధతి)"},
     26:{paksha:"కృష్ణ పక్షం",tithi:"తదియ • రాత్రి 8:04 వరకు",nakshatra:"పుష్యమి • రాత్రి 8:12 వరకు",yoga:"వైధృతి • డిసెంబర్ 27 అర్ధరాత్రి 12:22 వరకు",karana:"వణిజ • ఉదయం 9:42 వరకు; విష్టి • రాత్రి 8:04 వరకు; బవ తర్వాత",sunrise:"ఉదయం 6:44",sunset:"సాయంత్రం 5:50",rahu:"ఉదయం 9:30 – 10:54",yamaganda:"మధ్యాహ్నం 1:40 – 3:03",gulika:"ఉదయం 6:44 – 8:07",festival:"అఖురథ సంకష్టి • భద్ర • గండమూలం"},
     27:{paksha:"కృష్ణ పక్షం",tithi:"చవితి • సాయంత్రం 5:12 వరకు",nakshatra:"ఆశ్లేష • సాయంత్రం 6:04 వరకు",yoga:"విష్కంభ • రాత్రి 8:53 వరకు",karana:"బాలవ • సాయంత్రం 5:12 వరకు; కౌలవ • డిసెంబర్ 28 తెల్లవారుజామున 4:00 వరకు",sunrise:"ఉదయం 6:44",sunset:"సాయంత్రం 5:50",rahu:"సాయంత్రం 4:27 – 5:50",yamaganda:"మధ్యాహ్నం 12:17 – 1:40",gulika:"మధ్యాహ్నం 3:04 – 4:27",festival:"మండల పూజ • గండమూలం"},
@@ -714,10 +714,36 @@
       setTimeout(()=>URL.revokeObjectURL(url),1500);
     },"image/png");
   });
-  $("shareGodImage").addEventListener("click",()=>{
-    const text="శుభోదయం • Good Morning 🙏\n"+$("dailyGodBlessing").textContent+"\nSANATANA HUB";
-    const url=location.href.split("#")[0]+"#dailyImages";
-    window.open("https://wa.me/?text="+encodeURIComponent(text+"\n"+url),"_blank","noopener");
+  $("shareGodImage").addEventListener("click",async()=>{
+    const image=$("dailyGodImage");
+    const message="శుభోదయం • Good Morning 🙏\n"+$("dailyGodBlessing").textContent+"\nSANATANA HUB";
+    if(!image || !image.complete || !image.naturalWidth){
+      alert("చిత్రం ఇంకా లోడ్ అవుతోంది. కొద్దిసేపటి తర్వాత మళ్లీ ప్రయత్నించండి.");
+      return;
+    }
+    try{
+      const response=await fetch(image.currentSrc || image.src,{mode:"cors"});
+      if(!response.ok) throw new Error("Image fetch failed");
+      const blob=await response.blob();
+      const mime=blob.type || "image/png";
+      const extension=mime.includes("jpeg") ? "jpg" : "png";
+      const file=new File([blob],"sanatana-hub-daily-devotional."+extension,{type:mime});
+      if(navigator.share && navigator.canShare && navigator.canShare({files:[file]})){
+        await navigator.share({files:[file],title:"SANATANA HUB Daily Devotional",text:message});
+        return;
+      }
+      const downloadUrl=URL.createObjectURL(blob);
+      const link=document.createElement("a");
+      link.href=downloadUrl;
+      link.download="sanatana-hub-daily-devotional."+extension;
+      document.body.appendChild(link);link.click();link.remove();
+      window.setTimeout(()=>URL.revokeObjectURL(downloadUrl),2000);
+      window.open("https://wa.me/?text="+encodeURIComponent(message),"_blank","noopener");
+      alert("చిత్రం డౌన్‌లోడ్ అయింది. WhatsAppలో Attach → Gallery ద్వారా ఆ చిత్రాన్ని జతచేసి పంపండి.");
+    }catch(error){
+      if(error && error.name==="AbortError") return;
+      alert("చిత్రాన్ని పంచుకోలేకపోయాం. ముందుగా Download Image నొక్కి WhatsAppలో Gallery నుంచి పంపండి.");
+    }
   });
   // Daily Wisdom: five uploaded Buddha quote posters.
   const wisdomPosters=["file_00000000955c8211b6ef412d3ff0f300.png","file_0000000069708211a6ab26b99e0e9f3f.png","file_00000000b2a08211b8628bde8aeb6375.png","file_00000000cb6c82119f47ccb3835fd287.png","file_00000000e97c8211a109362dbb4b5810.png"];
