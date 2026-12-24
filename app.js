@@ -176,7 +176,15 @@
     const jan = d.getFullYear()===2027 && d.getMonth()===0 && isHyd ? january2027[d.getDate()] : null;
     const r = is2027 && isHyd && referenceReady ? referenceRows.find(x => x.m === d.getMonth()+1 && x.d === d.getDate()) : null;
     const set = (id, value) => $(id).textContent = language === "en" ? translateValue(value || "—") : (value || "—");
-    if (dec19) {
+    if (d.getFullYear() === 2026 && d.getMonth() === 11 && d.getDate() === 24) {
+      const p = december2026[24];
+      ["paksha","tithi","nakshatra","yoga","karana","sunrise","sunset","rahu","yamaganda","gulika"].forEach(id => set(id, p[id]));
+      set("varjyam", p.varjyam);
+      set("amrita", p.amrita);
+      $("festivalValue").textContent = p.festival;
+      $("dataMessage").textContent = "డిసెంబర్ 24, 2026 హైదరాబాద్ పంచాంగం: తెలుగు సంపద reference వివరాల ప్రకారం. అన్ని సమయాలు IST.";
+      $("dataStatus").textContent = "డిసెంబర్ 24 • పంచాంగ వివరాలు";
+    } else if (dec19) {
       set("paksha","శుక్ల పక్షం");
       set("tithi","దశమి • రాత్రి 10:09 వరకు; ఏకాదశి తర్వాత");
       set("nakshatra","రేవతి • సాయంత్రం 3:58 వరకు; అశ్విని తర్వాత");
@@ -290,6 +298,7 @@
       const value = card.querySelector("b")?.textContent?.trim() || "";
       const unavailable = /ధృవీకరణ పెండింగ్|రిఫరెన్స్ డేటా పెండింగ్|డేటా అందుబాటులో లేదు|ఈ నెల reference PDFలో లేదు|ఈ reference sheetలో లేదు|అంచనా:|నెలవారీ పరిధి|సుమారు|—|Verification pending|Reference data pending|Data unavailable|not in (?:the )?(?:reference )?PDF|estimated|monthly range/i.test(value);
       card.hidden = unavailable;
+      card.style.display = unavailable ? "none" : "";
     });
 
     // The Vaikuntha Ekadashi / Gita Jayanti feature is date-specific; never leave it on unrelated dates.
