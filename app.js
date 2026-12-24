@@ -376,6 +376,19 @@
     calendarGrid.style.gap = "4px";
     calendarGrid.style.minHeight = "auto";
   }
+  window.addEventListener("sanatana:calendar-date-change", event => {
+    const raw = event.detail && event.detail.date;
+    if (typeof raw !== "string" || !/^\\d{4}-\\d{2}-\\d{2}$/.test(raw)) return;
+    const parts = raw.split("-").map(Number);
+    const date = new Date(parts[0], parts[1] - 1, parts[2]);
+    if (!inRange(date)) return;
+    selectedDate = date;
+    shownMonth = new Date(date.getFullYear(), date.getMonth(), 1);
+    syncDateUrl();
+    updateDetails();
+    renderCalendar();
+  });
+
   const calendarGridClick = document.getElementById("daysGrid");
   if (calendarGridClick && !calendarGridClick.dataset.dateHandler) {
     calendarGridClick.dataset.dateHandler = "ready";
