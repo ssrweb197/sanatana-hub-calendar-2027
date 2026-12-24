@@ -318,7 +318,7 @@
   const maxDate = new Date(2027,11,31);
   const params = new URLSearchParams(location.search);
   const raw = params.get("date");
-  let selected = raw && /^\\d{4}-\\d{2}-\\d{2}$/.test(raw) ? new Date(Number(raw.slice(0,4)),Number(raw.slice(5,7))-1,Number(raw.slice(8,10))) : new Date(2026,11,24);
+  let selected = raw && /^\d{4}-\d{2}-\d{2}$/.test(raw) ? new Date(Number(raw.slice(0,4)),Number(raw.slice(5,7))-1,Number(raw.slice(8,10))) : new Date(2026,11,24);
   if (selected < min || selected > maxDate) selected = new Date(2026,11,24);
   let month = new Date(selected.getFullYear(),selected.getMonth(),1);
   const key = d => d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
