@@ -173,6 +173,8 @@
     } else if (decOther) {
       ["paksha","tithi","nakshatra","yoga","karana","sunrise","sunset","rahu","yamaganda","gulika"].forEach(id => set(id, decOther[id]));
       $("festivalValue").textContent = language === "en" ? translateValue(decOther.festival) : decOther.festival;
+      set("varjyam", decOther.varjyam);
+      set("amrita", decOther.amrita);
       $("dataMessage").textContent = "డిసెంబర్ " + d.getDate() + ", 2026 పంచాంగం Drik Panchang రోజువారీ వివరాల ఆధారంగా చేర్చబడింది. అన్ని సమయాలు IST. ప్రచురణకు ముందు స్థానిక పంచాంగకర్తతో ముఖ్యమైన వ్రత తేదీలను ధృవీకరించండి.";
       $("dataStatus").textContent = "Drik Panchang ఆధారం";
     } else if (d.getFullYear()===2027 && d.getMonth()===1 && isHyd && window.FEBRUARY2027_DETAILS) {
