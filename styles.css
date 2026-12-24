@@ -816,3 +816,124 @@
   .extra-months-toggle::before{font-size:15px}
   .extra-months-toggle::after{width:21px;height:21px;font-size:16px}
 }
+
+
+/* Compact the three devotional content areas while preserving full artwork and controls. */
+.daily-devotion{
+  padding:clamp(14px,2.4vw,22px);
+}
+.daily-devotion > .daily-devotion-intro,
+.daily-devotion .good-morning-wishes .daily-devotion-intro,
+.daily-devotion .quote-section .daily-devotion-intro{
+  margin-bottom:12px;
+}
+.daily-devotion-intro h2{
+  font-size:clamp(20px,2.6vw,24px);
+  margin:6px 0 4px;
+}
+.daily-devotion-intro p{
+  font-size:12px;
+  line-height:1.6;
+}
+.daily-devotion .daily-image-card{
+  max-width:440px;
+  padding:9px;
+}
+.daily-devotion .daily-image-frame{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  aspect-ratio:auto;
+  background:#f4e4c6;
+}
+.daily-devotion .daily-image-frame>img{
+  width:auto;
+  max-width:100%;
+  height:auto;
+  max-height:420px;
+  object-fit:contain;
+}
+.daily-devotion .good-morning-wishes{
+  margin-top:16px;
+  padding:16px;
+}
+.daily-devotion .good-morning-slider{
+  max-width:420px;
+  padding:9px;
+}
+.daily-devotion .good-morning-slide img{
+  width:auto;
+  max-width:100%;
+  height:auto;
+  max-height:360px;
+  aspect-ratio:auto;
+  object-fit:contain;
+  margin:0 auto;
+}
+.daily-devotion .good-morning-controls{
+  gap:14px;
+  padding:9px 0 2px;
+}
+.daily-devotion .good-morning-controls button{
+  min-height:38px;
+  padding:8px 14px;
+}
+.daily-devotion .good-morning-slider .good-morning-card-actions{
+  gap:8px;
+  margin-top:10px;
+}
+.daily-devotion .good-morning-slider .good-morning-card-actions>a,
+.daily-devotion .good-morning-slider .good-morning-card-actions>button{
+  min-height:42px;
+  padding:8px 9px;
+  font-size:13px;
+}
+.daily-devotion .quote-section{
+  margin-top:16px;
+  padding-top:16px;
+}
+.daily-devotion .quote-card{
+  max-width:440px;
+  padding:9px;
+}
+.daily-devotion .quote-poster{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  aspect-ratio:auto;
+}
+.daily-devotion .quote-poster img{
+  width:auto;
+  max-width:100%;
+  height:auto;
+  max-height:360px;
+  object-fit:contain;
+  margin:0 auto;
+}
+.daily-devotion .quote-controls{
+  gap:14px;
+  padding:9px 0 2px;
+}
+.daily-devotion .quote-controls button{
+  min-height:38px;
+  padding:8px 14px;
+}
+@media(max-width:650px){
+  .daily-devotion{padding:13px}
+  .daily-devotion-intro h2{font-size:20px}
+  .daily-devotion-intro p{font-size:11px;line-height:1.55}
+  .daily-devotion .daily-image-card{max-width:100%;padding:7px}
+  .daily-devotion .daily-image-frame>img{max-height:320px}
+  .daily-devotion .good-morning-wishes{padding:11px;margin-top:13px}
+  .daily-devotion .good-morning-slider{max-width:100%;padding:7px}
+  .daily-devotion .good-morning-slide img{max-height:290px}
+  .daily-devotion .good-morning-controls{gap:10px;padding-top:7px}
+  .daily-devotion .good-morning-controls button{min-height:34px;padding:7px 11px;font-size:12px}
+  .daily-devotion .good-morning-slider .good-morning-card-actions>a,
+  .daily-devotion .good-morning-slider .good-morning-card-actions>button{min-height:38px;padding:7px 6px;font-size:11px}
+  .daily-devotion .quote-section{margin-top:13px;padding-top:13px}
+  .daily-devotion .quote-card{max-width:100%;padding:7px}
+  .daily-devotion .quote-poster img{max-height:290px}
+  .daily-devotion .quote-controls{gap:10px;padding-top:7px}
+  .daily-devotion .quote-controls button{min-height:34px;padding:7px 11px;font-size:12px}
+}
