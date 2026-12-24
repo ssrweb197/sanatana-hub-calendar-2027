@@ -172,7 +172,20 @@
     const cityValue = city && city.value ? String(city.value).trim().toLowerCase() : "hyderabad"; const isHyd = cityValue === "hyderabad" || cityValue === "hyderabad, telangana";
     const dec19 = d.getFullYear()===2026 && d.getMonth()===11 && d.getDate()===19 && isHyd;
     const dec20 = d.getFullYear()===2026 && d.getMonth()===11 && d.getDate()===20 && isHyd;
-    const decOther = d.getFullYear()===2026 && d.getMonth()===11 && d.getDate()>=21 && d.getDate()<=31 ? december2026[d.getDate()] : null;
+    const decRow = d.getFullYear()===2026 && d.getMonth()===11 && isHyd && Array.isArray(window.PANCHANG_2026_ROWS) ? window.PANCHANG_2026_ROWS.find(row => row.d === d.getDate()) : null;
+    const decOther = decRow ? {
+      paksha: decRow.p === "K" ? "కృష్ణ పక్షం" : "శుక్ల పక్షం",
+      tithi: (tithiTe[decRow.t] || decRow.t || "—") + (decRow.te ? " • " + decRow.te + " వరకు" : ""),
+      nakshatra: (nakTe[String(decRow.n || "").replace(/ /g,"_")] || decRow.n || "—") + (decRow.ne ? " • " + decRow.ne + " వరకు" : ""),
+      yoga: decRow.y || "—",
+      karana: decRow.k || "—",
+      sunrise: decRow.sr || "—",
+      sunset: decRow.ss || "—",
+      rahu: decRow.r || "—",
+      yamaganda: decRow.ym || "—",
+      gulika: decRow.g || "—",
+      festival: decRow.f || "ప్రత్యేక పండుగ నమోదు లేదు"
+    } : null;
     const jan = d.getFullYear()===2027 && d.getMonth()===0 && isHyd ? january2027[d.getDate()] : null;
     const r = is2027 && isHyd && referenceReady ? referenceRows.find(x => x.m === d.getMonth()+1 && x.d === d.getDate()) : null;
     const set = (id, value) => $(id).textContent = language === "en" ? translateValue(value || "—") : (value || "—");
