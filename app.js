@@ -15,7 +15,7 @@
     const part = type => Number(parts.find(x => x.type === type).value);
     return new Date(part("year"), part("month") - 1, part("day"));
   };
-  const firstSupportedDate = new Date(2026, 11, 19);
+  const firstSupportedDate = new Date(2026, 11, 1);
   const lastSupportedDate = new Date(2027, 11, 31);
   const clampSupportedDate = date => date < firstSupportedDate ? firstSupportedDate : date > lastSupportedDate ? lastSupportedDate : date;
   const dateFromUrl = (() => {
@@ -25,7 +25,7 @@
     const parsed = new Date(y,m-1,d);
     return parsed.getFullYear()===y && parsed.getMonth()===m-1 && parsed.getDate()===d && inSupportedRange(parsed) ? parsed : null;
   })();
-  function inSupportedRange(date) { return date >= new Date(2026,11,19) && date <= new Date(2027,11,31); }
+  function inSupportedRange(date) { return date >= new Date(2026,11,1) && date <= new Date(2027,11,31); }
   let selectedDate = dateFromUrl || clampSupportedDate(getIndiaToday());
   let shownMonth = new Date(selectedDate.getFullYear(), selectedDate.getMonth(), 1);
   const dateUrl = date => `${window.location.origin}${window.location.pathname}?date=${date.getFullYear()}-${String(date.getMonth()+1).padStart(2,"0")}-${String(date.getDate()).padStart(2,"0")}`;
@@ -39,7 +39,7 @@
   const languageSelect = $("languageSelect");
 
   const sameDay = (a,b) => a.getFullYear()===b.getFullYear() && a.getMonth()===b.getMonth() && a.getDate()===b.getDate();
-  const inRange = d => d >= new Date(2026,11,19) && d <= new Date(2027,11,31);
+  const inRange = d => d >= new Date(2026,11,1) && d <= new Date(2027,11,31);
 
   const tithiTe = {Navami:"నవమి",Dasami:"దశమి",Ekadasi:"ఏకాదశి",Dwadasi:"ద్వాదశి",Trayodasi:"త్రయోదశి",Chaturdasi:"చతుర్దశి",Pournami:"పౌర్ణమి",Amavasya:"అమావాస్య",Padyami:"పాడ్యమి",Vidiya:"విదియ",Thadiya:"తదియ",Chavithi:"చవితి",Panchami:"పంచమి",Shashti:"షష్ఠి",Saptami:"సప్తమి",Ashtami:"అష్టమి"};
   const nakTe = {Ashwini:"అశ్విని",Bharani:"భరణి",Krittika:"కృత్తిక",Rohini:"రోహిణి",Mrigashira:"మృగశిర",Ardra:"ఆర్ద్ర",Punarvasu:"పునర్వసు",Pushya:"పుష్యమి",Ashlesha:"ఆశ్లేష",Magha:"మఖ",Purva_Phalguni:"పుబ్బ",Uttara_Phalguni:"ఉత్తర",Hasta:"హస్త",Chitra:"చిత్త",Swati:"స్వాతి",Vishakha:"విశాఖ",Anuradha:"అనూరాధ",Jyeshtha:"జ్యేష్ఠ",Mula:"మూల",Purva_Ashadha:"పూర్వాషాఢ",Uttara_Ashadha:"ఉత్తరాషాఢ",Shravana:"శ్రవణం",Dhanishta:"ధనిష్ఠ",Shatabhisha:"శతభిషం",Purva_Bhadrapada:"పూర్వాభాద్ర",Uttara_Bhadrapada:"ఉత్తరాభాద్ర",Revati:"రేవతి"};
