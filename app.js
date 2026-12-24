@@ -831,6 +831,12 @@
   renderCalendar();
   loadReference();
 
+  // Repaint the selected date when a saved PWA page is restored from the back-forward cache.
+  window.addEventListener("pageshow", () => {
+    updateDetails();
+    renderCalendar();
+  });
+
   // Keep the selected calendar date aligned with India local date at midnight.
   let lastIndiaDate = getIndiaToday().getTime();
   window.setInterval(() => {
