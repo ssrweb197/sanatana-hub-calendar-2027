@@ -378,7 +378,7 @@
   }
   window.addEventListener("sanatana:calendar-date-change", event => {
     const raw = event.detail && event.detail.date;
-    if (typeof raw !== "string" || !/^\\d{4}-\\d{2}-\\d{2}$/.test(raw)) return;
+    if (typeof raw !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(raw)) return;
     const parts = raw.split("-").map(Number);
     const date = new Date(parts[0], parts[1] - 1, parts[2]);
     if (!inRange(date)) return;
