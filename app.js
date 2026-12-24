@@ -716,7 +716,10 @@
   });
   $("shareGodImage").addEventListener("click",async()=>{
     const image=$("dailyGodImage");
-    const message="శుభోదయం • Good Morning 🙏\n"+$("dailyGodBlessing").textContent+"\nSANATANA HUB";
+    const greetingDate=selectedGreetingDate || getIndiaToday();
+    const dateText=[greetingDate.getFullYear(),String(greetingDate.getMonth()+1).padStart(2,"0"),String(greetingDate.getDate()).padStart(2,"0")].join("-");
+    const calendarUrl=location.origin+location.pathname+"?date="+dateText+"#dailyImages";
+    const message="శుభోదయం • Good Morning 🙏\n"+$("dailyGodBlessing").textContent+"\nSANATANA HUB\nక్యాలెండర్ చూడండి: "+calendarUrl;
     if(!image || !image.complete || !image.naturalWidth){
       alert("చిత్రం ఇంకా లోడ్ అవుతోంది. కొద్దిసేపటి తర్వాత మళ్లీ ప్రయత్నించండి.");
       return;
@@ -739,7 +742,7 @@
       document.body.appendChild(link);link.click();link.remove();
       window.setTimeout(()=>URL.revokeObjectURL(downloadUrl),2000);
       window.open("https://wa.me/?text="+encodeURIComponent(message),"_blank","noopener");
-      alert("చిత్రం డౌన్‌లోడ్ అయింది. WhatsAppలో Attach → Gallery ద్వారా ఆ చిత్రాన్ని జతచేసి పంపండి.");
+      alert("చిత్రం డౌన్‌లోడ్ అయింది. WhatsAppలో Attach → Gallery ద్వారా ఆ చిత్రాన్ని జతచేసి పంపండి. Captionలో క్యాలెండర్ లింక్ కూడా ఉంటుంది.");
     }catch(error){
       if(error && error.name==="AbortError") return;
       alert("చిత్రాన్ని పంచుకోలేకపోయాం. ముందుగా Download Image నొక్కి WhatsAppలో Gallery నుంచి పంపండి.");
