@@ -405,11 +405,11 @@
   });
   const uiText = {
     en: {
-      nav:["⌂ Home","▦ Panchangam","✦ Festivals","🏛️ Government Holidays","🙏 Slokas","🙏 Devotional Images","🌸 Good Morning"],
+      nav:["⌂ Home","▦ Panchangam","✦ Festivals","🏛️ Government Holidays","🙏 Slokas","🎬 Videos","🙏 Devotional Images","🌸 Good Morning"],
       miniTitle:"▦ SANATANA CALENDAR", selected:"Selected day", selectedBtn:"View selected date details →",
       welcomePill:"A collection of auspicious days",welcomeTitle:"Our tradition…",welcomeTitle2:"with us every day.",
       welcomeDesc:"Explore Telugu Panchangam, festivals, Vratas and Sanatana Dharma in one place.",
-      quick:["Panchangam","Festivals","Government Holidays","Slokas","Vratas","Quizzes"],
+      quick:["Panchangam","Festivals","Government Holidays","Slokas","Videos","Vratas","Quizzes"],
       region:"Regional Telugu Panchangam",city:"Select city",dayHeading:"Daily Panchangam Details",
       labels:["Weekday","Paksha","Tithi","Nakshatra","Yoga","Karana","Sunrise","Sunset","Rahu Kalam","Yamagandam","Gulika Kalam"],
       noteTitle:"Panchangam Note",festival:"Festivals / Vratas",
@@ -419,11 +419,11 @@
       install:"Install App"
     },
     te: {
-      nav:["⌂ హోమ్","▦ పంచాంగం","✦ పండుగలు","🏛️ ప్రభుత్వ సెలవులు","🙏 శ్లోకాలు","🙏 భక్తి చిత్రాలు","🌸 శుభోదయం"],
+      nav:["⌂ హోమ్","▦ పంచాంగం","✦ పండుగలు","🏛️ ప్రభుత్వ సెలవులు","🙏 శ్లోకాలు","🎬 వీడియోలు","🙏 భక్తి చిత్రాలు","🌸 శుభోదయం"],
       miniTitle:"▦ సనాతన క్యాలెండర్", selected:"ఎంపిక చేసిన రోజు", selectedBtn:"ఎంపిక చేసిన రోజు వివరాలు చూడండి →",
       welcomePill:"శుభ దినాల సమాహారం",welcomeTitle:"మన సంప్రదాయం…",welcomeTitle2:"ప్రతి రోజు మనతోనే.",
       welcomeDesc:"తెలుగు పంచాంగం, పండుగలు, వ్రతాలు మరియు సనాతన ధర్మ విశేషాలను ఒకేచోట తెలుసుకోండి.",
-      quick:["పంచాంగం","పండుగలు","ప్రభుత్వ సెలవులు","శ్లోకాలు","వ్రతాలు","క్విజ్‌లు"],
+      quick:["పంచాంగం","పండుగలు","ప్రభుత్వ సెలవులు","శ్లోకాలు","వీడియోలు","వ్రతాలు","క్విజ్‌లు"],
       region:"ప్రాంతీయ తెలుగు పంచాంగం",city:"నగరం ఎంచుకోండి",dayHeading:"ఈ రోజు పంచాంగ వివరాలు",
       labels:["వారం","పక్షం","తిథి","నక్షత్రం","యోగం","కరణం","సూర్యోదయం","సూర్యాస్తమయం","రాహుకాలం","యమగండం","గుళిక"],
       noteTitle:"పంచాంగ సూచన",festival:"పండుగలు / వ్రతాలు",
