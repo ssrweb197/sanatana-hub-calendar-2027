@@ -353,14 +353,14 @@
     $("nextMonth").disabled = shownMonth >= maxMonth;
     $("prevMonth").style.opacity = $("prevMonth").disabled ? ".35" : "1";
     $("nextMonth").style.opacity = $("nextMonth").disabled ? ".35" : "1";
-    const fragment = document.createDocumentFragment();
+    grid.replaceChildren();
     const firstDay = new Date(shownMonth.getFullYear(), shownMonth.getMonth(), 1).getDay();
     const daysInMonth = new Date(shownMonth.getFullYear(), shownMonth.getMonth() + 1, 0).getDate();
     for (let i = 0; i < firstDay; i++) {
       const blank = document.createElement("span");
       blank.className = "blank";
       blank.setAttribute("aria-hidden", "true");
-      fragment.appendChild(blank);
+      grid.appendChild(blank);
     }
     for (let day = 1; day <= daysInMonth; day++) {
       const date = new Date(shownMonth.getFullYear(), shownMonth.getMonth(), day);
@@ -380,9 +380,8 @@
         updateDetails();
         renderCalendar();
       });
-      fragment.appendChild(btn);
+      grid.appendChild(btn);
     }
-    grid.replaceChildren(fragment);
   }
   $("prevMonth").addEventListener("click", () => {
     const d = new Date(shownMonth.getFullYear(),shownMonth.getMonth()-1,1);
