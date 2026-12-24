@@ -342,46 +342,55 @@
   });
 
   function renderCalendar() {
-    const yearTransition = $("calendarYearTransition");
+    const yearTransition = document.getElementById("calendarYearTransition");
+    const monthTitle = document.getElementById("monthTitle");
+    const calendarGrid = document.getElementById("daysGrid");
+    const prevButton = document.getElementById("prevMonth");
+    const nextButton = document.getElementById("nextMonth");
+    if (!monthTitle || !calendarGrid || !prevButton || !nextButton) return;
     if (yearTransition) {
       yearTransition.textContent = language === "en"
         ? (shownMonth.getFullYear() === 2026 ? "2026 YEAR END  →  2027 CALENDAR" : "2027 CALENDAR")
         : (shownMonth.getFullYear() === 2026 ? "2026 ముగింపు  →  2027 క్యాలెండర్" : "2027 క్యాలెండర్");
     }
-    $("monthTitle").textContent = (language === "en" ? monthsEn[shownMonth.getMonth()] : monthsTe[shownMonth.getMonth()]) + " " + shownMonth.getFullYear();
-    $("prevMonth").disabled = shownMonth <= minMonth;
-    $("nextMonth").disabled = shownMonth >= maxMonth;
-    $("prevMonth").style.opacity = $("prevMonth").disabled ? ".35" : "1";
-    $("nextMonth").style.opacity = $("nextMonth").disabled ? ".35" : "1";
-    grid.replaceChildren();
+    monthTitle.textContent = (language === "en" ? monthsEn[shownMonth.getMonth()] : monthsTe[shownMonth.getMonth()]) + " " + shownMonth.getFullYear();
+    prevButton.disabled = shownMonth <= minMonth;
+    nextButton.disabled = shownMonth >= maxMonth;
+    prevButton.style.opacity = prevButton.disabled ? ".35" : "1";
+    nextButton.style.opacity = nextButton.disabled ? ".35" : "1";
     const firstDay = new Date(shownMonth.getFullYear(), shownMonth.getMonth(), 1).getDay();
     const daysInMonth = new Date(shownMonth.getFullYear(), shownMonth.getMonth() + 1, 0).getDate();
-    for (let i = 0; i < firstDay; i++) {
-      const blank = document.createElement("span");
-      blank.className = "blank";
-      blank.setAttribute("aria-hidden", "true");
-      grid.appendChild(blank);
-    }
+    const cells = [];
+    for (let i = 0; i < firstDay; i++) cells.push("<span class=\"blank\" aria-hidden=\"true\"></span>");
     for (let day = 1; day <= daysInMonth; day++) {
       const date = new Date(shownMonth.getFullYear(), shownMonth.getMonth(), day);
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.textContent = String(day);
-      btn.setAttribute("aria-label", (language === "en" ? monthsEn[date.getMonth()] : monthsTe[date.getMonth()]) + " " + day + ", " + date.getFullYear());
+      const dateKey = date.getFullYear() + "-" + String(date.getMonth() + 1).padStart(2, "0") + "-" + String(day).padStart(2, "0");
       const selected = sameDay(date, selectedDate);
-      btn.setAttribute("aria-pressed", selected ? "true" : "false");
-      if (!inRange(date)) { btn.disabled = true; btn.style.opacity = ".28"; btn.style.cursor = "not-allowed"; }
-      if (date.getDay() === 0) btn.classList.add("sunday");
-      if (selected) btn.classList.add("selected");
-      btn.addEventListener("click", () => {
-        if (!inRange(date)) return;
-        selectedDate = new Date(date.getFullYear(), date.getMonth(), date.getDate());
-        syncDateUrl();
-        updateDetails();
-        renderCalendar();
-      });
-      grid.appendChild(btn);
+      const disabled = !inRange(date);
+      const classes = (date.getDay() === 0 ? "sunday " : "") + (selected ? "selected" : "");
+      cells.push("<button type=\"button\" data-calendar-date=\"" + dateKey + "\" aria-pressed=\"" + (selected ? "true" : "false") + "\" aria-label=\"" + (language === "en" ? monthsEn[date.getMonth()] : monthsTe[date.getMonth()]) + " " + day + ", " + date.getFullYear() + "\"" + (classes ? " class=\"" + classes.trim() + "\"" : "") + (disabled ? " disabled style=\"opacity:.28;cursor:not-allowed\"" : "") + ">" + day + "</button>");
     }
+    calendarGrid.innerHTML = cells.join("");
+    calendarGrid.style.display = "grid";
+    calendarGrid.style.gridTemplateColumns = "repeat(7, minmax(0, 1fr))";
+    calendarGrid.style.gap = "4px";
+    calendarGrid.style.minHeight = "auto";
+  }
+  const calendarGridClick = document.getElementById("daysGrid");
+  if (calendarGridClick && !calendarGridClick.dataset.dateHandler) {
+    calendarGridClick.dataset.dateHandler = "ready";
+    calendarGridClick.addEventListener("click", event => {
+      const button = event.target.closest("button[data-calendar-date]");
+      if (!button || button.disabled) return;
+      const parts = button.dataset.calendarDate.split("-").map(Number);
+      const date = new Date(parts[0], parts[1] - 1, parts[2]);
+      if (!inRange(date)) return;
+      selectedDate = date;
+      shownMonth = new Date(date.getFullYear(), date.getMonth(), 1);
+      syncDateUrl();
+      updateDetails();
+      renderCalendar();
+    });
   }
   $("prevMonth").addEventListener("click", () => {
     const d = new Date(shownMonth.getFullYear(),shownMonth.getMonth()-1,1);
