@@ -34,6 +34,7 @@
     window.history.replaceState({}, "", url);
   }
   const city = $("citySelect");
+  if (city && !city.value) city.value = "Hyderabad";
   const grid = $("daysGrid");
   const languageSelect = $("languageSelect");
 
