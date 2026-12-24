@@ -353,42 +353,37 @@
     $("nextMonth").disabled = shownMonth >= maxMonth;
     $("prevMonth").style.opacity = $("prevMonth").disabled ? ".35" : "1";
     $("nextMonth").style.opacity = $("nextMonth").disabled ? ".35" : "1";
-    grid.replaceChildren();
+    const fragment = document.createDocumentFragment();
     const firstDay = new Date(shownMonth.getFullYear(), shownMonth.getMonth(), 1).getDay();
-    const daysInMonth = new Date(shownMonth.getFullYear(), shownMonth.getMonth()+1, 0).getDate();
-    for (let i=0;i<firstDay;i++) {
+    const daysInMonth = new Date(shownMonth.getFullYear(), shownMonth.getMonth() + 1, 0).getDate();
+    for (let i = 0; i < firstDay; i++) {
       const blank = document.createElement("span");
       blank.className = "blank";
-      blank.setAttribute("aria-hidden","true");
-      grid.appendChild(blank);
+      blank.setAttribute("aria-hidden", "true");
+      fragment.appendChild(blank);
     }
-    for (let day=1; day<=daysInMonth; day++) {
+    for (let day = 1; day <= daysInMonth; day++) {
       const date = new Date(shownMonth.getFullYear(), shownMonth.getMonth(), day);
       const btn = document.createElement("button");
       btn.type = "button";
-      btn.textContent = day;
+      btn.textContent = String(day);
       btn.setAttribute("aria-label", (language === "en" ? monthsEn[date.getMonth()] : monthsTe[date.getMonth()]) + " " + day + ", " + date.getFullYear());
-      if (!inRange(date)) {
-        btn.disabled = true;
-        btn.style.opacity = ".28";
-        btn.style.cursor = "not-allowed";
-      }
-      if (date.getDay()===0) btn.classList.add("sunday");
-      if (sameDay(date,selectedDate)) {
-        btn.classList.add("selected");
-        btn.setAttribute("aria-pressed","true");
-      }
+      const selected = sameDay(date, selectedDate);
+      btn.setAttribute("aria-pressed", selected ? "true" : "false");
+      if (!inRange(date)) { btn.disabled = true; btn.style.opacity = ".28"; btn.style.cursor = "not-allowed"; }
+      if (date.getDay() === 0) btn.classList.add("sunday");
+      if (selected) btn.classList.add("selected");
       btn.addEventListener("click", () => {
         if (!inRange(date)) return;
-        selectedDate = date;
+        selectedDate = new Date(date.getFullYear(), date.getMonth(), date.getDate());
         syncDateUrl();
         updateDetails();
         renderCalendar();
       });
-      grid.appendChild(btn);
+      fragment.appendChild(btn);
     }
+    grid.replaceChildren(fragment);
   }
-
   $("prevMonth").addEventListener("click", () => {
     const d = new Date(shownMonth.getFullYear(),shownMonth.getMonth()-1,1);
     if (d >= minMonth) { shownMonth=d; renderCalendar(); }
