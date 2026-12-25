@@ -19,7 +19,7 @@
   const lastSupportedDate = new Date(2027, 11, 31);
   const clampSupportedDate = date => date < firstSupportedDate ? firstSupportedDate : date > lastSupportedDate ? lastSupportedDate : date;
   const dateFromUrl = (() => {
-    const raw = new URLSearchParams(window.location.search).get("date");
+    const params = new URLSearchParams(window.location.search); if (params.get("shared") !== "1") return null; const raw = params.get("date");
     if (!raw || !/^\d{4}-\d{2}-\d{2}$/.test(raw)) return null;
     const [y,m,d] = raw.split("-").map(Number);
     const parsed = new Date(y,m-1,d);
@@ -622,7 +622,7 @@
   const shareDateButton = $("shareDateLink");
   if (shareDateButton) {
     shareDateButton.addEventListener("click", async () => {
-      const url = dateUrl(selectedDate);
+      const url = dateUrl(selectedDate) + "&shared=1";
       const title = "SANATANA HUB • " + (language === "en" ? monthsEn[selectedDate.getMonth()] : monthsTe[selectedDate.getMonth()]) + " " + selectedDate.getDate() + ", " + selectedDate.getFullYear();
       const text = title + " — " + (language === "en" ? "Daily Panchangam" : "రోజువారీ పంచాంగం");
       try {
