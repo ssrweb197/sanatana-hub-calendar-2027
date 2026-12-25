@@ -235,6 +235,14 @@
       set("amrita", decOther.amrita);
       $("dataMessage").textContent = "డిసెంబర్ " + d.getDate() + ", 2026 పంచాంగం Drik Panchang రోజువారీ వివరాల ఆధారంగా చేర్చబడింది. అన్ని సమయాలు IST. ప్రచురణకు ముందు స్థానిక పంచాంగకర్తతో ముఖ్యమైన వ్రత తేదీలను ధృవీకరించండి.";
       $("dataStatus").textContent = "Drik Panchang ఆధారం";
+    } else if (d.getFullYear()===2026 && d.getMonth()===11 && isHyd && december2026[d.getDate()]) {
+      const dec = december2026[d.getDate()];
+      ["paksha","tithi","nakshatra","yoga","karana","sunrise","sunset","rahu","yamaganda","gulika"].forEach(id => set(id, dec[id]));
+      set("varjyam", dec.varjyam || "డేటా అందుబాటులో లేదు");
+      set("amrita", dec.amrita || "డేటా అందుబాటులో లేదు");
+      $("festivalValue").textContent = language === "en" ? translateValue(dec.festival || "ప్రత్యేక పండుగ / వ్రతం నమోదు లేదు") : (dec.festival || "ప్రత్యేక పండుగ / వ్రతం నమోదు లేదు");
+      $("dataMessage").textContent = "డిసెంబర్ 2026 వివరాలు రోజువారీ పంచాంగ రిఫరెన్స్ ఆధారంగా చేర్చబడ్డాయి. అన్ని సమయాలు IST.";
+      $("dataStatus").textContent = "డిసెంబర్ 2026 • రిఫరెన్స్ డేటా";
     } else if (d.getFullYear()===2027 && d.getMonth()===1 && isHyd && window.FEBRUARY2027_DETAILS) {
       const f = window.FEBRUARY2027_DETAILS[d.getDate()];
       const periods = getHyderabadDayPeriods(d);
