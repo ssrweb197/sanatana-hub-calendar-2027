@@ -30,8 +30,11 @@
   let shownMonth = new Date(selectedDate.getFullYear(), selectedDate.getMonth(), 1);
   const dateUrl = date => `${window.location.origin}${window.location.pathname}?date=${date.getFullYear()}-${String(date.getMonth()+1).padStart(2,"0")}-${String(date.getDate()).padStart(2,"0")}`;
   function syncDateUrl() {
-    const url = dateUrl(selectedDate);
-    window.history.replaceState({}, "", url);
+    // Keep shared ?date= links for the first page load only. After selection,
+    // clean the address bar so a yesterday's selected date cannot become
+    // tomorrow's default when the visitor reopens the calendar.
+    const cleanUrl = window.location.pathname + window.location.hash;
+    window.history.replaceState({}, "", cleanUrl);
   }
   const city = $("citySelect");
   if (city && !city.value) city.value = "Hyderabad";
