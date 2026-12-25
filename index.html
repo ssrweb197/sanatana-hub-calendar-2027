@@ -341,66 +341,7 @@ window.JANUARY2027_DETAILS = {
 };
 </script>
 <script src="app.js?v=india-today-fix-20261225-1"></script>
-<script>
-(() => {
-  const grid = document.getElementById("daysGrid");
-  const title = document.getElementById("monthTitle");
-  const prev = document.getElementById("prevMonth");
-  const next = document.getElementById("nextMonth");
-  const yearLabel = document.getElementById("calendarYearTransition");
-  if (!grid || !title || !prev || !next || grid.dataset.standaloneCalendar === "yes") return;
-  grid.dataset.standaloneCalendar = "yes";
-  const months = ["జనవరి","ఫిబ్రవరి","మార్చి","ఏప్రిల్","మే","జూన్","జూలై","ఆగస్టు","సెప్టెంబర్","అక్టోబర్","నవంబర్","డిసెంబర్"];
-  const min = new Date(2026,11,1), max = new Date(2027,11,1);
-  const maxDate = new Date(2027,11,31);
-  const params = new URLSearchParams(location.search);
-  const raw = params.get("date");
-  let selected = raw && /^\d{4}-\d{2}-\d{2}$/.test(raw) ? new Date(Number(raw.slice(0,4)),Number(raw.slice(5,7))-1,Number(raw.slice(8,10))) : new Date(2026,11,24);
-  if (selected < min || selected > maxDate) selected = new Date(2026,11,24);
-  let month = new Date(selected.getFullYear(),selected.getMonth(),1);
-  const key = d => d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
-  const render = () => {
-    title.textContent = months[month.getMonth()]+" "+month.getFullYear();
-    if (yearLabel) yearLabel.textContent = month.getFullYear()===2026 ? "2026 → 2027" : "2027 క్యాలెండర్";
-    prev.disabled = month <= min; next.disabled = month >= max;
-    const first = new Date(month.getFullYear(),month.getMonth(),1).getDay();
-    const count = new Date(month.getFullYear(),month.getMonth()+1,0).getDate();
-    let html = "";
-    for(let i=0;i<first;i++) html += '<span class="blank" aria-hidden="true"></span>';
-    for(let d=1;d<=count;d++){
-      const date = new Date(month.getFullYear(),month.getMonth(),d), chosen = key(date)===key(selected);
-      html += '<button type="button" data-fallback-date="'+key(date)+'" aria-pressed="'+(chosen?'true':'false')+'" class="'+(date.getDay()===0?'sunday ':'')+(chosen?'selected':'')+'">'+d+'</button>';
-    }
-    grid.innerHTML = html;
-    grid.style.display="grid";
-    grid.style.gridTemplateColumns="repeat(7,minmax(0,1fr))";
-    grid.style.gap="4px";
-    grid.style.minHeight="auto";
-    grid.querySelectorAll("button").forEach(b=>{b.style.minHeight="38px";b.style.width="100%";b.style.visibility="visible";});
-  };
-  grid.addEventListener("click", event => {
-    const button = event.target.closest("button[data-fallback-date]");
-    if(!button) return;
-    event.stopImmediatePropagation();
-    const rawDate = button.dataset.fallbackDate;
-    selected = new Date(Number(rawDate.slice(0,4)),Number(rawDate.slice(5,7))-1,Number(rawDate.slice(8,10)));
-    history.replaceState({}, "", location.pathname+"?date="+rawDate);
-    render();
-    window.dispatchEvent(new CustomEvent("sanatana:calendar-date-change",{detail:{date:rawDate}}));
-  }, true);
-  prev.addEventListener("click", event => {
-    event.stopImmediatePropagation();
-    const d = new Date(month.getFullYear(),month.getMonth()-1,1);
-    if(d>=min){month=d;render();}
-  }, true);
-  next.addEventListener("click", event => {
-    event.stopImmediatePropagation();
-    const d = new Date(month.getFullYear(),month.getMonth()+1,1);
-    if(d<=max){month=d;render();}
-  }, true);
-  render();
-})();
-</script>
+
 
 <script>
 const extraMonthsButton=document.getElementById('toggleExtraMonths');const extraMonthsPanel=document.getElementById('extraMonths');if(extraMonthsButton&&extraMonthsPanel){extraMonthsButton.addEventListener('click',()=>{const willShow=extraMonthsPanel.hidden;extraMonthsPanel.hidden=!willShow;extraMonthsButton.setAttribute('aria-expanded',String(willShow));extraMonthsButton.textContent=willShow?'మిగతా నెలలు దాచండి −':'మిగతా 11 నెలలు చూడండి ＋';});}
