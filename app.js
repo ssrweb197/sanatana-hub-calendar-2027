@@ -194,22 +194,30 @@
       $("dataStatus").textContent = "ఫిబ్రవరి PDF ఆధారం • కొన్ని వివరాలు అంచనా";
     } else if (d.getFullYear()===2027 && d.getMonth()===0 && isHyd && window.JANUARY2027_DETAILS) {
       const j = window.JANUARY2027_DETAILS[d.getDate()];
+      const base = january2027[d.getDate()];
       const periods = getHyderabadDayPeriods(d);
-      set("paksha", j.paksha);
-      set("tithi", j.tithi);
-      set("nakshatra", j.nakshatra);
-      set("yoga", "ఈ నెల reference PDFలో లేదు");
-      set("karana", "ఈ నెల reference PDFలో లేదు");
-      set("sunrise", "ఉదయం 6:46 – 6:50 (నెలవారీ పరిధి)");
-      set("sunset", "సాయంత్రం 5:53 – 6:11 (నెలవారీ పరిధి)");
-      set("rahu", j.rahu);
-      set("yamaganda", "అంచనా: " + periods.yamaganda);
-      set("gulika", "అంచనా: " + periods.gulika);
-      if ($("varjyam")) set("varjyam", j.varjyam);
-      if ($("amrita")) set("amrita", j.amrita);
-      $("festivalValue").textContent = j.festival || "ప్రత్యేక పండుగ / వ్రతం నమోదు లేదు";
-      $("dataMessage").textContent = "జనవరి 2027 వివరాలు మీరు అందించిన తెలుగు సంపద నెలవారీ PDF నుంచి నమోదు చేశాం. రాహుకాలం, వర్జ్యం, అమృతకాలం మూల PDF ప్రకారం. యమగండం, గుళిక అంచనా గణనలు మాత్రమే. సూర్యోదయం/సూర్యాస్తమయం నెలవారీ పరిధి; రోజువారీ విలువలు కావు. యోగం, కరణం PDFలో లేవు.";
-      $("dataStatus").textContent = "జనవరి PDF ఆధారం • కొన్ని వివరాలు అంచనా";
+      if (j && base) {
+        set("paksha", j.paksha);
+        set("tithi", j.tithi);
+        set("nakshatra", j.nakshatra);
+        set("yoga", base[0]);
+        set("karana", "ధృవీకరణ కోసం వేచి ఉంది");
+        set("sunrise", base[1]);
+        set("sunset", base[2]);
+        set("rahu", j.rahu);
+        set("yamaganda", "గణన ఆధారితం: " + periods.yamaganda);
+        set("gulika", "గణన ఆధారితం: " + periods.gulika);
+        if ($("varjyam")) set("varjyam", j.varjyam || "ఈ తేదీకి నమోదు లేదు");
+        if ($("amrita")) set("amrita", j.amrita || "ఈ తేదీకి నమోదు లేదు");
+        $("festivalValue").textContent = j.festival || "ప్రత్యేక పండుగ / వ్రతం నమోదు లేదు";
+        $("dataMessage").textContent = "జనవరి 2027 హైదరాబాద్ పంచాంగం. తిథి, నక్షత్రం, రాహుకాలం, వర్జ్యం, అమృతకాలం తెలుగు సంపద క్యాలెండర్ ఆధారంగా; యోగం, సూర్యోదయం, సూర్యాస్తమయం Global Panchang పట్టిక ఆధారంగా. యమగండం, గుళిక స్థానిక వారపు కాల విభజనతో గణించబడ్డాయి. కరణం ధృవీకరించిన మూలం లభించే వరకు చూపించబడదు. సమయాలు IST.";
+        $("dataStatus").textContent = "జనవరి 2027 • హైదరాబాద్ పంచాంగం";
+      } else {
+        ["paksha","tithi","nakshatra","yoga","karana","sunrise","sunset","rahu","yamaganda","gulika","varjyam","amrita"].forEach(id => set(id, "డేటా అందుబాటులో లేదు"));
+        $("festivalValue").textContent = "ఈ తేదీకి పంచాంగ వివరాలు అందుబాటులో లేవు.";
+        $("dataMessage").textContent = "జనవరి 2027 తేదీకి వివరాలు లోడ్ కాలేదు.";
+        $("dataStatus").textContent = "డేటా అందుబాటులో లేదు";
+      }
     } else if (is2027 && isHyd) {
       const periods = getHyderabadDayPeriods(d);
       if (r) {
