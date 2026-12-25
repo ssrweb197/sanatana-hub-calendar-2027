@@ -846,11 +846,25 @@
   const wisdomPosters=["file_00000000955c8211b6ef412d3ff0f300.png","file_0000000069708211a6ab26b99e0e9f3f.png","file_00000000b2a08211b8628bde8aeb6375.png","file_00000000cb6c82119f47ccb3835fd287.png","file_00000000e97c8211a109362dbb4b5810.png"];
   let quoteIndex=0;
   const quoteImage=$("quotePosterImage");
+  let wisdomRenderToken=0;
   function renderWisdomQuote(){
-    quoteImage.src=wisdomPosters[quoteIndex];
-    quoteImage.alt="SANATANA HUB Daily Wisdom Buddha quote "+(quoteIndex+1);
-    $("quoteNumber").textContent=String(quoteIndex+1).padStart(2,"0")+" / 05";
-    $("quoteCounter").textContent=(quoteIndex+1)+" / 5";
+    const requestedIndex=quoteIndex;
+    const requestedSrc=wisdomPosters[requestedIndex];
+    const token=++wisdomRenderToken;
+    // Preload before swapping to avoid a blank/flash between Buddha wisdom posters.
+    const preload=new Image();
+    preload.onload=()=>{
+      if(token!==wisdomRenderToken)return;
+      quoteImage.src=requestedSrc;
+      quoteImage.alt="SANATANA HUB Daily Wisdom Buddha quote "+(requestedIndex+1);
+      $("quoteNumber").textContent=String(requestedIndex+1).padStart(2,"0")+" / 05";
+      $("quoteCounter").textContent=(requestedIndex+1)+" / 5";
+    };
+    preload.onerror=()=>{
+      if(token!==wisdomRenderToken)return;
+      console.error("SANATANA HUB wisdom poster could not be loaded:",requestedSrc);
+    };
+    preload.src=requestedSrc;
   }
   $("previousQuote").addEventListener("click",()=>{quoteIndex=(quoteIndex+4)%5;renderWisdomQuote();});
   $("nextQuote").addEventListener("click",()=>{quoteIndex=(quoteIndex+1)%5;renderWisdomQuote();});
