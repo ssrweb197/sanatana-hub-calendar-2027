@@ -132,12 +132,20 @@
 
   function loadReference() {
     try {
-      const b64 = window.PANCHANG_GZIP_B64;
+      // Prefer the dedicated March–December 2027 dataset; keep the legacy 2026 fallback.
+      const b64 = window.PANCHANG_2027_DETAILS_GZIP_B64 || window.PANCHANG_GZIP_B64;
       if (!b64 || !("DecompressionStream" in window)) return;
       const bytes = Uint8Array.from(atob(b64), c => c.charCodeAt(0));
       new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream("gzip"))).json()
-        .then(rows => { referenceRows = rows; referenceReady = true; updateDetails(); renderCalendar(); })
-        .catch(() => {});
+        .then(payload => {
+          const rows = Array.isArray(payload) ? payload : (Array.isArray(payload.rows) ? payload.rows : []);
+          if (!rows.length) throw new Error("Panchang reference data has an unexpected format");
+          referenceRows = rows;
+          referenceReady = true;
+          updateDetails();
+          renderCalendar();
+        })
+        .catch(error => console.error("SANATANA HUB Panchang data could not be loaded:", error));
     } catch (_) {}
   }
   // Hyderabad daytime periods calculated from daily sunrise/sunset (NOAA solar equations).
