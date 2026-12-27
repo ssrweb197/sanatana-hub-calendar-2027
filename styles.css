@@ -937,3 +937,5 @@
   .daily-devotion .quote-controls{gap:10px;padding-top:7px}
   .daily-devotion .quote-controls button{min-height:34px;padding:7px 11px;font-size:12px}
 }
+
+@media (min-width:761px){.site-head{flex-wrap:wrap}}
