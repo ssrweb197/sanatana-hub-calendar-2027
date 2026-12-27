@@ -22,7 +22,7 @@ main{max-width:1500px;margin:0 auto 24px;padding:0 12px}.weekdays,.grid{display:
 footer{max-width:1500px;margin:0 auto 24px;padding:14px 18px;background:#fff8e9;border:1px solid var(--line);border-radius:10px;font-size:12px;line-height:1.8}
 .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}.actions button,.actions a{border:0;border-radius:7px;padding:10px 14px;background:var(--red);color:white;text-decoration:none;font:inherit;font-weight:700;cursor:pointer}
 @media(max-width:900px){.day{min-height:210px;padding:6px}.detail{font-size:11px}.date{font-size:21px}}
-@media(max-width:600px){header{margin:8px;padding:15px}.meta{text-align:left}.weekdays span{font-size:11px;padding:8px 1px}.grid{gap:3px}.day,.day.empty{min-height:220px;padding:4px;border-radius:4px}.date{font-size:19px}.detail{font-size:10px;line-height:1.5}.event{font-size:10px;padding:4px}}
+@media(max-width:600px){header{margin:8px;padding:15px}.meta{text-align:left}.weekdays{display:none}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.day.empty{display:none}.day{min-height:0;padding:10px;border-radius:7px}.date{font-size:23px}.detail{font-size:12px;line-height:1.65}.event{font-size:12px;padding:6px}}
 @media print{body{background:white}header,footer{box-shadow:none;margin:0 auto 8px}.actions{display:none}.day,.day.empty{min-height:170px;break-inside:avoid}.grid,.weekdays{gap:3px}main{padding:0}header{padding:12px}}
 </style>
 </head>
