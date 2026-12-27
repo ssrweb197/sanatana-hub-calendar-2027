@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="te">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#7b1d16">
+<meta name="description" content="SANATANA HUB జనవరి 2027 సరిచూసిన తెలుగు క్యాలెండర్ — హైదరాబాద్ పంచాంగ వివరాలు.">
+<title>జనవరి 2027 తెలుగు క్యాలెండర్ | SANATANA HUB</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Telugu:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--red:#8f2019;--gold:#b88632;--ink:#34251c;--paper:#fffaf0;--line:#dfc89f;--green:#27664b}
+*{box-sizing:border-box}body{margin:0;background:#f3ead9;color:var(--ink);font-family:"Noto Sans Telugu","Nirmala UI",sans-serif}
+header{max-width:1500px;margin:18px auto 12px;padding:22px 24px;background:linear-gradient(120deg,#fff8e9,#f7e6c7);border:2px solid var(--gold);border-radius:14px;box-shadow:0 4px 18px #4d2d1718}
+.brand{color:var(--red);font-size:14px;font-weight:700;letter-spacing:.04em}.heading{display:flex;align-items:end;justify-content:space-between;gap:16px;flex-wrap:wrap}h1{margin:6px 0 0;font-size:clamp(28px,4vw,48px);color:var(--red)}.subtitle{margin:4px 0 0;font-size:15px;color:#60452c}.meta{text-align:right;font-size:13px;line-height:1.8}
+main{max-width:1500px;margin:0 auto 24px;padding:0 12px}.weekdays,.grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
+.weekdays span{background:var(--red);color:white;text-align:center;padding:10px 3px;border-radius:6px;font-weight:700}
+.day{background:var(--paper);border:1px solid var(--line);border-radius:7px;padding:8px;min-height:190px;overflow-wrap:anywhere}
+.day.empty{background:#eadfcd;min-height:190px}.date{font-size:25px;font-weight:800;color:var(--red);border-bottom:1px solid #ead8b9;padding-bottom:3px;margin-bottom:5px}
+.detail{font-size:12px;line-height:1.65;margin:2px 0}.detail b{color:#6a4528}.rah{color:#175d84}.var{color:#8b4d20}.amr{color:var(--green)}.event{margin-top:7px;padding:5px 6px;border-radius:5px;background:#f5e3b9;color:#7e251c;font-weight:700;font-size:12px}
+footer{max-width:1500px;margin:0 auto 24px;padding:14px 18px;background:#fff8e9;border:1px solid var(--line);border-radius:10px;font-size:12px;line-height:1.8}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}.actions button,.actions a{border:0;border-radius:7px;padding:10px 14px;background:var(--red);color:white;text-decoration:none;font:inherit;font-weight:700;cursor:pointer}
+@media(max-width:900px){.day{min-height:210px;padding:6px}.detail{font-size:11px}.date{font-size:21px}}
+@media(max-width:600px){header{margin:8px;padding:15px}.meta{text-align:left}.weekdays span{font-size:11px;padding:8px 1px}.grid{gap:3px}.day,.day.empty{min-height:220px;padding:4px;border-radius:4px}.date{font-size:19px}.detail{font-size:10px;line-height:1.5}.event{font-size:10px;padding:4px}}
+@media print{body{background:white}header,footer{box-shadow:none;margin:0 auto 8px}.actions{display:none}.day,.day.empty{min-height:170px;break-inside:avoid}.grid,.weekdays{gap:3px}main{padding:0}header{padding:12px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand">SANATANA HUB · తెలుగు క్యాలెండర్</div>
+ <div class="heading"><div><h1>జనవరి 2027</h1><p class="subtitle">శ్రీ పరాభవ నామ సంవత్సరం · మార్గశిరము – పుష్యము</p><p class="subtitle">దక్షిణాయనం – ఉత్తరాయణం · హేమంత ఋతువు</p></div><div class="meta">హైదరాబాద్ స్థానిక సమయం (IST)<br>సూర్యోదయం: ఉదయం 6:46–6:50<br>సూర్యాస్తమయం: సాయంత్రం 5:53–6:11</div></div>
+ <div class="actions"><button onclick="window.print()">ముద్రించండి / PDFగా భద్రపరచండి</button><a href="index.html">ప్రధాన క్యాలెండర్‌కు తిరిగి వెళ్లండి</a></div>
+</header>
+<main>
+ <div class="weekdays"><span>ఆది</span><span>సోమ</span><span>మంగళ</span><span>బుధ</span><span>గురు</span><span>శుక్ర</span><span>శని</span></div>
+ <section class="grid" id="calendar"></section>
+</main>
+<footer>
+ <b>వ్రతాలు · పండుగలు</b><br>
+ 1 నూతన సంవత్సరం · 3 సఫల ఏకాదశి · 5 ప్రదోష వ్రతం / మాస శివరాత్రి · 14 భోగి పండుగ · 15 మకర సంక్రాంతి · 16 కనుమ పండుగ · 17 ముక్కనుమ · 18 పుత్రద ఏకాదశి · 20 ప్రదోష వ్రతం · 25 సంకష్టహర చతుర్థి · 26 గణతంత్ర దినోత్సవం.<br>
+ <b>ముహూర్తాలు:</b> వాహన కొనుగోలు – 1, 11, 14, 15, 20, 22, 27, 28.<br>
+ <b>గమనిక:</b> తిథి, నక్షత్రాల పక్కన అవి ముగిసే సమయం ఇవ్వబడింది. మరుసటి సూర్యోదయం తర్వాత ముగిస్తే ఆ తేదీ కూడా చూపించబడింది. సమయాలన్నీ హైదరాబాద్ స్థానిక సమయం (IST).
+</footer>
+<script>
+const days = [
+["బహుళ పక్షం","నవమి · మధ్యాహ్నం 1:10 వరకు","చిత్త · సాయంత్రం 5:29 వరకు","ఉదయం 10:56 – మధ్యాహ్నం 12:20","రాత్రి 11:31 – తెల్లవారుజామున 1:14","ఉదయం 10:45 – మధ్యాహ్నం 12:26","నూతన సంవత్సరం"],
+["బహుళ పక్షం","దశమి · మధ్యాహ్నం 2:24 వరకు","స్వాతి · రాత్రి 7:19 వరకు","ఉదయం 9:33 – 10:57","రాత్రి 1:27 – తెల్లవారుజామున 3:13","ఉదయం 9:51 – 11:34",""],
+["బహుళ పక్షం","ఏకాదశి · సాయంత్రం 4:08 వరకు","విశాఖ · రాత్రి 9:37 వరకు","సాయంత్రం 4:31 – 5:54","రాత్రి 2:03 – తెల్లవారుజామున 3:50","ఉదయం 11:58 – మధ్యాహ్నం 1:43","సఫల ఏకాదశి"],
+["బహుళ పక్షం","ద్వాదశి · సాయంత్రం 6:16 వరకు","అనూరాధ · రాత్రి 12:15 వరకు","ఉదయం 8:11 – 9:34","ఉదయం 6:31 – 8:18","మధ్యాహ్నం 12:42 – 2:29",""],
+["బహుళ పక్షం","త్రయోదశి · రాత్రి 8:40 వరకు","జ్యేష్ఠ · తెల్లవారుజామున 3:07 వరకు","మధ్యాహ్నం 3:08 – సాయంత్రం 4:32","","సాయంత్రం 5:16 – రాత్రి 7:03","ప్రదోష వ్రతం · మాస శివరాత్రి"],
+["బహుళ పక్షం","చతుర్దశి · రాత్రి 11:14 వరకు","మూల · ఉదయం 6:08 వరకు","మధ్యాహ్నం 12:22 – 1:45","మధ్యాహ్నం 12:07 – 1:55; తెల్లవారుజామున 4:20 – 6:08","రాత్రి 10:56 – 12:44",""],
+["బహుళ పక్షం","అమావాస్య · రాత్రి 1:54 వరకు","పూర్వాషాఢ · ఉదయం 9:13 వరకు","మధ్యాహ్నం 1:46 – 3:09","సాయంత్రం 4:58 – 6:46","తెల్లవారుజామున 3:48 – 5:36",""],
+["శుక్ల పక్షం","పాడ్యమి · తెల్లవారుజామున 4:34 వరకు","పూర్వాషాఢ · ఉదయం 9:13 వరకు","ఉదయం 10:59 – మధ్యాహ్నం 12:23","సాయంత్రం 6:14 – రాత్రి 8:02","తెల్లవారుజామున 3:48 – 5:36",""],
+["శుక్ల పక్షం","విదియ · ఉదయం 7:07 వరకు (జనవరి 10)","ఉత్తరాషాఢ · మధ్యాహ్నం 12:16 వరకు","ఉదయం 9:36 – 10:59","సాయంత్రం 4:45 – 6:33","తెల్లవారుజామున 3:31 – 5:19",""],
+["శుక్ల పక్షం","విదియ · ఉదయం 7:07 వరకు","శ్రవణం · మధ్యాహ్నం 3:12 వరకు","సాయంత్రం 4:35 – 5:58","రాత్రి 7:39 – 9:25","ఉదయం 6:19 – 8:06",""],
+["శుక్ల పక్షం","తదియ · ఉదయం 9:28 వరకు","ధనిష్ఠ · సాయంత్రం 5:53 వరకు","ఉదయం 8:13 – 9:36","రాత్రి 1:47 – తెల్లవారుజామున 3:33","",""],
+["శుక్ల పక్షం","చవితి · ఉదయం 11:29 వరకు","శతభిషం · రాత్రి 8:14 వరకు","మధ్యాహ్నం 3:12 – సాయంత్రం 4:36","తెల్లవారుజామున 3:07 – 4:50","మధ్యాహ్నం 12:20 – 2:05",""],
+["శుక్ల పక్షం","పంచమి · మధ్యాహ్నం 1:02 వరకు","పూర్వాభాద్ర · రాత్రి 10:04 వరకు","మధ్యాహ్నం 12:25 – 1:49","","మధ్యాహ్నం 1:27 – 3:11",""],
+["శుక్ల పక్షం","షష్ఠి · మధ్యాహ్నం 1:59 వరకు","ఉత్తరాభాద్ర · రాత్రి 11:19 వరకు","మధ్యాహ్నం 1:49 – 3:13","ఉదయం 8:10 – 9:51","సాయంత్రం 6:16 – రాత్రి 7:57","భోగి పండుగ"],
+["శుక్ల పక్షం","సప్తమి · మధ్యాహ్నం 2:13 వరకు","రేవతి · రాత్రి 11:51 వరకు","ఉదయం 11:01 – మధ్యాహ్నం 12:25","ఉదయం 11:35 – మధ్యాహ్నం 1:13","రాత్రి 9:24 – 11:02","మకర సంక్రాంతి"],
+["శుక్ల పక్షం","అష్టమి · మధ్యాహ్నం 1:43 వరకు","అశ్విని · రాత్రి 11:38 వరకు","ఉదయం 9:38 – 11:02","రాత్రి 7:41 – 9:16","సాయంత్రం 4:30 – 6:05","కనుమ పండుగ"],
+["శుక్ల పక్షం","నవమి · మధ్యాహ్నం 12:27 వరకు","భరణి · రాత్రి 10:42 వరకు","సాయంత్రం 4:39 – 6:03","ఉదయం 8:52 – 10:24","సాయంత్రం 6:05 – రాత్రి 7:38","ముక్కనుమ"],
+["శుక్ల పక్షం","దశమి · ఉదయం 10:27 వరకు","కృత్తిక · రాత్రి 9:05 వరకు","ఉదయం 8:14 – 9:38","ఉదయం 9:54 – 11:23","సాయంత్రం 6:51 – రాత్రి 8:20","పుత్రద ఏకాదశి"],
+["శుక్ల పక్షం","ఏకాదశి · ఉదయం 7:49 వరకు; ద్వాదశి తెల్లవారుజామున 4:41 వరకు","రోహిణి · సాయంత్రం 6:54 వరకు","మధ్యాహ్నం 3:15 – సాయంత్రం 4:40","ఉదయం 11:38 – మధ్యాహ్నం 1:05; రాత్రి 11:53 – 1:19","సాయంత్రం 4:00 – 5:27",""],
+["శుక్ల పక్షం","త్రయోదశి · రాత్రి 1:12 వరకు","మృగశిర · సాయంత్రం 4:17 వరకు","మధ్యాహ్నం 12:27 – 1:51","రాత్రి 11:40 – తెల్లవారుజామున 1:05","ఉదయం 8:27 – 9:52; తెల్లవారుజామున 4:36 – 6:00","ప్రదోష వ్రతం"],
+["శుక్ల పక్షం","చతుర్దశి · రాత్రి 9:30 వరకు","ఆర్ద్ర · మధ్యాహ్నం 1:24 వరకు","మధ్యాహ్నం 1:52 – 3:16","రాత్రి 11:54 – తెల్లవారుజామున 1:18","",""],
+["శుక్ల పక్షం","పౌర్ణమి · సాయంత్రం 5:47 వరకు","పునర్వసు · ఉదయం 10:25 వరకు","ఉదయం 11:03 – మధ్యాహ్నం 12:28","సాయంత్రం 5:27 – 6:51","ఉదయం 8:19 – 9:43; రాత్రి 1:53 – తెల్లవారుజామున 3:18",""],
+["బహుళ పక్షం","పాడ్యమి · మధ్యాహ్నం 2:13 వరకు","పుష్యమి · ఉదయం 7:31 వరకు; ఆశ్లేష · తెల్లవారుజామున 4:53 వరకు","ఉదయం 9:39 – 11:03","సాయంత్రం 6:55 – రాత్రి 8:20","తెల్లవారుజామున 3:28 – 4:53",""],
+["బహుళ పక్షం","విదియ · ఉదయం 10:57 వరకు","మఖ · రాత్రి 2:41 వరకు","సాయంత్రం 4:42 – 6:07","మధ్యాహ్నం 3:47 – సాయంత్రం 5:14","రాత్రి 12:30 – 1:57",""],
+["బహుళ పక్షం","తదియ · ఉదయం 8:10 వరకు; చవితి ఉదయం 6:00 వరకు","పుబ్బ · రాత్రి 1:03 వరకు","ఉదయం 8:14 – 9:39","ఉదయం 10:08 – 11:38","రాత్రి 7:05 – 8:34","సంకష్టహర చతుర్థి"],
+["బహుళ పక్షం","పంచమి · తెల్లవారుజామున 4:33 వరకు","ఉత్తర · రాత్రి 12:06 వరకు","మధ్యాహ్నం 3:18 – సాయంత్రం 4:43","ఉదయం 7:58 – 9:30","సాయంత్రం 5:11 – 6:44","గణతంత్ర దినోత్సవం"],
+["బహుళ పక్షం","షష్ఠి · తెల్లవారుజామున 3:54 వరకు","హస్త · రాత్రి 11:56 వరకు","మధ్యాహ్నం 12:29 – 1:54","ఉదయం 8:27 – 10:02","సాయంత్రం 5:58 – రాత్రి 7:34",""],
+["బహుళ పక్షం","సప్తమి · తెల్లవారుజామున 4:03 వరకు","చిత్త · రాత్రి 12:32 వరకు","మధ్యాహ్నం 1:54 – 3:19","ఉదయం 8:08 – 9:46; ఉదయం 6:28 – 8:09","సాయంత్రం 5:59 – రాత్రి 7:37",""],
+["బహుళ పక్షం","అష్టమి · తెల్లవారుజామున 4:58 వరకు","స్వాతి · రాత్రి 1:54 వరకు","ఉదయం 11:04 – మధ్యాహ్నం 12:29","","సాయంత్రం 4:36 – 6:18",""],
+["బహుళ పక్షం","నవమి · ఉదయం 6:34 వరకు","విశాఖ · తెల్లవారుజామున 3:55 వరకు","ఉదయం 9:39 – 11:04","ఉదయం 7:58 – 9:42","",""],
+["బహుళ పక్షం","దశమి · ఉదయం 8:41 వరకు (ఫిబ్రవరి 1)","అనూరాధ · ఉదయం 6:28 వరకు","సాయంత్రం 4:45 – 6:11","ఉదయం 8:21 – 10:07","సాయంత్రం 6:58 – రాత్రి 8:44",""]
+];
+const startOffset=5, root=document.getElementById("calendar");
+for(let i=0;i<startOffset;i++){const e=document.createElement("div");e.className="day empty";e.setAttribute("aria-hidden","true");root.appendChild(e)}
+days.forEach((d,i)=>{const n=i+1,el=document.createElement("article");el.className="day";const labels=["పక్షం","తిథి","నక్షత్రం","రాహుకాలం","వర్జ్యం","అమృత కాలం"];el.innerHTML='<div class="date">'+n+'</div><div class="detail"><b>'+labels[0]+':</b> '+d[0]+'</div><div class="detail"><b>'+labels[1]+':</b> '+d[1]+'</div><div class="detail"><b>'+labels[2]+':</b> '+d[2]+'</div><div class="detail rah"><b>'+labels[3]+':</b> '+(d[3]||'—')+'</div><div class="detail var"><b>'+labels[4]+':</b> '+(d[4]||'—')+'</div><div class="detail amr"><b>'+labels[5]+':</b> '+(d[5]||'—')+'</div>'+(d[6]?'<div class="event">'+d[6]+'</div>':'');root.appendChild(el)});
+</script>
+</body></html>
